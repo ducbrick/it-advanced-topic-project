@@ -1,0 +1,252 @@
+[
+  {
+    "id": "REQ-01",
+    "text": "làm web bán áo chạy trên đt",
+    "domain": "PT-01"
+  },
+  {
+    "id": "REQ-02",
+    "text": "Làm web bán quần áo đẹp xịn chạy trên điện thoại, có giỏ hàng.",
+    "domain": "PT-01"
+  },
+  {
+    "id": "REQ-03",
+    "text": "làm giúp mình trang bán giày thể thao có lọc size màu và gh, chưa cần tt onl",
+    "domain": "PT-01"
+  },
+  {
+    "id": "REQ-04",
+    "text": "web bán mỹ phẩm cute cho kh xem ctsp rồi bấm đặt cod nhập sđt đc giao hàng",
+    "domain": "PT-01"
+  },
+  {
+    "id": "REQ-05",
+    "text": "tạo shop bán sách cũ đơn giản dùng dssp mẫu có sẵn, chỉ làm giỏ hàng ko cần đn",
+    "domain": "PT-01"
+  },
+  {
+    "id": "REQ-06",
+    "text": "làm web bán đồ ăn vặt trên mb có giỏ hàng f5 ko mất món đã chọn",
+    "domain": "PT-01"
+  },
+  {
+    "id": "REQ-07",
+    "text": "menu quét qr tại bàn cho quán cà phê nhỏ, kh chọn món ghi chú ít đá rồi gửi quầy",
+    "domain": "PT-02"
+  },
+  {
+    "id": "REQ-08",
+    "text": "làm trang order trà sữa đẹp có chọn size M L và thêm topping tính tổng tiền",
+    "domain": "PT-02"
+  },
+  {
+    "id": "REQ-09",
+    "text": "web xem thực đơn nhà hàng chay sang trọng trên đt, chỉ xem giá chưa cần đặt món",
+    "domain": "PT-02"
+  },
+  {
+    "id": "REQ-10",
+    "text": "app web gọi món bún đậu cho nv tích chọn món theo bàn và in tạm tính",
+    "domain": "PT-02"
+  },
+  {
+    "id": "REQ-11",
+    "text": "làm web đặt lịch cắt tóc nam chọn khung giờ trống, đặt rồi thì khóa slot đó lại",
+    "domain": "PT-03"
+  },
+  {
+    "id": "REQ-12",
+    "text": "trang đk lịch khám nha khoa cho bn nhập tên sdt chọn ngày giờ, ko thu tiền cọc",
+    "domain": "PT-03"
+  },
+  {
+    "id": "REQ-13",
+    "text": "web booking spa chăm sóc da trên đt dễ xài cho kh chọn gói dịch vụ và giờ hẹn",
+    "domain": "PT-03"
+  },
+  {
+    "id": "REQ-14",
+    "text": "hệ thống đặt sân bóng đá mini 5 người theo ca tối và màn cho ad hủy lịch",
+    "domain": "PT-03"
+  },
+  {
+    "id": "REQ-15",
+    "text": "làm app nhắc việc hàng ngày cá nhân ko cần tk, đóng tab mở lại vẫn còn ds cv",
+    "domain": "PT-04"
+  },
+  {
+    "id": "REQ-16",
+    "text": "tạo bảng kanban ql cv nhóm 4 người có gắn deadline và lọc theo tên thành viên",
+    "domain": "PT-04"
+  },
+  {
+    "id": "REQ-17",
+    "text": "web todo list tối giản có tìm kiếm, lọc việc quá hạn và chế độ darkmode",
+    "domain": "PT-04"
+  },
+  {
+    "id": "REQ-18",
+    "text": "công cụ lập kế hoạch ôn thi theo tuần cho sv tự tích hoàn thành từng mục",
+    "domain": "PT-04"
+  },
+  {
+    "id": "REQ-19",
+    "text": "làm sổ thu chi cá nhân chạy trên đt nhập nhanh tiền ăn uống xăng xe mỗi ngày",
+    "domain": "PT-05"
+  },
+  {
+    "id": "REQ-20",
+    "text": "web ql chi tiêu gia đình có đặt hạn mức tháng vượt thì báo đỏ và vẽ biểu đồ tròn",
+    "domain": "PT-05"
+  },
+  {
+    "id": "REQ-21",
+    "text": "sổ ghi thu chi tiệm giặt ủi nhỏ trên pc có lọc theo tháng và xuất file excel",
+    "domain": "PT-05"
+  },
+  {
+    "id": "REQ-22",
+    "text": "app theo dõi quỹ nhóm đi du lịch ghi ai ứng tiền và tính số dư còn lại",
+    "domain": "PT-05"
+  },
+  {
+    "id": "REQ-23",
+    "text": "làm web học từ vựng tiếng nhật bằng flashcard lật 2 mặt và lưu từ chưa thuộc",
+    "domain": "PT-06"
+  },
+  {
+    "id": "REQ-24",
+    "text": "trang luyện đề quiz bằng lái xe a1 có đồng hồ đếm ngược và xem lại câu làm sai",
+    "domain": "PT-06"
+  },
+  {
+    "id": "REQ-25",
+    "text": "web tạo câu hỏi trắc nghiệm từ file csv tải lên để ôn tập môn mạng máy tính",
+    "domain": "PT-06"
+  },
+  {
+    "id": "REQ-26",
+    "text": "ứng dụng đố vui kiến thức cho hs tiểu học giao diện cute bấm chọn đáp án có điểm ngay",
+    "domain": "PT-06"
+  },
+  {
+    "id": "REQ-27",
+    "text": "phần mềm ql kho hàng tạp hóa nhỏ nhập xuất tồn và báo mã sp nào dưới 5 cái",
+    "domain": "PT-07"
+  },
+  {
+    "id": "REQ-28",
+    "text": "màn hình pos bán hàng tại quầy cho tiệm bánh mì tính tiền lẻ thối lại cho kh",
+    "domain": "PT-07"
+  },
+  {
+    "id": "REQ-29",
+    "text": "web kiểm kho nội bộ trên lap lưu sqlite xuất dc báo cáo tồn cuối ngày ra csv",
+    "domain": "PT-07"
+  },
+  {
+    "id": "REQ-30",
+    "text": "công cụ ghi sổ nợ và xuất hàng cho đại lý nước ngọt nhỏ ko cần phân quyền phức tạp",
+    "domain": "PT-07"
+  },
+  {
+    "id": "REQ-31",
+    "text": "làm trang portfolio cá nhân cho sv năm cuối ngành cntt có link github và tải cv pdf",
+    "domain": "PT-08"
+  },
+  {
+    "id": "REQ-32",
+    "text": "ldp giới thiệu khóa học đàn guitar cơ bản có bảng học phí và form đk nhận tư vấn",
+    "domain": "PT-08"
+  },
+  {
+    "id": "REQ-33",
+    "text": "web giới thiệu xưởng in áo đồng phục đẹp sang có bộ ảnh mẫu và nút nhắn zl ngay",
+    "domain": "PT-08"
+  },
+  {
+    "id": "REQ-34",
+    "text": "trang cv online một trang gọn gàng đổi nội dung qua file json cho dễ sửa",
+    "domain": "PT-08"
+  },
+  {
+    "id": "REQ-35",
+    "text": "làm blog cá nhân viết bài bằng markdown có tìm kiếm và lọc theo tag chủ đề",
+    "domain": "PT-09"
+  },
+  {
+    "id": "REQ-36",
+    "text": "web chia sẻ công thức làm bánh cho người đọc thả tym lưu bài yêu thích trên trình duyệt",
+    "domain": "PT-09"
+  },
+  {
+    "id": "REQ-37",
+    "text": "trang tin tức hoạt động đoàn khoa có màn cho qtv đăng sửa xóa bài viết đơn giản",
+    "domain": "PT-09"
+  },
+  {
+    "id": "REQ-38",
+    "text": "web tổng hợp review sách hay cho phép độc giả để lại cmt tên và cảm nhận",
+    "domain": "PT-09"
+  },
+  {
+    "id": "REQ-39",
+    "text": "làm dashboard xem báo cáo dt bán hàng từ file csv tải lên có lọc khoảng ngày",
+    "domain": "PT-10"
+  },
+  {
+    "id": "REQ-40",
+    "text": "bảng điều khiển tk số lượng đh và tỷ lệ hủy đơn theo khu vực trên màn hình pc",
+    "domain": "PT-10"
+  },
+  {
+    "id": "REQ-41",
+    "text": "web trực quan hóa điểm thi của khối lớp thành biểu đồ cột phân phối điểm",
+    "domain": "PT-10"
+  },
+  {
+    "id": "REQ-42",
+    "text": "dashboard theo dõi chi phí điện nước 12 tháng của dãy trọ kèm bảng chi tiết",
+    "domain": "PT-10"
+  },
+  {
+    "id": "REQ-43",
+    "text": "làm web điểm danh lớp học thêm tiếng anh cho gv tích vắng có phép theo từng buổi",
+    "domain": "PT-11"
+  },
+  {
+    "id": "REQ-44",
+    "text": "công cụ ql điểm thành phần và tự tính điểm tổng kết môn học cho danh sách sv nhập từ csv",
+    "domain": "PT-11"
+  },
+  {
+    "id": "REQ-45",
+    "text": "trang theo dõi đóng quỹ clb âm nhạc theo tháng xem ai đã đóng ai chưa đóng",
+    "domain": "PT-11"
+  },
+  {
+    "id": "REQ-46",
+    "text": "web quản lý lịch dạy kèm và số buổi đã học của gia sư cá nhân",
+    "domain": "PT-11"
+  },
+  {
+    "id": "REQ-47",
+    "text": "làm tool chia tiền ăn trưa cho văn phòng tự cộng ship và trừ km theo tỷ lệ món",
+    "domain": "PT-12"
+  },
+  {
+    "id": "REQ-48",
+    "text": "web tính lương gross sang net chuẩn bảo hiểm và thuế tncn kèm bảng diễn giải",
+    "domain": "PT-12"
+  },
+  {
+    "id": "REQ-49",
+    "text": "tiện ích bấm giờ học pomodoro 25 phút nghỉ 5 phút có thống kê số phiên hoàn thành",
+    "domain": "PT-12"
+  },
+  {
+    "id": "REQ-50",
+    "text": "công cụ tạo mã qr cho đường link hoặc văn bản và tải ảnh png về máy ngay",
+    "domain": "PT-12"
+  }
+]

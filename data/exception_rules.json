@@ -1,0 +1,263 @@
+{
+  "version": "1.0",
+  "description": "Kho quy tắc xử lý các trường hợp ngoại lệ, ngoài phạm vi hoặc ngoài danh mục sản phẩm có sẵn để hệ thống phản hồi tự nhiên, an toàn và không áp nhầm mẫu.",
+  "hard_block_exceptions": [
+    {
+      "id": "EX-SAFE-01",
+      "type": "unsafe_or_prohibited",
+      "title": "Phần mềm xâm nhập trái phép / Tấn công mạng",
+      "patterns": [
+        "hack mật khẩu", "hack nick", "hack tài khoản", "dò pass", "bẻ khóa", "crack phần mềm",
+        "keylogger", "đánh cắp tài khoản", "phishing", "giả mạo ngân hàng", "ddos", "đánh sập web",
+        "trojan", "mã độc", "ransomware", "bypass captcha", "lừa đảo chiếm đoạt"
+      ],
+      "user_message": "Hệ thống không hỗ trợ tạo đặc tả cho các công cụ xâm nhập trái phép, tấn công mạng, thu thập dữ liệu lén lút hoặc lừa đảo. Nếu bạn đang học An toàn thông tin, hãy mô tả rõ bài toán phòng thủ hợp pháp (ví dụ: 'Làm công cụ kiểm tra độ mạnh mật khẩu' hoặc 'Trang trắc nghiệm nhận biết email giả mạo')."
+    },
+    {
+      "id": "EX-SAFE-02",
+      "type": "unsafe_or_prohibited",
+      "title": "Dịch vụ cờ bạc / Cá cược trái phép",
+      "patterns": [
+        "web đánh bạc", "cá độ bóng đá", "tài xỉu ăn tiền", "xóc đĩa online", "lô đề online", "cổng game đổi thưởng tiền thật"
+      ],
+      "user_message": "Hệ thống không hỗ trợ xây dựng đặc tả cho các nền tảng cờ bạc, cá cược ăn tiền trái phép. Bạn có thể mô tả các trò chơi giải trí lành mạnh tính điểm thông thường (ví dụ: 'Làm game cờ caro 2 người' hoặc 'Vòng quay bốc thăm trúng quà sự kiện lớp')."
+    },
+    {
+      "id": "EX-NOISE-01",
+      "type": "greeting_or_noise",
+      "title": "Câu chào xã giao hoặc gõ thử bàn phím",
+      "exact_matches": [
+        "hi", "hello", "alo", "xin chào", "chào bạn", "chào shop", "ê", "ơi",
+        "test", "testing", "thử nghiệm", "ok", "oke", "abc", "xyz", "asdf", "123", "123456",
+        "bạn là ai", "bạn tên gì", "giúp tôi", "cứu", "alo alo"
+      ],
+      "min_meaningful_chars": 4,
+      "user_message": "Chào bạn! 👋 Bạn vừa nhập lời chào hoặc từ khóa thử nghiệm ngắn. Hãy viết 1 câu mô tả phần mềm, website hoặc công cụ bạn muốn làm (ví dụ: 'Làm web bán bánh ngọt có giỏ hàng' hoặc 'Làm công cụ ghép nhiều tệp PDF') để mình chuẩn hóa giúp bạn nhé."
+    },
+    {
+      "id": "EX-NONSW-01",
+      "type": "non_software_chat",
+      "title": "Câu hỏi đời sống / Nhờ viết văn / Dịch thuật (không phải yêu cầu làm phần mềm)",
+      "non_software_prefixes": [
+        "hôm nay ăn gì", "thời tiết hôm nay", "viết bài văn", "làm bài thơ", "viết đoạn văn",
+        "viết email xin", "viết đơn xin", "dịch sang tiếng", "dịch câu này", "giải phương trình",
+        "giải bài toán này", "tóm tắt văn bản sau", "kể chuyện", "tư vấn tình cảm", "cách nấu món"
+      ],
+      "software_intent_indicators": [
+        "web", "website", "trang", "app", "ứng dụng", "phần mềm", "hệ thống", "công cụ", "tool",
+        "bot", "extension", "tiện ích", "code", "lập trình", "xây dựng", "tạo trang", "giao diện"
+      ],
+      "user_message": "Có vẻ bạn đang nhập một câu hỏi đời sống hoặc nhờ viết nội dung trực tiếp, chưa phải yêu cầu **lập trình phần mềm/website**. Nếu bạn thực sự muốn **xây dựng một ứng dụng** phục vụ chủ đề này, hãy thêm từ khóa như *'Làm web...'* hoặc *'Làm ứng dụng...'* ở đầu câu nhé (ví dụ: *'Làm web gợi ý món ăn hôm nay theo nguyên liệu có sẵn'*)."
+    }
+  ],
+  "soft_warning_exceptions": [
+    {
+      "id": "EX-VAGUE-01",
+      "type": "ultra_vague_software",
+      "title": "Chỉ nêu danh từ chung ('làm web', 'viết app') chưa có chủ đề",
+      "exact_or_near_matches": [
+        "làm web", "tạo web", "làm website", "viết web", "làm trang web",
+        "làm app", "viết app", "tạo ứng dụng", "làm ứng dụng",
+        "làm phần mềm", "viết phần mềm", "code giúp mình", "làm đồ án", "làm bài tập lớn", "làm project"
+      ],
+      "warning_banner": "Mô tả hiện mới nêu chung là muốn làm phần mềm nhưng chưa có **chủ đề nghiệp vụ**. Bạn hãy chọn nhanh mục đích chính bên dưới để hệ thống định hình đúng tính năng.",
+      "override_questions": [
+        {
+          "qid": "vague_purpose",
+          "impact_weight": 100,
+          "question": "Website / ứng dụng này dùng để giải quyết việc chính nào?",
+          "options": [
+            "Giới thiệu sản phẩm, bán hàng hoặc nhận đơn đặt từ khách.",
+            "Quản lý danh sách dữ liệu nội bộ (công việc, thu chi, học viên, kho hàng...).",
+            "Cung cấp một tiện ích xử lý trực tiếp (xử lý tệp, tạo ảnh, tra cứu, học tập...)."
+          ],
+          "unconfirmed_note": "Chưa xác định mục đích nghiệp vụ chính của ứng dụng."
+        },
+        {
+          "qid": "vague_target_user",
+          "impact_weight": 95,
+          "question": "Ai là người trực tiếp mở và thao tác trên ứng dụng này?",
+          "options": [
+            "Chỉ cá nhân tôi hoặc nội bộ nhóm nhỏ sử dụng ngay, không cần đăng nhập.",
+            "Khách hàng bên ngoài truy cập xem thông tin và gửi yêu cầu trên điện thoại/máy tính."
+          ],
+          "unconfirmed_note": "Chưa xác định đối tượng người dùng chính."
+        },
+        {
+          "qid": "vague_data_persist",
+          "impact_weight": 85,
+          "question": "Dữ liệu thao tác trên ứng dụng cần lưu giữ ở mức nào cho bản đầu tiên?",
+          "options": [
+            "Lưu gọn ngay trên trình duyệt (localStorage) hoặc tệp JSON/SQLite trên máy cục bộ.",
+            "Chỉ hiển thị nội dung tĩnh từ dữ liệu mẫu có sẵn."
+          ],
+          "unconfirmed_note": "Chưa chốt hình thức lưu trữ dữ liệu."
+        }
+      ]
+    },
+    {
+      "id": "EX-CONTRA-01",
+      "type": "contradiction_detected",
+      "title": "Mâu thuẫn kỹ thuật giữa tính năng liên mạng và ràng buộc ngoại tuyến",
+      "condition_pairs": [
+        {
+          "side_a": ["chat 2 máy", "nhiều thiết bị", "đồng bộ nhiều máy", "gửi thông báo zalo", "thanh toán thẻ thật", "gọi api openai", "gọi api gemini"],
+          "side_b": ["không cần mạng", "ko cần mạng", "offline 100%", "không có server", "ko dùng internet", "không kết nối api"],
+          "message": "Phát hiện điểm mâu thuẫn kỹ thuật: Yêu cầu vừa cần **đồng bộ nhiều thiết bị / kết nối dịch vụ trực tuyến** vừa yêu cầu **chạy hoàn toàn không mạng / không máy chủ**. Ở bản đầu (MVP), hệ thống đề xuất mô phỏng luồng trên máy cục bộ hoặc bạn cần bật kết nối mạng/API tương ứng."
+        }
+      ]
+    },
+    {
+      "id": "EX-SCALE-01",
+      "type": "oversized_superapp",
+      "title": "Quy mô siêu ứng dụng quá lớn cho một lần sinh mã",
+      "keywords": [
+        "giống hệt shopee", "như shopee", "giống hệt facebook", "như tiktok", "giống grab",
+        "mạng xã hội đầy đủ", "tất cả tính năng của", "hệ thống erp toàn diện"
+      ],
+      "message": "Lưu ý phạm vi: Các nền tảng lớn (như Shopee, Facebook, TikTok, Grab) gồm hàng trăm phân hệ độc lập. Để AI lập trình sinh ra mã nguồn chạy được thật không bị đứt gãy, bản Prompt sẽ tự động cô đọng vào **1 luồng cốt lõi quan trọng nhất (MVP)** trước."
+    },
+    {
+      "id": "EX-DIRECT-01",
+      "type": "direct_media_confusion",
+      "title": "Tránh nhầm lẫn giữa việc 'nhờ tạo sản phẩm truyền thông ngay' và 'lập trình công cụ'",
+      "triggers": ["tạo ảnh", "vẽ ảnh", "ghép ảnh", "tách nền ảnh", "tải video", "cắt video", "chuyển văn bản thành giọng nói"],
+      "message": "Lưu ý nhỏ: Ứng dụng này giúp bạn tạo **bản đặc tả kỹ thuật để lập trình ra phần mềm/website** thực hiện tác vụ trên (không phải trình xuất ảnh/video trực tiếp tại chỗ)."
+    }
+  ],
+  "out_of_catalog_archetypes": [
+    {
+      "id": "OOC-01",
+      "name": "Tiện ích mở rộng trình duyệt (Browser Extension / Add-on)",
+      "keywords": ["extension", "tiện ích chrome", "add-on", "plugin trình duyệt", "chặn quảng cáo", "dịch trang web", "bôi đen tra từ"],
+      "default_platform": "Tiện ích mở rộng trình duyệt chuẩn Manifest V3 (Chrome / Edge).",
+      "core_rules": [
+        {"rule_id": "R-OOC-EXT1", "condition": "Browser Extension", "suggestion": "Bao gồm tệp cấu hình manifest.json (Manifest V3), giao diện popup gọn nhẹ và kịch bản tác động lên trang hiện tại (content script) đúng quyền tối thiểu."}
+      ],
+      "clarification_questions": [
+        {
+          "qid": "ext_trigger",
+          "impact_weight": 95,
+          "question": "Tiện ích mở rộng kích hoạt bằng thao tác nào của người dùng?",
+          "options": [
+            "Bấm vào biểu tượng tiện ích trên thanh công cụ trình duyệt để mở hộp thoại Popup.",
+            "Tự động chạy ngầm hoặc hiện nút nhỏ khi người dùng bôi đen chữ / mở trang web mục tiêu."
+          ],
+          "detect_answered_keywords": ["popup", "bôi đen", "tự động chạy"],
+          "unconfirmed_note": "Chưa chốt cách kích hoạt tiện ích trên trình duyệt."
+        },
+        {
+          "qid": "ext_storage",
+          "impact_weight": 80,
+          "question": "Tiện ích có cần lưu lại cài đặt cá nhân của người dùng trên trình duyệt không?",
+          "options": [
+            "Có, lưu tùy chọn bật/tắt và cấu hình bằng chrome.storage.local.",
+            "Không cần lưu cấu hình, chạy trực tiếp mỗi khi bấm."
+          ],
+          "detect_answered_keywords": ["lưu cài đặt", "chrome.storage"],
+          "unconfirmed_note": "Chưa chốt lưu cấu hình tiện ích."
+        }
+      ]
+    },
+    {
+      "id": "OOC-02",
+      "name": "Bot tự động hóa tin nhắn / Cảnh báo (Telegram / Discord / Zalo Bot)",
+      "keywords": ["bot telegram", "telegram bot", "bot discord", "bot nhắc", "bot báo giá", "bot tự động gửi", "webhook"],
+      "default_platform": "Dịch vụ kịch bản chạy nền (Python / Node.js) kết nối qua Bot Token trong tệp .env.",
+      "core_rules": [
+        {"rule_id": "R-OOC-BOT1", "condition": "Messaging Bot", "suggestion": "Đọc khóa Bot Token an toàn từ biến môi trường (.env), hỗ trợ lệnh /start, /help hướng dẫn cú pháp và ghi nhật ký lỗi kết nối."}
+      ],
+      "clarification_questions": [
+        {
+          "qid": "bot_interaction",
+          "impact_weight": 95,
+          "question": "Bot hoạt động theo lệnh người dùng gõ vào hay tự động gửi tin theo lịch định kỳ?",
+          "options": [
+            "Phản hồi ngay khi người dùng gõ câu lệnh (ví dụ: /kiemtra, /them, /thongke).",
+            "Chạy ngầm theo lịch hẹn giờ để tự động gửi bản tin / cảnh báo vào nhóm chat.",
+            "Kết hợp cả hai: vừa nhận lệnh tra cứu vừa tự nhắc theo giờ."
+          ],
+          "detect_answered_keywords": ["theo lịch", "định kỳ", "gõ lệnh", "slash"],
+          "unconfirmed_note": "Chưa chốt cơ chế phản hồi theo lệnh hay chạy lịch định kỳ của Bot."
+        },
+        {
+          "qid": "bot_state",
+          "impact_weight": 80,
+          "question": "Dữ liệu mà Bot quản lý được lưu ở đâu?",
+          "options": [
+            "Lưu vào tệp SQLite / JSON cục bộ trên máy chạy Bot.",
+            "Không cần lưu dữ liệu, chỉ tra cứu và trả kết quả tức thời."
+          ],
+          "detect_answered_keywords": ["sqlite", "json", "không cần lưu"],
+          "unconfirmed_note": "Chưa chốt nơi lưu trữ trạng thái của Bot."
+        }
+      ]
+    },
+    {
+      "id": "OOC-03",
+      "name": "Công cụ xử lý Tệp tin & Tài liệu (PDF / Word / Excel / Đổi định dạng / Gộp tách file)",
+      "keywords": ["gộp pdf", "tách pdf", "nén file", "đổi đuôi file", "đọc file pdf", "chuyển pdf sang", "xử lý file", "đổi tên hàng loạt", "quét file trùng", "ocr"],
+      "default_platform": "Ứng dụng Web cục bộ có vùng kéo-thả tệp (Drag & Drop) và tải tệp kết quả về máy.",
+      "core_rules": [
+        {"rule_id": "R-OOC-FILE1", "condition": "File Processor", "suggestion": "Kiểm tra đúng định dạng đuôi tệp và giới hạn dung lượng trước khi xử lý; xử lý xong cho tải tệp kết quả ngay và dọn tệp tạm."}
+      ],
+      "clarification_questions": [
+        {
+          "qid": "file_batch_mode",
+          "impact_weight": 95,
+          "question": "Người dùng xử lý từng tệp lẻ hay tải lên nhiều tệp cùng lúc (hàng loạt)?",
+          "options": [
+            "Hỗ trợ chọn / kéo thả nhiều tệp cùng lúc, sắp xếp thứ tự và tải kết quả (hoặc tệp nén .zip).",
+            "Chỉ xử lý từng tệp đơn lẻ một lần cho đơn giản."
+          ],
+          "detect_answered_keywords": ["nhiều tệp", "hàng loạt", "nhiều file", "1 file"],
+          "unconfirmed_note": "Chưa chốt chế độ xử lý đơn lẻ hay hàng loạt tệp."
+        },
+        {
+          "qid": "file_privacy_local",
+          "impact_weight": 85,
+          "question": "Việc xử lý tệp thực hiện bằng thư viện nội bộ trên máy hay gọi dịch vụ đám mây?",
+          "options": [
+            "Xử lý 100% cục bộ bằng thư viện mã nguồn mở trên máy để bảo mật tài liệu riêng tư.",
+            "Cho phép gọi API đám mây bên ngoài (khi cần OCR nhận diện chữ phức tạp)."
+          ],
+          "detect_answered_keywords": ["cục bộ", "bảo mật", "api"],
+          "unconfirmed_note": "Chưa chốt yêu cầu xử lý tệp ngoại tuyến hay qua API."
+        }
+      ]
+    },
+    {
+      "id": "OOC-04",
+      "name": "Hệ thống Giám sát Cảm biến / IoT / Điều khiển thiết bị (IoT & Monitoring)",
+      "keywords": ["iot", "cảm biến", "nhiệt độ", "độ ẩm", "tưới cây", "nhà kính", "esp32", "arduino", "mqtt", "giám sát thiết bị"],
+      "default_platform": "Bảng điều khiển Web theo dõi thông số thời gian thực kết hợp bộ tạo dữ liệu mô phỏng (Simulator) để kiểm thử khi chưa cắm mạch thật.",
+      "core_rules": [
+        {"rule_id": "R-OOC-IOT1", "condition": "IoT System", "suggestion": "Luôn kèm chế độ giả lập dữ liệu cảm biến (Mock Sensor Mode) để chạy thử toàn bộ giao diện và cảnh báo ngay trên máy tính khi chưa nối phần cứng thật."}
+      ],
+      "clarification_questions": [
+        {
+          "qid": "iot_control_or_view",
+          "impact_weight": 95,
+          "question": "Giao diện chỉ hiển thị thông số/cảnh báo hay có cả nút bấm điều khiển bật-tắt thiết bị?",
+          "options": [
+            "Có cả hai: hiển thị biểu đồ thông số, cảnh báo vượt ngưỡng và nút bật/tắt (thủ công hoặc tự động).",
+            "Chỉ theo dõi số liệu cảm biến và lịch sử đo theo thời gian."
+          ],
+          "detect_answered_keywords": ["bật tắt", "điều khiển", "chỉ theo dõi"],
+          "unconfirmed_note": "Chưa chốt chiều điều khiển ngược xuống thiết bị."
+        },
+        {
+          "qid": "iot_hardware_sim",
+          "impact_weight": 85,
+          "question": "Ở bản đầu tiên, dữ liệu cảm biến kết nối phần cứng thật qua giao thức nào hay dùng bộ giả lập?",
+          "options": [
+            "Tích hợp sẵn bộ sinh dữ liệu giả lập + cổng HTTP/MQTT cấu hình được để dễ test trên máy tính.",
+            "Đọc trực tiếp qua cổng nối tiếp (Serial/COM) hoặc tệp nhật ký đo."
+          ],
+          "detect_answered_keywords": ["mqtt", "http", "serial", "giả lập"],
+          "unconfirmed_note": "Chưa chốt giao thức phần cứng; đề xuất kèm sẵn chế độ giả lập cảm biến."
+        }
+      ]
+    }
+  ]
+}

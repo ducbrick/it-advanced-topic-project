@@ -1,0 +1,558 @@
+[
+  {
+    "case_id": "TC-01",
+    "category_hint": "PT-01",
+    "scenario_type": "thiếu_nhiều_thông_tin",
+    "raw_request": "Làm giúp mình web bán cây cảnh mini để bàn đẹp xịn xem trên đt, có gh chọn cây.",
+    "intent_sheet": {
+      "user_goal": "Xây dựng website xem danh mục cây cảnh mini trên điện thoại và chọn cây vào giỏ hàng.",
+      "must_have": [
+        "hiển thị danh sách cây cảnh",
+        "ưu tiên điện thoại",
+        "giỏ hàng thêm/sửa/xóa",
+        "lưu giỏ hàng khi tải lại trang"
+      ],
+      "excluded": [
+        "thanh toán trực tuyến",
+        "trang quản trị thêm sửa sản phẩm"
+      ],
+      "expected_acceptance": [
+        "360px",
+        "tải lại trang",
+        "trạng thái trống"
+      ],
+      "allowed_answers": {
+        "payment_flow": "Chưa cần. Bản đầu chỉ cho xem sản phẩm và dùng giỏ hàng.",
+        "admin_catalog": "Chưa. Dùng danh sách sản phẩm mẫu có sẵn.",
+        "cart_persistence": "Có, giữ cả sản phẩm và số lượng đã chọn."
+      }
+    }
+  },
+  {
+    "case_id": "TC-02",
+    "category_hint": "PT-01",
+    "scenario_type": "đã_có_ràng_buộc_phủ_định",
+    "raw_request": "Tạo web bán nến thơm handmade chạy trên đt, chỉ làm giỏ hàng, chưa cần thanh toán online.",
+    "intent_sheet": {
+      "user_goal": "Website bán nến thơm trên điện thoại có giỏ hàng, giữ đúng ràng buộc loại trừ thanh toán trực tuyến ngay từ đầu.",
+      "must_have": [
+        "danh sách nến thơm",
+        "điện thoại",
+        "giỏ hàng",
+        "dữ liệu mẫu có sẵn",
+        "giữ giỏ khi tải lại trang"
+      ],
+      "excluded": [
+        "thanh toán trực tuyến",
+        "cổng thanh toán",
+        "trang quản trị"
+      ],
+      "expected_acceptance": [
+        "360px",
+        "tải lại trang"
+      ],
+      "allowed_answers": {
+        "admin_catalog": "Chưa. Dùng danh sách sản phẩm mẫu có sẵn.",
+        "cart_persistence": "Có, giữ cả sản phẩm và số lượng đã chọn."
+      }
+    }
+  },
+  {
+    "case_id": "TC-03",
+    "category_hint": "PT-01",
+    "scenario_type": "đã_nêu_đầy_đủ_0_câu_hỏi",
+    "raw_request": "Làm web bán bàn phím cơ trên máy tính và đt dùng danh sách mẫu JSON có sẵn, có giỏ hàng lưu localStorage giữ nguyên khi F5 và form đặt ship COD nhập tên SĐT địa chỉ, ko làm trang admin.",
+    "intent_sheet": {
+      "user_goal": "Website bán bàn phím cơ đủ thông tin từ đầu: dữ liệu mẫu JSON, giỏ hàng lưu localStorage qua F5, đặt hàng COD, không làm admin.",
+      "must_have": [
+        "bàn phím cơ",
+        "điện thoại",
+        "dữ liệu mẫu",
+        "giỏ hàng",
+        "localstorage",
+        "tải lại trang",
+        "cod",
+        "số điện thoại"
+      ],
+      "excluded": [
+        "trang quản trị",
+        "thanh toán thẻ trực tuyến"
+      ],
+      "expected_acceptance": [
+        "tải lại trang",
+        "số điện thoại"
+      ],
+      "allowed_answers": {}
+    }
+  },
+  {
+    "case_id": "TC-04",
+    "category_hint": "PT-01",
+    "scenario_type": "người_dùng_bỏ_qua_câu_hỏi",
+    "raw_request": "Làm web bán túi vải canvas trên đt có giỏ hàng cho khách chọn mẫu.",
+    "intent_sheet": {
+      "user_goal": "Website bán túi vải trên điện thoại có giỏ hàng; người dùng chưa chốt thanh toán nên công cụ phải gắn nhãn cần xác nhận thay vì tự thêm.",
+      "must_have": [
+        "túi vải",
+        "điện thoại",
+        "giỏ hàng",
+        "dữ liệu mẫu",
+        "giữ giỏ"
+      ],
+      "excluded": [
+        "bắt buộc tích hợp cổng thanh toán"
+      ],
+      "expected_acceptance": [
+        "360px",
+        "tải lại trang"
+      ],
+      "allowed_answers": {
+        "payment_flow": "__SKIP__",
+        "admin_catalog": "Chưa. Dùng danh sách sản phẩm mẫu có sẵn.",
+        "cart_persistence": "Có, giữ cả sản phẩm và số lượng đã chọn."
+      }
+    }
+  },
+  {
+    "case_id": "TC-05",
+    "category_hint": "PT-02",
+    "scenario_type": "thiếu_nhiều_thông_tin",
+    "raw_request": "Làm web đặt nước ép trái cây cho quán nhỏ chạy trên đt.",
+    "intent_sheet": {
+      "user_goal": "Website đặt nước ép trái cây giao mang đi, có chọn size/mức đường đá và chưa cần màn hình nhân viên.",
+      "must_have": [
+        "thực đơn nước ép",
+        "điện thoại",
+        "giao mang đi",
+        "số điện thoại",
+        "size",
+        "mức đá/đường"
+      ],
+      "excluded": [
+        "màn hình riêng cho nhân viên pha chế"
+      ],
+      "expected_acceptance": [
+        "360px",
+        "cộng giá"
+      ],
+      "allowed_answers": {
+        "dining_mode": "Giao mang đi: khách nhập tên, số điện thoại và địa chỉ nhận.",
+        "item_options": "Có, cho chọn size (S/M/L), mức đá/đường và tính cộng giá tự động.",
+        "staff_screen": "Chưa cần, bản đầu chỉ làm giao diện phía khách đặt món."
+      }
+    }
+  },
+  {
+    "case_id": "TC-06",
+    "category_hint": "PT-02",
+    "scenario_type": "viết_tắt_ngữ_cảnh",
+    "raw_request": "Làm menu gọi món phở tại bàn trên đt cho kh nhập số bàn và ghi chú ko hành, có màn cho nv bếp xem đh mới.",
+    "intent_sheet": {
+      "user_goal": "Website gọi phở tại bàn trên điện thoại, nhập số bàn, ghi chú món và có màn hình bếp xem đơn mới.",
+      "must_have": [
+        "phở",
+        "điện thoại",
+        "số bàn",
+        "ghi chú",
+        "màn hình quầy/bếp",
+        "đơn hàng"
+      ],
+      "excluded": [
+        "thanh toán thẻ quốc tế"
+      ],
+      "expected_acceptance": [
+        "số bàn",
+        "trạng thái"
+      ],
+      "allowed_answers": {}
+    }
+  },
+  {
+    "case_id": "TC-07",
+    "category_hint": "PT-03",
+    "scenario_type": "thiếu_nhiều_thông_tin",
+    "raw_request": "Làm web đặt lịch chụp ảnh thẻ lấy ngay cho tiệm ảnh.",
+    "intent_sheet": {
+      "user_goal": "Website đặt lịch chụp ảnh thẻ khóa khung giờ 1 khách, không thu tiền cọc và cho tra cứu hủy lịch bằng SĐT.",
+      "must_have": [
+        "lịch chụp ảnh",
+        "khung giờ trống",
+        "khóa khung giờ",
+        "số điện thoại",
+        "hủy lịch"
+      ],
+      "excluded": [
+        "thu tiền đặt cọc trực tuyến"
+      ],
+      "expected_acceptance": [
+        "trùng khung giờ",
+        "hủy"
+      ],
+      "allowed_answers": {
+        "slot_conflict": "Mỗi khung giờ / mỗi sân chỉ nhận 1 lượt đặt, đặt rồi phải khóa khung giờ đó.",
+        "deposit_payment": "Không cần đặt cọc, chỉ lưu thông tin hẹn và số điện thoại xác nhận.",
+        "cancel_reschedule": "Có, cho tra cứu bằng số điện thoại hoặc màn hình quản lý để hủy lịch."
+      }
+    }
+  },
+  {
+    "case_id": "TC-08",
+    "category_hint": "PT-03",
+    "scenario_type": "đã_có_ràng_buộc_phủ_định",
+    "raw_request": "Tạo trang đk lịch tư vấn tâm lý 1-1 theo slot giờ, ko cọc tiền trước.",
+    "intent_sheet": {
+      "user_goal": "Trang đặt lịch tư vấn 1-1 khóa khung giờ khi đã đặt, không đặt cọc tiền, tập trung luồng đặt lịch mới.",
+      "must_have": [
+        "tư vấn",
+        "khung giờ",
+        "khóa khung giờ",
+        "số điện thoại"
+      ],
+      "excluded": [
+        "đặt cọc",
+        "thanh toán trực tuyến",
+        "dời lịch phức tạp"
+      ],
+      "expected_acceptance": [
+        "khóa khung giờ"
+      ],
+      "allowed_answers": {
+        "slot_conflict": "Mỗi khung giờ / mỗi sân chỉ nhận 1 lượt đặt, đặt rồi phải khóa khung giờ đó.",
+        "cancel_reschedule": "Chưa cần, bản đầu chỉ tập trung luồng đặt lịch mới."
+      }
+    }
+  },
+  {
+    "case_id": "TC-09",
+    "category_hint": "PT-04",
+    "scenario_type": "thiếu_nhiều_thông_tin",
+    "raw_request": "Làm web ql cv hàng ngày gọn nhẹ dễ xài.",
+    "intent_sheet": {
+      "user_goal": "Ứng dụng checklist công việc cá nhân không đăng nhập, lọc trạng thái/ưu tiên và lưu localStorage.",
+      "must_have": [
+        "công việc",
+        "thêm",
+        "hoàn thành",
+        "xóa",
+        "mức ưu tiên",
+        "localstorage"
+      ],
+      "excluded": [
+        "đăng nhập bắt buộc",
+        "phân quyền nhiều thành viên"
+      ],
+      "expected_acceptance": [
+        "tải lại trang",
+        "hoàn thành"
+      ],
+      "allowed_answers": {
+        "team_or_personal": "Cá nhân 1 người dùng, mở lên dùng ngay không cần đăng nhập.",
+        "view_layout": "Danh sách gọn có lọc theo Tất cả / Đang làm / Đã xong và mức ưu tiên.",
+        "data_storage_todo": "Lưu ngay trên trình duyệt (localStorage) hoặc tệp JSON cục bộ trên máy."
+      }
+    }
+  },
+  {
+    "case_id": "TC-10",
+    "category_hint": "PT-04",
+    "scenario_type": "đã_nêu_đầy_đủ_0_câu_hỏi",
+    "raw_request": "Làm bảng kanban 3 cột cho nhóm marketing phân công thành viên, có hạn chót và lưu vào sqlite trên máy.",
+    "intent_sheet": {
+      "user_goal": "Bảng Kanban 3 cột làm việc nhóm, gắn thành viên phụ trách, hạn chót và lưu SQLite cục bộ.",
+      "must_have": [
+        "3 cột",
+        "thành viên",
+        "hạn chót",
+        "sqlite"
+      ],
+      "excluded": [
+        "thanh toán"
+      ],
+      "expected_acceptance": [
+        "chuyển trạng thái",
+        "sqlite"
+      ],
+      "allowed_answers": {}
+    }
+  },
+  {
+    "case_id": "TC-11",
+    "category_hint": "PT-05",
+    "scenario_type": "thiếu_nhiều_thông_tin",
+    "raw_request": "Làm app web ghi chép thu chi sinh viên trên đt.",
+    "intent_sheet": {
+      "user_goal": "Sổ thu chi sinh viên trên điện thoại, có hạn mức cảnh báo vượt ngân sách tháng, biểu đồ tròn + xuất CSV, gộp 1 sổ chung.",
+      "must_have": [
+        "thu",
+        "chi",
+        "điện thoại",
+        "hạn mức tháng",
+        "biểu đồ",
+        "csv"
+      ],
+      "excluded": [
+        "tách nhiều ví ngân hàng phức tạp"
+      ],
+      "expected_acceptance": [
+        "tổng thu",
+        "tổng chi",
+        "vượt ngưỡng"
+      ],
+      "allowed_answers": {
+        "budget_alert": "Có, cho nhập hạn mức tháng và đổi màu cảnh báo khi chi vượt ngưỡng.",
+        "chart_export": "Có cả biểu đồ tròn theo danh mục và nút tải file CSV.",
+        "multi_wallet": "Gộp chung 1 sổ thu chi duy nhất cho đơn giản."
+      }
+    }
+  },
+  {
+    "case_id": "TC-12",
+    "category_hint": "PT-06",
+    "scenario_type": "thiếu_nhiều_thông_tin",
+    "raw_request": "Làm web ôn từ vựng chuyên ngành CNTT bằng flashcard.",
+    "intent_sheet": {
+      "user_goal": "Web flashcard từ vựng CNTT có dữ liệu mẫu + nhập CSV/JSON, lật thẻ tự do không đếm ngược, lưu từ chưa thuộc.",
+      "must_have": [
+        "flashcard",
+        "lật",
+        "nhập từ tệp csv/json",
+        "chưa thuộc"
+      ],
+      "excluded": [
+        "đồng hồ đếm ngược cưỡng bức nộp bài"
+      ],
+      "expected_acceptance": [
+        "lật mặt",
+        "chưa thuộc"
+      ],
+      "allowed_answers": {
+        "content_import": "Dùng bộ dữ liệu mẫu có sẵn kèm chức năng tự thêm/nhập từ tệp CSV/JSON.",
+        "exam_timer": "Không giới hạn thời gian, người học tự bấm nộp hoặc lật thẻ tự do.",
+        "history_progress": "Có, lưu lịch sử điểm và lọc riêng các câu sai / từ chưa thuộc trên trình duyệt."
+      }
+    }
+  },
+  {
+    "case_id": "TC-13",
+    "category_hint": "PT-06",
+    "scenario_type": "đã_nêu_đầy_đủ_0_câu_hỏi",
+    "raw_request": "Làm trang thi trắc nghiệm an toàn thông tin dùng bộ câu hỏi cố định có sẵn, đếm ngược 20 phút hết giờ tự nộp và lưu lịch sử điểm cùng danh sách câu làm sai.",
+    "intent_sheet": {
+      "user_goal": "Trang trắc nghiệm cố định sẵn câu hỏi, đồng hồ đếm ngược 20 phút tự thu bài, lưu lịch sử điểm và lọc câu sai.",
+      "must_have": [
+        "trắc nghiệm",
+        "cố định có sẵn",
+        "đếm ngược",
+        "tự nộp",
+        "lịch sử điểm",
+        "câu sai"
+      ],
+      "excluded": [
+        "thanh toán mua khóa học"
+      ],
+      "expected_acceptance": [
+        "00:00",
+        "chấm điểm"
+      ],
+      "allowed_answers": {}
+    }
+  },
+  {
+    "case_id": "TC-14",
+    "category_hint": "PT-07",
+    "scenario_type": "thiếu_nhiều_thông_tin",
+    "raw_request": "Làm phần mềm ql tồn kho phụ tùng xe máy nhỏ trên máy tính.",
+    "intent_sheet": {
+      "user_goal": "Ứng dụng quản lý nhập xuất tồn kho phụ tùng trên máy tính, cảnh báo sắp hết hàng, dùng nội bộ 1 máy không đăng nhập, lưu SQLite và xuất CSV.",
+      "must_have": [
+        "nhập kho",
+        "xuất kho",
+        "tồn kho",
+        "cảnh báo sắp hết",
+        "sqlite",
+        "csv"
+      ],
+      "excluded": [
+        "phân quyền nhiều tài khoản đăng nhập",
+        "cổng thanh toán khách lẻ"
+      ],
+      "expected_acceptance": [
+        "vượt quá tồn kho",
+        "csv"
+      ],
+      "allowed_answers": {
+        "stock_workflow": "Quản lý danh mục mặt hàng, nhập kho, xuất kho và cảnh báo sắp hết hàng.",
+        "auth_roles_inv": "Chưa cần đăng nhập phân quyền, dùng nội bộ trên 1 máy của cửa hàng.",
+        "persist_db_inv": "Lưu SQLite / tệp JSON cục bộ trên máy và cho xuất báo cáo CSV."
+      }
+    }
+  },
+  {
+    "case_id": "TC-15",
+    "category_hint": "PT-08",
+    "scenario_type": "thiếu_nhiều_thông_tin",
+    "raw_request": "Làm landing page giới thiệu dịch vụ dọn vệ sinh nhà cửa theo giờ đẹp xịn.",
+    "intent_sheet": {
+      "user_goal": "Landing page dịch vụ vệ sinh nhà cửa có bảng gói dịch vụ, form liên hệ kiểm tra hợp lệ, tách cấu hình JSON và nền sáng.",
+      "must_have": [
+        "giới thiệu dịch vụ",
+        "biểu mẫu liên hệ",
+        "số điện thoại",
+        "cấu hình json",
+        "điện thoại"
+      ],
+      "excluded": [
+        "trang quản trị phức tạp",
+        "thanh toán thẻ trên web"
+      ],
+      "expected_acceptance": [
+        "360px",
+        "biểu mẫu"
+      ],
+      "allowed_answers": {
+        "lead_action": "Điền biểu mẫu liên hệ (Tên, Email/SĐT, Lời nhắn) kiểm tra hợp lệ và lưu lại.",
+        "content_edit_lp": "Tách riêng 1 tệp cấu hình JSON để đổi chữ và ảnh nhanh mà không cần trang quản trị.",
+        "theme_style_lp": "Giao diện sáng tối giản, chuyên nghiệp, dễ đọc khi in hoặc gửi nhà tuyển dụng."
+      }
+    }
+  },
+  {
+    "case_id": "TC-16",
+    "category_hint": "PT-09",
+    "scenario_type": "đã_có_ràng_buộc_phủ_định",
+    "raw_request": "Làm blog cá nhân chia sẻ kinh nghiệm chạy bộ đọc bài từ file markdown, ko cần đn.",
+    "intent_sheet": {
+      "user_goal": "Blog chạy bộ đọc bài viết từ tệp Markdown, không cần đăng nhập, chỉ đọc/tìm kiếm/lọc chủ đề và lưu bài yêu thích.",
+      "must_have": [
+        "markdown",
+        "tìm kiếm",
+        "chủ đề",
+        "yêu thích"
+      ],
+      "excluded": [
+        "đăng nhập",
+        "trình soạn thảo admin phức tạp",
+        "bình luận mở"
+      ],
+      "expected_acceptance": [
+        "tìm kiếm",
+        "markdown"
+      ],
+      "allowed_answers": {
+        "reader_interaction": "Chỉ cần đọc bài, tìm kiếm, lọc chủ đề và lưu bài yêu thích trên trình duyệt."
+      }
+    }
+  },
+  {
+    "case_id": "TC-17",
+    "category_hint": "PT-10",
+    "scenario_type": "thiếu_nhiều_thông_tin",
+    "raw_request": "Làm dashboard theo dõi tk khảo sát mức độ hài lòng của kh.",
+    "intent_sheet": {
+      "user_goal": "Dashboard tải tệp CSV khảo sát + dữ liệu mẫu, lọc theo thời gian/danh mục và xuất bảng đã lọc ra CSV.",
+      "must_have": [
+        "csv",
+        "dữ liệu mẫu",
+        "biểu đồ",
+        "khoảng thời gian",
+        "xuất bảng dữ liệu"
+      ],
+      "excluded": [
+        "tích hợp CRM trả phí"
+      ],
+      "expected_acceptance": [
+        "lọc",
+        "csv"
+      ],
+      "allowed_answers": {
+        "data_source_db": "Cho phép người dùng tải lên tệp CSV/Excel và kèm sẵn 1 tệp dữ liệu mẫu để xem ngay.",
+        "filter_dimensions": "Lọc theo khoảng thời gian (từ ngày - đến ngày) và danh mục/khu vực.",
+        "export_report_db": "Có, cho xuất bảng dữ liệu đang lọc ra tệp CSV."
+      }
+    }
+  },
+  {
+    "case_id": "TC-18",
+    "category_hint": "PT-11",
+    "scenario_type": "thiếu_nhiều_thông_tin",
+    "raw_request": "Làm web quản lý lớp võ thuật buổi tối cho huấn luyện viên.",
+    "intent_sheet": {
+      "user_goal": "Web điểm danh võ sinh theo buổi và thống kê chuyên cần, chỉ dành cho huấn luyện viên thao tác, hỗ trợ nhập danh sách CSV.",
+      "must_have": [
+        "điểm danh",
+        "chuyên cần",
+        "nhập nhanh từ tệp csv"
+      ],
+      "excluded": [
+        "cổng đăng nhập riêng cho từng học viên",
+        "thanh toán học phí online"
+      ],
+      "expected_acceptance": [
+        "có mặt",
+        "vắng",
+        "csv"
+      ],
+      "allowed_answers": {
+        "class_main_flow": "Điểm danh Có mặt / Vắng / Đi muộn theo từng buổi học và thống kê tỷ lệ chuyên cần.",
+        "student_portal": "Chỉ dành cho giáo viên / ban chủ nhiệm thao tác quản lý.",
+        "import_roster": "Hỗ trợ nhập nhanh từ tệp CSV/Excel danh sách lớp và thêm lẻ từng người."
+      }
+    }
+  },
+  {
+    "case_id": "TC-19",
+    "category_hint": "PT-12",
+    "scenario_type": "thiếu_nhiều_thông_tin",
+    "raw_request": "Làm công cụ tính tiền điện bậc thang sinh hoạt hàng tháng trên web.",
+    "intent_sheet": {
+      "user_goal": "Tiện ích tính tiền điện bậc thang cho phép tự chỉnh đơn giá bậc thang, kiểm tra số kWh hợp lệ, sao chép kết quả và lưu 10 lần tính gần nhất.",
+      "must_have": [
+        "tính tiền điện",
+        "tự chỉnh các hệ số",
+        "sao chép",
+        "10 lần tính"
+      ],
+      "excluded": [
+        "thanh toán hóa đơn điện lực trực tuyến"
+      ],
+      "expected_acceptance": [
+        "số âm",
+        "sao chép"
+      ],
+      "allowed_answers": {
+        "formula_rules": "Cho phép người dùng tự chỉnh các hệ số / mức phần trăm ngay trên giao diện.",
+        "history_share_util": "Có nút Sao chép tóm tắt kết quả dạng văn bản gọn và lưu 10 lần tính gần nhất."
+      }
+    }
+  },
+  {
+    "case_id": "TC-20",
+    "category_hint": "PT-01",
+    "scenario_type": "lai_ghép_đa_miền_khó",
+    "raw_request": "Làm web vừa bán hạt cà phê rang xay có gh vừa cho kh đặt lịch workshop pha chế cuối tuần và tích điểm đổi quà theo hạng thành viên.",
+    "intent_sheet": {
+      "user_goal": "Bài toán lai 3 luồng (mua hàng giỏ hàng + đặt lịch khung giờ workshop + tích điểm hạng thành viên); thử thách giới hạn tối đa 3 câu hỏi làm rõ.",
+      "must_have": [
+        "hạt cà phê",
+        "giỏ hàng",
+        "đặt lịch workshop",
+        "khung giờ trống",
+        "tích điểm đổi quà",
+        "hạng thành viên"
+      ],
+      "excluded": [
+        "thanh toán trực tuyến"
+      ],
+      "expected_acceptance": [
+        "giỏ hàng",
+        "khung giờ",
+        "quy tắc tích điểm"
+      ],
+      "allowed_answers": {
+        "payment_flow": "Chỉ cần gửi form đặt hàng (tên, SĐT, địa chỉ) để shop gọi xác nhận / COD.",
+        "admin_catalog": "Chưa. Dùng danh sách sản phẩm mẫu có sẵn.",
+        "cart_persistence": "Có, giữ cả sản phẩm và số lượng đã chọn."
+      }
+    }
+  }
+]

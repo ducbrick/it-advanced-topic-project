@@ -1,0 +1,223 @@
+[
+  {
+    "template_id": "TPL-01",
+    "product_type_id": "PT-01",
+    "title": "Website bán quần áo di động có giỏ hàng lưu localStorage (Mẫu chuẩn Slide 8)",
+    "sample_input": "Làm web bán quần áo đẹp xịn chạy trên điện thoại, có giỏ hàng.",
+    "key_highlights": [
+      "360px không cuộn ngang",
+      "Thêm/đổi số lượng/xóa giỏ",
+      "Giữ giỏ sau tải lại trang",
+      "Loại trừ thanh toán & admin"
+    ]
+  },
+  {
+    "template_id": "TPL-02",
+    "product_type_id": "PT-01",
+    "title": "Website bán phụ kiện điện thoại gửi đơn đặt hàng COD",
+    "sample_input": "Làm web bán ốp lưng tai nghe, khách chọn sp rồi điền sđt địa chỉ đặt ship cod.",
+    "key_highlights": [
+      "Lọc theo dòng máy",
+      "Biểu mẫu đặt hàng kiểm tra SĐT 10 số",
+      "Tạo mã đơn tạm tính"
+    ]
+  },
+  {
+    "template_id": "TPL-03",
+    "product_type_id": "PT-02",
+    "title": "Thực đơn điện tử gọi món tại bàn cho quán cà phê",
+    "sample_input": "Làm menu web cho quán cà phê khách quét qr tại bàn chọn món ít đá ít đường.",
+    "key_highlights": [
+      "Chọn số bàn",
+      "Tùy chọn mức đá/đường",
+      "Màn hình quầy nhận đơn"
+    ]
+  },
+  {
+    "template_id": "TPL-04",
+    "product_type_id": "PT-02",
+    "title": "Website đặt trà sữa giao tận nơi có tính giá topping",
+    "sample_input": "Web đặt trà sữa online cho chọn size M L và thêm trân châu cộng tiền.",
+    "key_highlights": [
+      "Tính giá động theo size + topping",
+      "Form thông tin giao hàng",
+      "Tóm tắt hóa đơn"
+    ]
+  },
+  {
+    "template_id": "TPL-05",
+    "product_type_id": "PT-03",
+    "title": "Website đặt lịch cắt tóc theo khung giờ chống trùng lịch",
+    "sample_input": "Làm trang booking lịch cắt tóc nam chọn thợ và giờ trống ko cần cọc.",
+    "key_highlights": [
+      "Hiển thị slot 30 phút",
+      "Khóa giờ đã có khách đặt",
+      "Tra cứu lịch bằng SĐT"
+    ]
+  },
+  {
+    "template_id": "TPL-06",
+    "product_type_id": "PT-03",
+    "title": "Hệ thống đặt sân cầu lông theo ca trong ngày",
+    "sample_input": "Làm web đặt sân cầu lông 4 sân theo khung giờ chiều tối cho khách xem sân trống.",
+    "key_highlights": [
+      "Lưới trạng thái 4 sân x khung giờ",
+      "Đánh dấu sân đã kín",
+      "Quản lý hủy sân"
+    ]
+  },
+  {
+    "template_id": "TPL-07",
+    "product_type_id": "PT-04",
+    "title": "Ứng dụng nhắc việc cá nhân lưu trình duyệt có lọc mức ưu tiên",
+    "sample_input": "Làm app todo cá nhân đơn giản ko cần đn, có hạn chót và lọc việc gấp.",
+    "key_highlights": [
+      "Thêm/sửa/xóa/hoàn thành",
+      "Gắn nhãn Cao-Trung bình-Thấp",
+      "Lưu localStorage"
+    ]
+  },
+  {
+    "template_id": "TPL-08",
+    "product_type_id": "PT-04",
+    "title": "Bảng Kanban quản lý công việc nhóm nhỏ 3 cột",
+    "sample_input": "Làm bảng kanban 3 cột chia việc cho nhóm đồ án, gắn tên người làm.",
+    "key_highlights": [
+      "Chuyển cột Cần làm - Đang làm - Xong",
+      "Lọc theo thành viên",
+      "Lưu tệp JSON/SQLite"
+    ]
+  },
+  {
+    "template_id": "TPL-09",
+    "product_type_id": "PT-05",
+    "title": "Sổ ghi chép thu chi cá nhân có cảnh báo vượt hạn mức tháng",
+    "sample_input": "Làm web ghi chi tiêu hàng ngày trên đt, đặt ngân sách tháng vượt thì báo đỏ.",
+    "key_highlights": [
+      "Nhập nhanh thu/chi",
+      "Thanh tiến độ ngân sách tháng",
+      "Biểu đồ tròn theo danh mục"
+    ]
+  },
+  {
+    "template_id": "TPL-10",
+    "product_type_id": "PT-05",
+    "title": "Sổ thu chi hộ kinh doanh nhỏ xuất báo cáo CSV tiếng Việt",
+    "sample_input": "Làm sổ thu chi tiệm tạp hóa lọc theo ngày và xuất file mở excel xem.",
+    "key_highlights": [
+      "Lọc từ ngày - đến ngày",
+      "Tính tổng thu/chi/tồn quỹ",
+      "Xuất CSV UTF-8-SIG"
+    ]
+  },
+  {
+    "template_id": "TPL-11",
+    "product_type_id": "PT-06",
+    "title": "Ứng dụng thẻ lật Flashcard học từ vựng tiếng Anh",
+    "sample_input": "Làm web flashcard học từ vựng ielts lật thẻ và lọc lại từ chưa thuộc.",
+    "key_highlights": [
+      "Hiệu ứng lật mặt trước/sau",
+      "Đánh dấu Đã thuộc/Chưa thuộc",
+      "Nhập thêm bộ từ JSON/CSV"
+    ]
+  },
+  {
+    "template_id": "TPL-12",
+    "product_type_id": "PT-06",
+    "title": "Website làm bài thi trắc nghiệm có đồng hồ đếm ngược",
+    "sample_input": "Làm trang thi quiz 20 câu có đếm ngược 15 phút hết giờ tự nộp và báo câu sai.",
+    "key_highlights": [
+      "Đồng hồ đếm ngược tự nộp",
+      "Chấm điểm trên tổng câu",
+      "Xem lại giải thích câu sai"
+    ]
+  },
+  {
+    "template_id": "TPL-13",
+    "product_type_id": "PT-07",
+    "title": "Phần mềm quản lý nhập xuất tồn kho cửa hàng linh kiện",
+    "sample_input": "Làm phần mềm ql tồn kho linh kiện nhập xuất hàng và báo mã nào sắp hết.",
+    "key_highlights": [
+      "Phiếu nhập/xuất cập nhật tồn",
+      "Chặn xuất âm kho",
+      "Cảnh báo dưới định mức tồn tối thiểu"
+    ]
+  },
+  {
+    "template_id": "TPL-14",
+    "product_type_id": "PT-07",
+    "title": "Màn hình tính tiền nhanh tại quầy (Mini POS) tiệm tạp hóa",
+    "sample_input": "Làm màn hình pos tính tiền tại quầy tìm sp nhanh, nhập tiền khách đưa tính tiền thối.",
+    "key_highlights": [
+      "Tìm nhanh theo mã/tên",
+      "Tự tính tiền thừa trả khách",
+      "Xem hóa đơn vừa thanh toán"
+    ]
+  },
+  {
+    "template_id": "TPL-15",
+    "product_type_id": "PT-08",
+    "title": "Website Portfolio giới thiệu dự án sinh viên CNTT",
+    "sample_input": "Làm web portfolio cá nhân cho sv it khoe đồ án, kỹ năng và tải file cv pdf.",
+    "key_highlights": [
+      "Khối kỹ năng & thẻ dự án kèm link GitHub",
+      "Nút tải CV PDF",
+      "Chuyển chế độ Sáng/Tối"
+    ]
+  },
+  {
+    "template_id": "TPL-16",
+    "product_type_id": "PT-08",
+    "title": "Landing Page giới thiệu khóa học có biểu mẫu đăng ký tư vấn",
+    "sample_input": "Làm ldp giới thiệu lớp tiếng anh giao tiếp, có lịch khai giảng và form đk tư vấn.",
+    "key_highlights": [
+      "Bố cục lợi ích - lộ trình - học phí",
+      "Form thu SĐT kiểm tra hợp lệ",
+      "Lưu danh sách đăng ký"
+    ]
+  },
+  {
+    "template_id": "TPL-17",
+    "product_type_id": "PT-09",
+    "title": "Blog chia sẻ công thức nấu ăn có tìm kiếm theo nguyên liệu",
+    "sample_input": "Làm blog nấu ăn tìm món theo nguyên liệu có sẵn, ko cần đn.",
+    "key_highlights": [
+      "Tìm theo tên món/nguyên liệu",
+      "Trang chi tiết danh sách nguyên liệu & các bước",
+      "Lưu món yêu thích"
+    ]
+  },
+  {
+    "template_id": "TPL-18",
+    "product_type_id": "PT-10",
+    "title": "Dashboard phân tích doanh số bán hàng từ tệp CSV",
+    "sample_input": "Làm dashboard tải file csv đơn hàng lên xem biểu đồ doanh thu theo tháng và mặt hàng.",
+    "key_highlights": [
+      "Tải file CSV + dữ liệu mẫu sẵn có",
+      "Thẻ KPI tổng doanh thu/số đơn",
+      "Bộ lọc tháng cập nhật biểu đồ"
+    ]
+  },
+  {
+    "template_id": "TPL-19",
+    "product_type_id": "PT-11",
+    "title": "Công cụ điểm danh buổi sinh hoạt câu lạc bộ sinh viên",
+    "sample_input": "Làm web điểm danh thành viên clb theo từng buổi và xem ai vắng quá 3 buổi.",
+    "key_highlights": [
+      "Bảng tích Có mặt/Vắng/Có phép",
+      "Tổng hợp số buổi vắng",
+      "Nhập danh sách thành viên CSV"
+    ]
+  },
+  {
+    "template_id": "TPL-20",
+    "product_type_id": "PT-12",
+    "title": "Tiện ích chia tiền ăn uống nhóm bạn (Bill Splitter)",
+    "sample_input": "Làm tool chia tiền đi ăn nhóm bạn có tính ship và giảm giá theo tỷ lệ từng món.",
+    "key_highlights": [
+      "Nhập danh sách người & món",
+      "Phân bổ phí ship/giảm giá công bằng",
+      "Sao chép tóm tắt gửi Zalo"
+    ]
+  }
+]

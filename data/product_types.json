@@ -1,0 +1,1130 @@
+[
+  {
+    "id": "PT-01",
+    "name": "Website cửa hàng thương mại điện tử (E-commerce)",
+    "keywords": [
+      "bán quần áo",
+      "bán áo",
+      "bán giày",
+      "bán hàng",
+      "shop",
+      "cửa hàng",
+      "giỏ hàng",
+      "bán mỹ phẩm",
+      "bán sách",
+      "bán phụ kiện",
+      "bán đồ",
+      "mua hàng"
+    ],
+    "default_platform": "Website ưu tiên trình duyệt trên điện thoại và tương thích máy tính.",
+    "core_rules": [
+      {
+        "rule_id": "R-EC-01",
+        "condition": " Luôn áp dụng cho cửa hàng",
+        "suggestion": "Hiển thị danh sách sản phẩm gồm ảnh, tên, giá và màn hình xem chi tiết sản phẩm."
+      },
+      {
+        "rule_id": "R-EC-02",
+        "condition": "Khi có giỏ hàng",
+        "suggestion": "Giỏ hàng cần hỗ trợ thêm sản phẩm, tăng/giảm số lượng, xóa mặt hàng và tính tổng tiền tạm tính."
+      },
+      {
+        "rule_id": "R-EC-03",
+        "condition": "Khi chưa nêu thanh toán",
+        "suggestion": "Không tự động ép tích hợp cổng thanh toán trực tuyến nếu chủ shop chưa xác nhận."
+      }
+    ],
+    "clarification_questions": [
+      {
+        "qid": "payment_flow",
+        "impact_weight": 100,
+        "question": "Khách có cần thanh toán trực tuyến ngay trên web không?",
+        "options": [
+          "Chưa cần. Bản đầu chỉ cho xem sản phẩm và dùng giỏ hàng.",
+          "Chỉ cần gửi form đặt hàng (tên, SĐT, địa chỉ) để shop gọi xác nhận / COD.",
+          "Có, cần mô phỏng bước chọn chuyển khoản QR hoặc thanh toán trực tuyến."
+        ],
+        "detect_answered_keywords": [
+          "thanh toán",
+          "chuyển khoản",
+          "cod",
+          "momo",
+          "vnpay",
+          "trả tiền",
+          "chỉ làm giỏ hàng",
+          "chỉ xem"
+        ],
+        "unconfirmed_note": "Chưa chốt luồng thanh toán trực tuyến; bản đầu chưa đưa cổng thanh toán vào danh sách bắt buộc."
+      },
+      {
+        "qid": "admin_catalog",
+        "impact_weight": 90,
+        "question": "Shop có cần màn hình riêng để tự thêm, sửa sản phẩm không?",
+        "options": [
+          "Chưa. Dùng danh sách sản phẩm mẫu có sẵn.",
+          "Có, cần trang quản trị đơn giản để thêm/sửa/xóa sản phẩm."
+        ],
+        "detect_answered_keywords": [
+          "quản trị",
+          "admin",
+          "trang ad",
+          "tự thêm sản phẩm",
+          "dữ liệu mẫu",
+          "danh sách có sẵn",
+          "fix cứng",
+          "json mẫu"
+        ],
+        "unconfirmed_note": "Chưa chốt trang quản trị sản phẩm; đề xuất dùng dữ liệu sản phẩm mẫu JSON để chạy bản đầu."
+      },
+      {
+        "qid": "cart_persistence",
+        "impact_weight": 85,
+        "question": "Sau khi tải lại trang trên cùng trình duyệt, khách có cần thấy lại giỏ hàng không?",
+        "options": [
+          "Có, giữ cả sản phẩm và số lượng đã chọn.",
+          "Không cần, chỉ cần lưu tạm trong phiên mở trang hiện tại."
+        ],
+        "detect_answered_keywords": [
+          "tải lại trang",
+          "reload",
+          "f5",
+          "localstorage",
+          "lưu giỏ",
+          "giữ giỏ",
+          "lưu tạm"
+        ],
+        "unconfirmed_note": "Chưa xác nhận việc giữ giỏ hàng sau khi tải lại trang; cần hỏi chủ shop trước khi chốt nghiệm thu."
+      }
+    ]
+  },
+  {
+    "id": "PT-02",
+    "name": "Website đặt món ăn uống / Quán cà phê - trà sữa (F&B Ordering)",
+    "keywords": [
+      "quán cà phê",
+      "trà sữa",
+      "nước ép",
+      "đồ uống",
+      "sinh tố",
+      "quán nước",
+      "đặt món",
+      "gọi món",
+      "gọi phở",
+      "thực đơn",
+      "quán ăn",
+      "nhà hàng",
+      "menu",
+      "bán đồ ăn",
+      "topping"
+    ],
+    "default_platform": "Website di động quét mã tại bàn hoặc đặt mang đi trên trình duyệt điện thoại.",
+    "core_rules": [
+      {
+        "rule_id": "R-FB-01",
+        "condition": "Luôn áp dụng cho đặt món",
+        "suggestion": "Phân nhóm thực đơn theo danh mục (Cà phê, Trà, Bánh...) kèm giá rõ ràng."
+      },
+      {
+        "rule_id": "R-FB-02",
+        "condition": "Đồ uống / món ăn",
+        "suggestion": "Hỗ trợ ghi chú khẩu vị (ít đá, ít đường) hoặc chọn kích cỡ khi thêm món."
+      }
+    ],
+    "clarification_questions": [
+      {
+        "qid": "dining_mode",
+        "impact_weight": 95,
+        "question": "Khách đặt món để phục vụ tại bàn hay giao mang đi?",
+        "options": [
+          "Ngồi tại quán: khách nhập số bàn và gửi danh sách món cho quầy.",
+          "Giao mang đi: khách nhập tên, số điện thoại và địa chỉ nhận.",
+          "Chỉ làm thực đơn điện tử xem giá, chưa cần nút gửi đơn."
+        ],
+        "detect_answered_keywords": [
+          "tại bàn",
+          "số bàn",
+          "mang đi",
+          "giao tận nơi",
+          "địa chỉ giao",
+          "chỉ xem menu",
+          "chỉ xem giá"
+        ],
+        "unconfirmed_note": "Chưa chốt hình thức phục vụ tại bàn hay giao đi."
+      },
+      {
+        "qid": "item_options",
+        "impact_weight": 85,
+        "question": "Mỗi món có cần chọn size, mức đường/đá hoặc topping cộng thêm tiền không?",
+        "options": [
+          "Có, cho chọn size (S/M/L), mức đá/đường và tính cộng giá tự động.",
+          "Chưa cần cấu hình phức tạp, chỉ cần 1 ô ghi chú tự do cho từng món."
+        ],
+        "detect_answered_keywords": [
+          "size",
+          "topping",
+          "ít đá",
+          "ít đường",
+          "ghi chú món",
+          "không cần topping"
+        ],
+        "unconfirmed_note": "Chưa chốt cấu hình biến thể size/topping; tạm đề xuất ô ghi chú món."
+      },
+      {
+        "qid": "staff_screen",
+        "impact_weight": 80,
+        "question": "Quán có cần màn hình riêng cho nhân viên xem và đổi trạng thái đơn vừa đặt không?",
+        "options": [
+          "Có, cần màn hình quầy pha chế xem đơn mới và đánh dấu Hoàn thành.",
+          "Chưa cần, bản đầu chỉ làm giao diện phía khách đặt món."
+        ],
+        "detect_answered_keywords": [
+          "nhân viên",
+          "pha chế",
+          "bếp",
+          "màn hình quầy",
+          "duyệt đơn",
+          "chỉ làm phía khách"
+        ],
+        "unconfirmed_note": "Chưa xác nhận màn hình xử lý đơn cho nhân viên quầy."
+      }
+    ]
+  },
+  {
+    "id": "PT-03",
+    "name": "Hệ thống đặt lịch hẹn dịch vụ (Booking / Spa / Phòng khám / Sân bóng)",
+    "keywords": [
+      "đặt lịch",
+      "đăng ký lịch",
+      "đk lịch",
+      "lịch hẹn",
+      "lịch tư vấn",
+      "slot",
+      "booking",
+      "lịch khám",
+      "phòng khám",
+      "nha khoa",
+      "cắt tóc",
+      "barber",
+      "spa",
+      "đặt sân",
+      "sân cầu lông",
+      "sân bóng"
+    ],
+    "default_platform": "Website đáp ứng (Responsive Web) dùng tốt trên cả điện thoại và máy tính.",
+    "core_rules": [
+      {
+        "rule_id": "R-BK-01",
+        "condition": "Luôn áp dụng cho đặt lịch",
+        "suggestion": "Hiển thị ngày và các khung giờ trống, chặn đặt trùng cùng khung giờ đã kín."
+      },
+      {
+        "rule_id": "R-BK-02",
+        "condition": "Khi xác nhận lịch",
+        "suggestion": "Hiển thị tóm tắt thông tin lịch hẹn gồm dịch vụ, ngày giờ và số điện thoại khách."
+      }
+    ],
+    "clarification_questions": [
+      {
+        "qid": "slot_conflict",
+        "impact_weight": 95,
+        "question": "Một khung giờ có nhận nhiều khách cùng lúc hay chỉ 1 khách duy nhất?",
+        "options": [
+          "Mỗi khung giờ / mỗi sân chỉ nhận 1 lượt đặt, đặt rồi phải khóa khung giờ đó.",
+          "Cho phép nhiều khách đặt cùng khung giờ theo giới hạn số chỗ tối đa."
+        ],
+        "detect_answered_keywords": [
+          "trùng lịch",
+          "khóa khung giờ",
+          "1 khách",
+          "tối đa",
+          "số chỗ",
+          "hết chỗ"
+        ],
+        "unconfirmed_note": "Chưa chốt quy tắc giới hạn số khách trên mỗi khung giờ."
+      },
+      {
+        "qid": "deposit_payment",
+        "impact_weight": 90,
+        "question": "Khách đặt lịch có phải đặt cọc tiền trực tuyến không?",
+        "options": [
+          "Không cần đặt cọc, chỉ lưu thông tin hẹn và số điện thoại xác nhận.",
+          "Có hiển thị hướng dẫn chuyển khoản cọc và trạng thái Chờ xác nhận."
+        ],
+        "detect_answered_keywords": [
+          "đặt cọc",
+          "cọc tiền",
+          "thanh toán",
+          "miễn phí đặt",
+          "không cần cọc",
+          "ko cọc"
+        ],
+        "unconfirmed_note": "Chưa chốt yêu cầu đặt cọc; bản đầu không bắt buộc tích hợp thu tiền cọc."
+      },
+      {
+        "qid": "cancel_reschedule",
+        "impact_weight": 75,
+        "question": "Khách hoặc quản lý có cần tra cứu lại lịch để hủy / dời giờ hẹn không?",
+        "options": [
+          "Có, cho tra cứu bằng số điện thoại hoặc màn hình quản lý để hủy lịch.",
+          "Chưa cần, bản đầu chỉ tập trung luồng đặt lịch mới."
+        ],
+        "detect_answered_keywords": [
+          "hủy lịch",
+          "dời lịch",
+          "đổi giờ",
+          "tra cứu lịch",
+          "quản lý lịch"
+        ],
+        "unconfirmed_note": "Chưa xác nhận luồng hủy/dời lịch sau khi đặt."
+      }
+    ]
+  },
+  {
+    "id": "PT-04",
+    "name": "Ứng dụng quản lý công việc / nhắc việc cá nhân & nhóm (To-do / Kanban)",
+    "keywords": [
+      "quản lý công việc",
+      "nhắc việc",
+      "việc cần làm",
+      "todo",
+      "to-do",
+      "kanban",
+      "task",
+      "kế hoạch ngày",
+      "deadline"
+    ],
+    "default_platform": "Ứng dụng web chạy trên trình duyệt máy tính và điện thoại.",
+    "core_rules": [
+      {
+        "rule_id": "R-TD-01",
+        "condition": "Luôn áp dụng cho quản lý việc",
+        "suggestion": "Cho phép thêm công việc mới, đánh dấu hoàn thành, chỉnh sửa tiêu đề và xóa việc."
+      },
+      {
+        "rule_id": "R-TD-02",
+        "condition": "Khi có hạn chót",
+        "suggestion": "Làm nổi bật các đầu việc quá hạn hoặc đến hạn trong ngày."
+      }
+    ],
+    "clarification_questions": [
+      {
+        "qid": "team_or_personal",
+        "impact_weight": 95,
+        "question": "Công cụ này phục vụ 1 người dùng cá nhân hay chia việc cho nhiều thành viên trong nhóm?",
+        "options": [
+          "Cá nhân 1 người dùng, mở lên dùng ngay không cần đăng nhập.",
+          "Làm việc nhóm, cần gắn tên người phụ trách cho từng đầu việc."
+        ],
+        "detect_answered_keywords": [
+          "cá nhân",
+          "1 người",
+          "không cần đăng nhập",
+          "làm việc nhóm",
+          "phân công",
+          "thành viên"
+        ],
+        "unconfirmed_note": "Chưa xác nhận phạm vi cá nhân hay đa thành viên; ưu tiên đề xuất dùng cá nhân không đăng nhập."
+      },
+      {
+        "qid": "view_layout",
+        "impact_weight": 85,
+        "question": "Bạn muốn quản lý theo danh sách kiểm (checklist) hay bảng kéo thả trạng thái (Kanban)?",
+        "options": [
+          "Danh sách gọn có lọc theo Tất cả / Đang làm / Đã xong và mức ưu tiên.",
+          "Bảng 3 cột (Cần làm - Đang làm - Hoàn thành) chuyển trạng thái trực quan."
+        ],
+        "detect_answered_keywords": [
+          "kanban",
+          "3 cột",
+          "kéo thả",
+          "checklist",
+          "danh sách"
+        ],
+        "unconfirmed_note": "Chưa chốt dạng hiển thị danh sách hay bảng cột."
+      },
+      {
+        "qid": "data_storage_todo",
+        "impact_weight": 80,
+        "question": "Dữ liệu công việc cần lưu lại như thế nào khi đóng trình duyệt?",
+        "options": [
+          "Lưu ngay trên trình duyệt (localStorage) hoặc tệp JSON cục bộ trên máy.",
+          "Lưu vào cơ sở dữ liệu SQLite cục bộ để xuất báo cáo khi cần."
+        ],
+        "detect_answered_keywords": [
+          "localstorage",
+          "sqlite",
+          "lưu máy",
+          "tải lại trang",
+          "đóng trình duyệt",
+          "json"
+        ],
+        "unconfirmed_note": "Chưa chốt cơ chế lưu trữ; đề xuất lưu localStorage để giữ việc sau khi đóng/mở lại trang."
+      }
+    ]
+  },
+  {
+    "id": "PT-05",
+    "name": "Ứng dụng quản lý chi tiêu / sổ thu chi cá nhân & hộ kinh doanh",
+    "keywords": [
+      "chi tiêu",
+      "thu chi",
+      "quản lý tiền",
+      "sổ thu chi",
+      "ngân sách",
+      "tiết kiệm",
+      "ghi chép chi tiêu",
+      "ví cá nhân"
+    ],
+    "default_platform": "Website ưu tiên giao diện điện thoại để nhập khoản thu/chi nhanh.",
+    "core_rules": [
+      {
+        "rule_id": "R-FN-01",
+        "condition": "Luôn áp dụng cho thu chi",
+        "suggestion": "Ghi nhận khoản Thu hoặc Chi kèm số tiền, danh mục, ngày phát sinh và ghi chú."
+      },
+      {
+        "rule_id": "R-FN-02",
+        "condition": "Tổng hợp số dư",
+        "suggestion": "Tự động tính Tổng thu, Tổng chi và Số dư còn lại theo tháng hoặc khoảng ngày đang chọn."
+      }
+    ],
+    "clarification_questions": [
+      {
+        "qid": "budget_alert",
+        "impact_weight": 90,
+        "question": "Có cần đặt hạn mức chi tiêu tháng và cảnh báo khi vượt ngân sách không?",
+        "options": [
+          "Có, cho nhập hạn mức tháng và đổi màu cảnh báo khi chi vượt ngưỡng.",
+          "Chưa cần, chỉ cần ghi chép thu chi và xem tổng kết số tiền."
+        ],
+        "detect_answered_keywords": [
+          "hạn mức",
+          "vượt ngân sách",
+          "cảnh báo",
+          "chỉ ghi chép"
+        ],
+        "unconfirmed_note": "Chưa xác nhận tính năng cảnh báo hạn mức ngân sách."
+      },
+      {
+        "qid": "chart_export",
+        "impact_weight": 85,
+        "question": "Bạn có cần biểu đồ tỷ lệ chi tiêu theo danh mục hoặc xuất file Excel/CSV không?",
+        "options": [
+          "Có cả biểu đồ tròn theo danh mục và nút tải file CSV.",
+          "Chỉ cần biểu đồ trực quan ngay trên web, chưa cần xuất file.",
+          "Không cần biểu đồ, chỉ cần bảng lịch sử giao dịch rõ ràng."
+        ],
+        "detect_answered_keywords": [
+          "biểu đồ",
+          "xuất excel",
+          "xuất csv",
+          "tải file",
+          "không cần biểu đồ"
+        ],
+        "unconfirmed_note": "Chưa chốt yêu cầu biểu đồ và xuất tệp báo cáo."
+      },
+      {
+        "qid": "multi_wallet",
+        "impact_weight": 75,
+        "question": "Có cần tách nhiều ví (Tiền mặt, Ngân hàng, Ví điện tử) hay gộp chung 1 sổ?",
+        "options": [
+          "Gộp chung 1 sổ thu chi duy nhất cho đơn giản.",
+          "Có tách riêng số dư từng nguồn tiền (Tiền mặt / Tài khoản ngân hàng)."
+        ],
+        "detect_answered_keywords": [
+          "nhiều ví",
+          "tiền mặt",
+          "ngân hàng",
+          "1 sổ",
+          "gộp chung"
+        ],
+        "unconfirmed_note": "Chưa chốt quản lý đa ví; mặc định đề xuất 1 sổ chung."
+      }
+    ]
+  },
+  {
+    "id": "PT-06",
+    "name": "Website học tập / Ôn từ vựng Flashcard & Thi trắc nghiệm (EdTech / Quiz)",
+    "keywords": [
+      "học từ vựng",
+      "flashcard",
+      "trắc nghiệm",
+      "quiz",
+      "ôn thi",
+      "luyện đề",
+      "tiếng anh",
+      "chấm điểm",
+      "câu hỏi"
+    ],
+    "default_platform": "Website tương thích điện thoại và máy tính xách tay.",
+    "core_rules": [
+      {
+        "rule_id": "R-ED-01",
+        "condition": "Khi là trắc nghiệm",
+        "suggestion": "Hiển thị từng câu hỏi hoặc danh sách câu, chấm điểm tự động và cho xem đáp án đúng sau khi nộp."
+      },
+      {
+        "rule_id": "R-ED-02",
+        "condition": "Khi là flashcard",
+        "suggestion": "Cho phép lật mặt trước/mặt sau thẻ và đánh dấu Đã thuộc / Chưa thuộc."
+      }
+    ],
+    "clarification_questions": [
+      {
+        "qid": "content_import",
+        "impact_weight": 95,
+        "question": "Bộ câu hỏi / thẻ từ vựng được lấy từ đâu?",
+        "options": [
+          "Dùng bộ dữ liệu mẫu có sẵn kèm chức năng tự thêm/nhập từ tệp CSV/JSON.",
+          "Chỉ dùng bộ câu hỏi cố định có sẵn để luyện tập ngay."
+        ],
+        "detect_answered_keywords": [
+          "nhập file",
+          "csv",
+          "json",
+          "tự thêm từ",
+          "có sẵn",
+          "cố định"
+        ],
+        "unconfirmed_note": "Chưa chốt nguồn nhập câu hỏi mở rộng; đề xuất nạp sẵn dữ liệu mẫu JSON."
+      },
+      {
+        "qid": "exam_timer",
+        "impact_weight": 85,
+        "question": "Bài làm có cần đồng hồ đếm ngược tự động thu bài khi hết giờ không?",
+        "options": [
+          "Có đồng hồ đếm ngược và tự nộp bài khi về 00:00.",
+          "Không giới hạn thời gian, người học tự bấm nộp hoặc lật thẻ tự do."
+        ],
+        "detect_answered_keywords": [
+          "đếm ngược",
+          "giới hạn thời gian",
+          "phút",
+          "hết giờ",
+          "không giới hạn"
+        ],
+        "unconfirmed_note": "Chưa chốt chế độ giới hạn thời gian làm bài."
+      },
+      {
+        "qid": "history_progress",
+        "impact_weight": 80,
+        "question": "Có cần lưu lại lịch sử điểm các lần làm hoặc danh sách câu làm sai để ôn lại không?",
+        "options": [
+          "Có, lưu lịch sử điểm và lọc riêng các câu sai / từ chưa thuộc trên trình duyệt.",
+          "Chưa cần lưu lịch sử, chấm điểm xong trong lượt hiện tại là đủ."
+        ],
+        "detect_answered_keywords": [
+          "lịch sử điểm",
+          "làm sai",
+          "ôn lại",
+          "tiến độ",
+          "chưa thuộc"
+        ],
+        "unconfirmed_note": "Chưa xác nhận việc lưu tiến độ ôn tập qua các lần mở trang."
+      }
+    ]
+  },
+  {
+    "id": "PT-07",
+    "name": "Phần mềm quản lý kho / bán hàng nội bộ cửa hàng nhỏ (Inventory / Mini POS)",
+    "keywords": [
+      "tồn kho",
+      "nhập xuất kho",
+      "quản lý kho",
+      "thu ngân",
+      "pos",
+      "tính tiền tại quầy",
+      "in hóa đơn",
+      "kiểm kho",
+      "tạp hóa"
+    ],
+    "default_platform": "Website màn hình máy tính/máy tính bảng tại quầy thu ngân hoặc kho.",
+    "core_rules": [
+      {
+        "rule_id": "R-IN-01",
+        "condition": "Luôn áp dụng cho kho/POS",
+        "suggestion": "Cập nhật chính xác số lượng tồn kho sau mỗi phiếu nhập hoặc đơn bán xuất ra."
+      },
+      {
+        "rule_id": "R-IN-02",
+        "condition": "Chặn âm kho",
+        "suggestion": "Cảnh báo hoặc chặn xuất bán khi số lượng yêu cầu vượt quá tồn kho hiện có."
+      }
+    ],
+    "clarification_questions": [
+      {
+        "qid": "stock_workflow",
+        "impact_weight": 95,
+        "question": "Trọng tâm bản đầu là quản lý nhập - xuất tồn kho hay màn hình tính tiền nhanh tại quầy?",
+        "options": [
+          "Quản lý danh mục mặt hàng, nhập kho, xuất kho và cảnh báo sắp hết hàng.",
+          "Màn hình thu ngân chọn hàng nhanh, tính tiền thừa cho khách và trừ tồn kho.",
+          "Cả hai luồng cơ bản trên cùng một ứng dụng nội bộ."
+        ],
+        "detect_answered_keywords": [
+          "nhập xuất",
+          "cảnh báo hết hàng",
+          "tiền thừa",
+          "thu ngân",
+          "cả hai"
+        ],
+        "unconfirmed_note": "Chưa chốt ưu tiên giữa nghiệp vụ kiểm kho hay màn hình tính tiền POS."
+      },
+      {
+        "qid": "auth_roles_inv",
+        "impact_weight": 85,
+        "question": "Có cần phân quyền đăng nhập riêng giữa Chủ cửa hàng và Nhân viên không?",
+        "options": [
+          "Chưa cần đăng nhập phân quyền, dùng nội bộ trên 1 máy của cửa hàng.",
+          "Có phân 2 quyền: Nhân viên chỉ bán/xuất hàng, Chủ shop mới sửa được giá và tồn."
+        ],
+        "detect_answered_keywords": [
+          "phân quyền",
+          "đăng nhập",
+          "1 máy",
+          "không cần đăng nhập",
+          "chủ shop"
+        ],
+        "unconfirmed_note": "Chưa xác nhận phân quyền nhiều tài khoản nội bộ."
+      },
+      {
+        "qid": "persist_db_inv",
+        "impact_weight": 80,
+        "question": "Dữ liệu hàng hóa và hóa đơn cần lưu trữ và sao lưu ra sao?",
+        "options": [
+          "Lưu SQLite / tệp JSON cục bộ trên máy và cho xuất báo cáo CSV.",
+          "Chỉ dùng dữ liệu tạm trên trình duyệt để trình diễn giao diện."
+        ],
+        "detect_answered_keywords": [
+          "sqlite",
+          "xuất csv",
+          "xuất excel",
+          "lưu máy",
+          "cơ sở dữ liệu"
+        ],
+        "unconfirmed_note": "Chưa chốt định dạng lưu trữ lâu dài cho số liệu tồn kho."
+      }
+    ]
+  },
+  {
+    "id": "PT-08",
+    "name": "Trang giới thiệu cá nhân / Hồ sơ năng lực / Landing Page dịch vụ",
+    "keywords": [
+      "portfolio",
+      "web cá nhân",
+      "trang cv",
+      "landing page",
+      "ldp",
+      "giới thiệu công ty",
+      "giới thiệu khóa học",
+      "trang đích",
+      "hồ sơ năng lực"
+    ],
+    "default_platform": "Website một trang (Single-page) hiển thị tốt trên cả máy tính và điện thoại.",
+    "core_rules": [
+      {
+        "rule_id": "R-LP-01",
+        "condition": "Luôn áp dụng cho Landing/Portfolio",
+        "suggestion": "Bố cục phân đoạn rõ ràng: Mở đầu (Hero), Điểm nổi bật/Kỹ năng, Dự án/Bằng chứng thực tế và Kêu gọi hành động (CTA)."
+      },
+      {
+        "rule_id": "R-LP-02",
+        "condition": "Tối ưu di động",
+        "suggestion": "Đảm bảo ảnh và khối văn bản tự xếp dọc gọn gàng trên màn hình hẹp."
+      }
+    ],
+    "clarification_questions": [
+      {
+        "qid": "lead_action",
+        "impact_weight": 95,
+        "question": "Khi khách xem xong và bấm nút liên hệ / đăng ký thì điều gì sẽ xảy ra?",
+        "options": [
+          "Điền biểu mẫu liên hệ (Tên, Email/SĐT, Lời nhắn) kiểm tra hợp lệ và lưu lại.",
+          "Mở liên kết trực tiếp sang Email, Zalo, Facebook hoặc tải tệp CV PDF."
+        ],
+        "detect_answered_keywords": [
+          "form liên hệ",
+          "biểu mẫu",
+          "tải cv",
+          "link zalo",
+          "gửi email"
+        ],
+        "unconfirmed_note": "Chưa chốt hành động chính của nút kêu gọi liên hệ (form tại chỗ hay liên kết ngoài)."
+      },
+      {
+        "qid": "content_edit_lp",
+        "impact_weight": 80,
+        "question": "Nội dung dự án / thông tin trên trang sẽ chỉnh sửa bằng cách nào?",
+        "options": [
+          "Tách riêng 1 tệp cấu hình JSON để đổi chữ và ảnh nhanh mà không cần trang quản trị.",
+          "Viết trực tiếp nội dung tĩnh trong mã HTML/CSS/JS cho gọn nhẹ."
+        ],
+        "detect_answered_keywords": [
+          "file json",
+          "tệp cấu hình",
+          "tĩnh",
+          "html thuần",
+          "admin"
+        ],
+        "unconfirmed_note": "Chưa chốt cách cập nhật nội dung trang giới thiệu."
+      },
+      {
+        "qid": "theme_style_lp",
+        "impact_weight": 70,
+        "question": "Bạn ưu tiên tông giao diện hay chế độ hiển thị nào?",
+        "options": [
+          "Giao diện sáng tối giản, chuyên nghiệp, dễ đọc khi in hoặc gửi nhà tuyển dụng.",
+          "Có nút chuyển đổi Sáng / Tối (Dark Mode) hiện đại."
+        ],
+        "detect_answered_keywords": [
+          "dark mode",
+          "nền tối",
+          "nền trắng",
+          "nền sáng",
+          "màu chủ đạo"
+        ],
+        "unconfirmed_note": "Chưa chốt tông màu cụ thể; đề xuất giao diện sáng tối giản."
+      }
+    ]
+  },
+  {
+    "id": "PT-09",
+    "name": "Website Blog / Tin tức / Chia sẻ công thức & Bài viết",
+    "keywords": [
+      "blog",
+      "tin tức",
+      "bài viết",
+      "chia sẻ công thức",
+      "nấu ăn",
+      "review sách",
+      "review phim",
+      "tạp chí",
+      "đọc bài"
+    ],
+    "default_platform": "Website đáp ứng tối ưu trải nghiệm đọc chữ trên điện thoại và máy tính.",
+    "core_rules": [
+      {
+        "rule_id": "R-BL-01",
+        "condition": "Luôn áp dụng cho Blog",
+        "suggestion": "Hỗ trợ danh sách bài viết có ảnh bìa, tóm tắt, lọc theo chủ đề/thẻ (tag), tìm kiếm từ khóa và trang đọc chi tiết."
+      }
+    ],
+    "clarification_questions": [
+      {
+        "qid": "authoring_mode",
+        "impact_weight": 95,
+        "question": "Tác giả đăng bài mới bằng trình soạn thảo trên web hay đọc từ các tệp Markdown có sẵn?",
+        "options": [
+          "Đọc trực tiếp từ thư mục bài viết Markdown / JSON có sẵn cho nhẹ.",
+          "Có màn hình soạn thảo để tạo, sửa và xóa bài viết ngay trên web."
+        ],
+        "detect_answered_keywords": [
+          "markdown",
+          "soạn thảo",
+          "đăng bài trên web",
+          "tệp có sẵn"
+        ],
+        "unconfirmed_note": "Chưa chốt cơ chế đăng bài (tệp Markdown tĩnh hay trình soạn thảo động)."
+      },
+      {
+        "qid": "reader_interaction",
+        "impact_weight": 85,
+        "question": "Người đọc có cần bình luận hoặc lưu bài viết yêu thích không?",
+        "options": [
+          "Chỉ cần đọc bài, tìm kiếm, lọc chủ đề và lưu bài yêu thích trên trình duyệt.",
+          "Có thêm mục gửi bình luận tên + nội dung dưới mỗi bài viết."
+        ],
+        "detect_answered_keywords": [
+          "bình luận",
+          "comment",
+          "cmt",
+          "lưu bài",
+          "yêu thích",
+          "chỉ đọc"
+        ],
+        "unconfirmed_note": "Chưa xác nhận tính năng bình luận của độc giả."
+      },
+      {
+        "qid": "login_blog",
+        "impact_weight": 75,
+        "question": "Website có yêu cầu tài khoản đăng nhập cho người đọc không?",
+        "options": [
+          "Không cần đăng nhập, ai mở trang cũng đọc và tìm bài được ngay.",
+          "Cần mật khẩu đơn giản riêng cho chủ blog khi vào trang viết bài."
+        ],
+        "detect_answered_keywords": [
+          "không cần đăng nhập",
+          "mật khẩu",
+          "đăng nhập"
+        ],
+        "unconfirmed_note": "Chưa chốt cơ chế bảo vệ trang tác giả."
+      }
+    ]
+  },
+  {
+    "id": "PT-10",
+    "name": "Bảng điều khiển phân tích dữ liệu / Báo cáo trực quan (Dashboard / Analytics)",
+    "keywords": [
+      "dashboard",
+      "bảng điều khiển",
+      "biểu đồ",
+      "phân tích dữ liệu",
+      "báo cáo doanh số",
+      "trực quan hóa",
+      "kpi",
+      "thống kê số liệu"
+    ],
+    "default_platform": "Ứng dụng web ưu tiên màn hình rộng máy tính để quan sát bảng biểu và đồ thị.",
+    "core_rules": [
+      {
+        "rule_id": "R-DB-01",
+        "condition": "Luôn áp dụng cho Dashboard",
+        "suggestion": "Hiển thị hàng thẻ chỉ số tổng quan (KPI cards), ít nhất 2 biểu đồ trực quan và bảng dữ liệu chi tiết đồng bộ theo bộ lọc."
+      }
+    ],
+    "clarification_questions": [
+      {
+        "qid": "data_source_db",
+        "impact_weight": 95,
+        "question": "Nguồn dữ liệu đưa vào Dashboard lấy từ đâu?",
+        "options": [
+          "Cho phép người dùng tải lên tệp CSV/Excel và kèm sẵn 1 tệp dữ liệu mẫu để xem ngay.",
+          "Đọc cố định từ cơ sở dữ liệu / tệp dữ liệu nội bộ định sẵn."
+        ],
+        "detect_answered_keywords": [
+          "tải file csv",
+          "upload",
+          "excel",
+          "dữ liệu mẫu",
+          "sqlite"
+        ],
+        "unconfirmed_note": "Chưa chốt nguồn nạp dữ liệu cho bảng điều khiển."
+      },
+      {
+        "qid": "filter_dimensions",
+        "impact_weight": 85,
+        "question": "Người xem cần lọc số liệu theo những chiều thông tin nào?",
+        "options": [
+          "Lọc theo khoảng thời gian (từ ngày - đến ngày) và danh mục/khu vực.",
+          "Chỉ cần xem tổng hợp toàn bộ tệp dữ liệu và tìm kiếm trên bảng."
+        ],
+        "detect_answered_keywords": [
+          "khoảng ngày",
+          "thời gian",
+          "theo tháng",
+          "khu vực",
+          "danh mục"
+        ],
+        "unconfirmed_note": "Chưa chốt các tiêu chí lọc chéo cho biểu đồ."
+      },
+      {
+        "qid": "export_report_db",
+        "impact_weight": 75,
+        "question": "Sau khi lọc xong, người dùng có cần tải bảng kết quả đã lọc về máy không?",
+        "options": [
+          "Có, cho xuất bảng dữ liệu đang lọc ra tệp CSV.",
+          "Chưa cần, chỉ cần xem trực tiếp trên màn hình."
+        ],
+        "detect_answered_keywords": [
+          "xuất csv",
+          "tải kết quả",
+          "in báo cáo",
+          "chỉ xem"
+        ],
+        "unconfirmed_note": "Chưa xác nhận yêu cầu xuất tệp sau khi lọc."
+      }
+    ]
+  },
+  {
+    "id": "PT-11",
+    "name": "Hệ thống quản lý lớp học / điểm danh / câu lạc bộ sinh viên",
+    "keywords": [
+      "điểm danh",
+      "lớp học",
+      "quản lý lớp",
+      "học viên",
+      "huấn luyện viên",
+      "sinh viên",
+      "học sinh",
+      "quản lý điểm",
+      "câu lạc bộ",
+      "clb",
+      "học phí",
+      "gia sư"
+    ],
+    "default_platform": "Website dùng trên máy tính xách tay của giáo viên/ban chủ nhiệm và điện thoại.",
+    "core_rules": [
+      {
+        "rule_id": "R-CL-01",
+        "condition": "Luôn áp dụng cho quản lý lớp",
+        "suggestion": "Quản lý danh sách học viên (mã, họ tên, liên hệ) và ghi nhận trạng thái theo từng buổi hoặc bảng điểm."
+      }
+    ],
+    "clarification_questions": [
+      {
+        "qid": "class_main_flow",
+        "impact_weight": 95,
+        "question": "Nghiệp vụ chính cần ưu tiên nhất trong bản đầu là gì?",
+        "options": [
+          "Điểm danh Có mặt / Vắng / Đi muộn theo từng buổi học và thống kê tỷ lệ chuyên cần.",
+          "Nhập điểm thành phần, tự tính điểm trung bình và xếp loại học viên.",
+          "Quản lý thu học phí / quỹ lớp theo từng đợt."
+        ],
+        "detect_answered_keywords": [
+          "chuyên cần",
+          "có mặt",
+          "vắng",
+          "điểm trung bình",
+          "học phí",
+          "quỹ lớp"
+        ],
+        "unconfirmed_note": "Chưa chốt phân hệ trọng tâm (điểm danh, tính điểm hay học phí)."
+      },
+      {
+        "qid": "student_portal",
+        "impact_weight": 85,
+        "question": "Công cụ chỉ dành cho người quản lý nhập liệu hay học viên cũng tự vào tra cứu?",
+        "options": [
+          "Chỉ dành cho giáo viên / ban chủ nhiệm thao tác quản lý.",
+          "Cho phép học viên nhập mã số để tra cứu kết quả của mình (chỉ xem)."
+        ],
+        "detect_answered_keywords": [
+          "chỉ giáo viên",
+          "ban chủ nhiệm",
+          "học viên tự xem",
+          "tra cứu bằng mã"
+        ],
+        "unconfirmed_note": "Chưa xác nhận cổng tra cứu riêng cho học viên."
+      },
+      {
+        "qid": "import_roster",
+        "impact_weight": 80,
+        "question": "Danh sách lớp ban đầu được đưa vào hệ thống bằng cách nào?",
+        "options": [
+          "Hỗ trợ nhập nhanh từ tệp CSV/Excel danh sách lớp và thêm lẻ từng người.",
+          "Nhập từng học viên qua biểu mẫu kèm danh sách mẫu có sẵn."
+        ],
+        "detect_answered_keywords": [
+          "nhập excel",
+          "csv",
+          "danh sách mẫu",
+          "thêm từng người"
+        ],
+        "unconfirmed_note": "Chưa chốt tính năng nhập hàng loạt danh sách lớp từ tệp bảng tính."
+      }
+    ]
+  },
+  {
+    "id": "PT-12",
+    "name": "Tiện ích xử lý văn bản / công cụ tính toán chuyên biệt (Utility / Mini Tool)",
+    "keywords": [
+      "công cụ tính",
+      "quy đổi",
+      "tạo mã qr",
+      "đếm chữ",
+      "chuyển đổi",
+      "chia tiền nhóm",
+      "tính lương",
+      "tính bmi",
+      "bấm giờ",
+      "pomodoro"
+    ],
+    "default_platform": "Website một màn hình phản hồi tức thì trên mọi trình duyệt.",
+    "core_rules": [
+      {
+        "rule_id": "R-UT-01",
+        "condition": "Luôn áp dụng cho tiện ích",
+        "suggestion": "Kiểm tra dữ liệu đầu vào hợp lệ (chặn số âm/ký tự sai), hiển thị ngay công thức hoặc kết quả tính và nút Đặt lại / Sao chép."
+      }
+    ],
+    "clarification_questions": [
+      {
+        "qid": "formula_rules",
+        "impact_weight": 95,
+        "question": "Công thức hoặc quy tắc làm tròn kết quả có yêu cầu chuẩn riêng nào không?",
+        "options": [
+          "Dùng công thức phổ thông chuẩn, làm tròn đến hàng đơn vị hoặc 2 chữ số thập phân và ghi rõ cách tính.",
+          "Cho phép người dùng tự chỉnh các hệ số / mức phần trăm ngay trên giao diện."
+        ],
+        "detect_answered_keywords": [
+          "công thức",
+          "làm tròn",
+          "tự chỉnh hệ số",
+          "phần trăm"
+        ],
+        "unconfirmed_note": "Chưa xác nhận tham số tùy biến của công thức tính."
+      },
+      {
+        "qid": "history_share_util",
+        "impact_weight": 80,
+        "question": "Sau khi có kết quả, người dùng có cần lưu lịch sử các lần tính hoặc sao chép tóm tắt để gửi nhóm không?",
+        "options": [
+          "Có nút Sao chép tóm tắt kết quả dạng văn bản gọn và lưu 10 lần tính gần nhất.",
+          "Chỉ cần hiển thị kết quả trực tiếp trên màn hình là đủ."
+        ],
+        "detect_answered_keywords": [
+          "sao chép",
+          "chia sẻ",
+          "lịch sử tính",
+          "gửi zalo"
+        ],
+        "unconfirmed_note": "Chưa chốt tính năng lưu lịch sử và sao chép kết quả."
+      }
+    ]
+  },
+  {
+    "id": "PT-13",
+    "name": "Công cụ Tạo ảnh / Chỉnh sửa ảnh & Xử lý đa phương tiện (Image & Media Tool)",
+    "keywords": [
+      "tạo ảnh",
+      "sinh ảnh",
+      "vẽ ảnh",
+      "ghép ảnh",
+      "chỉnh ảnh",
+      "chỉnh sửa ảnh",
+      "sửa ảnh",
+      "xóa phông",
+      "xóa nền",
+      "nén ảnh",
+      "đổi đuôi ảnh",
+      "chèn chữ",
+      "tạo banner",
+      "tạo poster",
+      "thumbnail",
+      "ảnh ai"
+    ],
+    "default_platform": "Ứng dụng web chạy trên trình duyệt máy tính và điện thoại, hỗ trợ xem trước và tải ảnh trực tiếp.",
+    "core_rules": [
+      {
+        "rule_id": "R-IM-01",
+        "condition": "Luôn áp dụng cho công cụ ảnh",
+        "suggestion": "Hiển thị khung xem trước (preview) ảnh trực quan trước khi xuất và cho phép tải tệp ảnh kết quả về máy."
+      },
+      {
+        "rule_id": "R-IM-02",
+        "condition": "Kiểm tra tệp đầu vào",
+        "suggestion": "Kiểm tra định dạng/dung lượng tệp tải lên hoặc câu mô tả không được để trống và báo trạng thái đang xử lý rõ ràng."
+      }
+    ],
+    "clarification_questions": [
+      {
+        "qid": "image_generation_mode",
+        "impact_weight": 100,
+        "question": "Bạn muốn ứng dụng tạo hoặc xử lý ảnh theo hình thức nào?",
+        "options": [
+          "Nhập câu mô tả văn bản (prompt) để gọi mô hình AI sinh ảnh mới.",
+          "Tải ảnh có sẵn lên để cắt ghép khung, chỉnh màu, chèn chữ hoặc đổi kích thước ngay trên trình duyệt.",
+          "Điền thông tin vào biểu mẫu để tự động xuất ảnh banner / thẻ / chứng chỉ theo mẫu có sẵn."
+        ],
+        "detect_answered_keywords": [
+          "mô tả văn bản",
+          "api ai",
+          "ghép khung",
+          "chèn chữ",
+          "tải ảnh lên",
+          "cắt ảnh",
+          "theo mẫu"
+        ],
+        "unconfirmed_note": "Chưa chốt cơ chế tạo ảnh (dùng AI sinh ảnh từ chữ hay xử lý/ghép ảnh trên trình duyệt)."
+      },
+      {
+        "qid": "image_output_spec",
+        "impact_weight": 90,
+        "question": "Ảnh đầu ra cần hỗ trợ chọn tỷ lệ khung hình và định dạng tải về như thế nào?",
+        "options": [
+          "Cho chọn tỷ lệ phổ biến (Vuông 1:1, Ngang 16:9, Dọc 9:16) và tải về tệp PNG/JPG chất lượng cao.",
+          "Chỉ cần xuất 1 kích thước chuẩn mặc định dạng PNG cho gọn nhẹ."
+        ],
+        "detect_answered_keywords": [
+          "1:1",
+          "16:9",
+          "9:16",
+          "png",
+          "jpg",
+          "webp",
+          "kích thước",
+          "tỷ lệ"
+        ],
+        "unconfirmed_note": "Chưa chốt tùy chọn tỷ lệ khung hình ảnh đầu ra; đề xuất mặc định PNG tỷ lệ 1:1."
+      },
+      {
+        "qid": "image_gallery_history",
+        "impact_weight": 75,
+        "question": "Người dùng có cần xem lại danh sách các ảnh vừa tạo trong phiên làm việc không?",
+        "options": [
+          "Có, hiển thị bộ sưu tập các ảnh vừa tạo bên dưới để so sánh và tải lại khi cần.",
+          "Chưa cần lưu bộ sưu tập, chỉ cần xem và tải ảnh hiện tại."
+        ],
+        "detect_answered_keywords": [
+          "bộ sưu tập",
+          "lịch sử ảnh",
+          "xem lại ảnh",
+          "gallery"
+        ],
+        "unconfirmed_note": "Chưa xác nhận tính năng lưu bộ sưu tập ảnh vừa tạo."
+      }
+    ]
+  },
+  {
+    "id": "PT-14",
+    "name": "Ứng dụng Trò chơi / Chatbot AI / Tương tác trực tiếp (Game & Interactive App)",
+    "keywords": [
+      "làm game",
+      "trò chơi",
+      "chatbot",
+      "trợ lý ảo",
+      "hỏi đáp ai",
+      "chat với ai",
+      "cờ caro",
+      "rắn săn mồi",
+      "xếp hình",
+      "vòng quay",
+      "bốc thăm"
+    ],
+    "default_platform": "Ứng dụng web tương tác thời gian thực chạy mượt trên trình duyệt máy tính và điện thoại.",
+    "core_rules": [
+      {
+        "rule_id": "R-GM-01",
+        "condition": "Luôn áp dụng cho tương tác/game",
+        "suggestion": "Phản hồi thao tác tức thì trên giao diện, có nút Bắt đầu mới / Đặt lại phiên và hiển thị rõ trạng thái hoặc điểm số."
+      }
+    ],
+    "clarification_questions": [
+      {
+        "qid": "interaction_mode",
+        "impact_weight": 95,
+        "question": "Hình thức tương tác chính của người dùng trong ứng dụng là gì?",
+        "options": [
+          "Chơi trực tiếp 1 người (hoặc với máy) ngay trên trình duyệt kèm tính điểm.",
+          "Giao diện khung hội thoại nhắn tin hỏi - đáp liên tục có lưu ngữ cảnh cuộc trò chuyện.",
+          "Hai người luân phiên thao tác trực tiếp trên cùng một màn hình thiết bị."
+        ],
+        "detect_answered_keywords": [
+          "1 người",
+          "chơi với máy",
+          "2 người",
+          "hội thoại",
+          "lưu ngữ cảnh"
+        ],
+        "unconfirmed_note": "Chưa chốt chế độ người chơi / hội thoại chính."
+      },
+      {
+        "qid": "state_save_gm",
+        "impact_weight": 80,
+        "question": "Có cần lưu kỷ lục điểm cao nhất hoặc lịch sử các phiên trước trên trình duyệt không?",
+        "options": [
+          "Có, lưu điểm cao nhất / lịch sử phiên vào localStorage để mở lại vẫn còn.",
+          "Không cần lưu, đóng trang là làm mới hoàn toàn."
+        ],
+        "detect_answered_keywords": [
+          "điểm cao",
+          "kỷ lục",
+          "bảng xếp hạng",
+          "lưu lịch sử",
+          "localstorage"
+        ],
+        "unconfirmed_note": "Chưa chốt lưu kỷ lục hoặc lịch sử phiên trên trình duyệt."
+      }
+    ]
+  }
+]

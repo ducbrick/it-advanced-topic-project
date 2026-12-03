@@ -1,0 +1,983 @@
+[
+  {
+    "id": "ABBR-001",
+    "term": "đt",
+    "replacement": "điện thoại",
+    "context_keywords": [
+      "chạy trên",
+      "màn hình",
+      "giao diện",
+      "trên đt",
+      "bản đt",
+      "xài đt",
+      "mở bằng"
+    ],
+    "category": "nền_tảng",
+    "note": "Chỉ thiết bị di động khi đi kèm ngữ cảnh hiển thị/chạy ứng dụng"
+  },
+  {
+    "id": "ABBR-002",
+    "term": "đt",
+    "replacement": "số điện thoại",
+    "context_keywords": [
+      "nhập đt",
+      "lưu đt",
+      "gọi đt",
+      "xin đt",
+      "số đt",
+      "check đt"
+    ],
+    "category": "dữ_liệu",
+    "note": "Chỉ thông tin liên hệ khách hàng"
+  },
+  {
+    "id": "ABBR-003",
+    "term": "tt",
+    "replacement": "thanh toán",
+    "context_keywords": [
+      "cổng tt",
+      "tt online",
+      "tt qua",
+      "tt tiền",
+      "chưa cần tt",
+      "ko cần tt",
+      "bước tt",
+      "quét mã tt"
+    ],
+    "category": "nghiệp_vụ",
+    "note": "Chỉ hành vi trả tiền đơn hàng"
+  },
+  {
+    "id": "ABBR-004",
+    "term": "tt",
+    "replacement": "thông tin",
+    "context_keywords": [
+      "xem tt",
+      "nhập tt",
+      "điền tt",
+      "sửa tt",
+      "lưu tt",
+      "trang tt"
+    ],
+    "category": "dữ_liệu",
+    "note": "Chỉ dữ liệu hiển thị hoặc biểu mẫu"
+  },
+  {
+    "id": "ABBR-005",
+    "term": "đk",
+    "replacement": "đăng ký",
+    "context_keywords": [
+      "đk tài khoản",
+      "đk thành viên",
+      "form đk",
+      "đk học",
+      "đk khám",
+      "bấm đk"
+    ],
+    "category": "tính_năng",
+    "note": "Đăng ký tài khoản hoặc dịch vụ"
+  },
+  {
+    "id": "ABBR-006",
+    "term": "đk",
+    "replacement": "điều kiện",
+    "context_keywords": [
+      "đủ đk",
+      "kiểm tra đk",
+      "đk lọc",
+      "đk áp dụng"
+    ],
+    "category": "ràng_buộc",
+    "note": "Điều kiện logic"
+  },
+  {
+    "id": "ABBR-007",
+    "term": "đn",
+    "replacement": "đăng nhập",
+    "context_keywords": [
+      "trang đn",
+      "ko cần đn",
+      "chưa cần đn",
+      "đn bằng",
+      "form đn"
+    ],
+    "category": "tính_năng",
+    "note": "Xác thực người dùng"
+  },
+  {
+    "id": "ABBR-008",
+    "term": "tk",
+    "replacement": "tài khoản",
+    "context_keywords": [
+      "tạo tk",
+      "đk tk",
+      "quản lý tk",
+      "ko cần tk",
+      "mỗi tk"
+    ],
+    "category": "tính_năng",
+    "note": "Tài khoản người dùng"
+  },
+  {
+    "id": "ABBR-009",
+    "term": "tk",
+    "replacement": "thống kê",
+    "context_keywords": [
+      "bảng tk",
+      "xem tk",
+      "báo cáo tk",
+      "biểu đồ tk"
+    ],
+    "category": "tính_năng",
+    "note": "Báo cáo số liệu"
+  },
+  {
+    "id": "ABBR-010",
+    "term": "km",
+    "replacement": "khuyến mãi",
+    "context_keywords": [
+      "mã km",
+      "chương trình km",
+      "giá km",
+      "áp km"
+    ],
+    "category": "nghiệp_vụ",
+    "note": "Ưu đãi giảm giá"
+  },
+  {
+    "id": "ABBR-011",
+    "term": "sp",
+    "replacement": "sản phẩm",
+    "context_keywords": [],
+    "category": "nghiệp_vụ",
+    "note": "Viết tắt phổ biến trong bán hàng"
+  },
+  {
+    "id": "ABBR-012",
+    "term": "dssp",
+    "replacement": "danh sách sản phẩm",
+    "context_keywords": [],
+    "category": "tính_năng",
+    "note": "Trang danh mục mặt hàng"
+  },
+  {
+    "id": "ABBR-013",
+    "term": "ctsp",
+    "replacement": "chi tiết sản phẩm",
+    "context_keywords": [],
+    "category": "tính_năng",
+    "note": "Trang thông tin 1 mặt hàng"
+  },
+  {
+    "id": "ABBR-014",
+    "term": "kh",
+    "replacement": "khách hàng",
+    "context_keywords": [],
+    "category": "đối_tượng",
+    "note": "Người mua hoặc người dùng cuối"
+  },
+  {
+    "id": "ABBR-015",
+    "term": "nv",
+    "replacement": "nhân viên",
+    "context_keywords": [],
+    "category": "đối_tượng",
+    "note": "Nhân sự nội bộ"
+  },
+  {
+    "id": "ABBR-016",
+    "term": "gv",
+    "replacement": "giáo viên",
+    "context_keywords": [],
+    "category": "đối_tượng",
+    "note": "Người dạy trong hệ thống giáo dục"
+  },
+  {
+    "id": "ABBR-017",
+    "term": "sv",
+    "replacement": "sinh viên",
+    "context_keywords": [],
+    "category": "đối_tượng",
+    "note": "Người học đại học"
+  },
+  {
+    "id": "ABBR-018",
+    "term": "hs",
+    "replacement": "học sinh",
+    "context_keywords": [],
+    "category": "đối_tượng",
+    "note": "Người học phổ thông"
+  },
+  {
+    "id": "ABBR-019",
+    "term": "bn",
+    "replacement": "bệnh nhân",
+    "context_keywords": [],
+    "category": "đối_tượng",
+    "note": "Người đặt lịch khám"
+  },
+  {
+    "id": "ABBR-020",
+    "term": "bs",
+    "replacement": "bác sĩ",
+    "context_keywords": [],
+    "category": "đối_tượng",
+    "note": "Người khám bệnh"
+  },
+  {
+    "id": "ABBR-021",
+    "term": "ql",
+    "replacement": "quản lý",
+    "context_keywords": [],
+    "category": "tính_năng",
+    "note": "Nghiệp vụ quản trị"
+  },
+  {
+    "id": "ABBR-022",
+    "term": "qtv",
+    "replacement": "quản trị viên",
+    "context_keywords": [],
+    "category": "đối_tượng",
+    "note": "Admin hệ thống"
+  },
+  {
+    "id": "ABBR-023",
+    "term": "ad",
+    "replacement": "quản trị viên (admin)",
+    "context_keywords": [
+      "trang ad",
+      "quyền ad",
+      "cho ad",
+      "bên ad"
+    ],
+    "category": "đối_tượng",
+    "note": "Admin trong cách nói chủ shop"
+  },
+  {
+    "id": "ABBR-024",
+    "term": "ko",
+    "replacement": "không",
+    "context_keywords": [],
+    "category": "phủ_định",
+    "note": "Từ phủ định thông dụng"
+  },
+  {
+    "id": "ABBR-025",
+    "term": "k",
+    "replacement": "không",
+    "context_keywords": [
+      "k cần",
+      "k có",
+      "k làm",
+      "k dùng",
+      "k cho"
+    ],
+    "category": "phủ_định",
+    "note": "Viết tắt chữ không"
+  },
+  {
+    "id": "ABBR-026",
+    "term": "khg",
+    "replacement": "không",
+    "context_keywords": [],
+    "category": "phủ_định",
+    "note": "Viết tắt chữ không"
+  },
+  {
+    "id": "ABBR-027",
+    "term": "hok",
+    "replacement": "không",
+    "context_keywords": [],
+    "category": "phủ_định",
+    "note": "Khẩu ngữ miền Nam"
+  },
+  {
+    "id": "ABBR-028",
+    "term": "dc",
+    "replacement": "được",
+    "context_keywords": [
+      "xem dc",
+      "chạy dc",
+      "lưu dc",
+      "bấm dc",
+      "sửa dc",
+      "xóa dc",
+      "lọc dc"
+    ],
+    "category": "hành_vi",
+    "note": "Khả năng thực hiện thao tác"
+  },
+  {
+    "id": "ABBR-029",
+    "term": "đc",
+    "replacement": "được",
+    "context_keywords": [
+      "xem đc",
+      "chạy đc",
+      "lưu đc",
+      "bấm đc",
+      "sửa đc",
+      "xóa đc",
+      "mở đc"
+    ],
+    "category": "hành_vi",
+    "note": "Khả năng thực hiện thao tác"
+  },
+  {
+    "id": "ABBR-030",
+    "term": "đc",
+    "replacement": "địa chỉ",
+    "context_keywords": [
+      "nhập đc",
+      "lưu đc giao",
+      "đc nhận hàng",
+      "đc shop"
+    ],
+    "category": "dữ_liệu",
+    "note": "Địa chỉ giao nhận"
+  },
+  {
+    "id": "ABBR-031",
+    "term": "sđt",
+    "replacement": "số điện thoại",
+    "context_keywords": [],
+    "category": "dữ_liệu",
+    "note": "Trường thông tin liên hệ"
+  },
+  {
+    "id": "ABBR-032",
+    "term": "sdt",
+    "replacement": "số điện thoại",
+    "context_keywords": [],
+    "category": "dữ_liệu",
+    "note": "Không dấu của sđt"
+  },
+  {
+    "id": "ABBR-033",
+    "term": "đh",
+    "replacement": "đơn hàng",
+    "context_keywords": [
+      "tạo đh",
+      "xem đh",
+      "mã đh",
+      "trạng thái đh",
+      "duyệt đh"
+    ],
+    "category": "nghiệp_vụ",
+    "note": "Đơn đặt mua"
+  },
+  {
+    "id": "ABBR-034",
+    "term": "gh",
+    "replacement": "giỏ hàng",
+    "context_keywords": [
+      "thêm vào gh",
+      "xem gh",
+      "lưu gh",
+      "có gh"
+    ],
+    "category": "tính_năng",
+    "note": "Giỏ chọn mua"
+  },
+  {
+    "id": "ABBR-035",
+    "term": "ck",
+    "replacement": "chuyển khoản",
+    "context_keywords": [],
+    "category": "nghiệp_vụ",
+    "note": "Phương thức thanh toán ngân hàng"
+  },
+  {
+    "id": "ABBR-036",
+    "term": "cod",
+    "replacement": "thanh toán khi nhận hàng (COD)",
+    "context_keywords": [],
+    "category": "nghiệp_vụ",
+    "note": "Trả tiền mặt khi giao hàng"
+  },
+  {
+    "id": "ABBR-037",
+    "term": "qr",
+    "replacement": "mã QR",
+    "context_keywords": [],
+    "category": "tính_năng",
+    "note": "Mã quét nhanh"
+  },
+  {
+    "id": "ABBR-038",
+    "term": "fb",
+    "replacement": "Facebook",
+    "context_keywords": [],
+    "category": "tích_hợp",
+    "note": "Mạng xã hội Facebook"
+  },
+  {
+    "id": "ABBR-039",
+    "term": "zl",
+    "replacement": "Zalo",
+    "context_keywords": [],
+    "category": "tích_hợp",
+    "note": "Ứng dụng nhắn tin Zalo"
+  },
+  {
+    "id": "ABBR-040",
+    "term": "mess",
+    "replacement": "Messenger",
+    "context_keywords": [],
+    "category": "tích_hợp",
+    "note": "Facebook Messenger"
+  },
+  {
+    "id": "ABBR-041",
+    "term": "gg",
+    "replacement": "Google",
+    "context_keywords": [],
+    "category": "tích_hợp",
+    "note": "Hệ sinh thái Google"
+  },
+  {
+    "id": "ABBR-042",
+    "term": "ytb",
+    "replacement": "YouTube",
+    "context_keywords": [],
+    "category": "tích_hợp",
+    "note": "Nền tảng video YouTube"
+  },
+  {
+    "id": "ABBR-043",
+    "term": "pc",
+    "replacement": "máy tính để bàn / laptop",
+    "context_keywords": [],
+    "category": "nền_tảng",
+    "note": "Màn hình rộng desktop"
+  },
+  {
+    "id": "ABBR-044",
+    "term": "lap",
+    "replacement": "máy tính xách tay (laptop)",
+    "context_keywords": [],
+    "category": "nền_tảng",
+    "note": "Màn hình desktop/laptop"
+  },
+  {
+    "id": "ABBR-045",
+    "term": "mb",
+    "replacement": "giao diện di động (mobile)",
+    "context_keywords": [
+      "bản mb",
+      "trên mb",
+      "chuẩn mb"
+    ],
+    "category": "nền_tảng",
+    "note": "Thiết bị di động"
+  },
+  {
+    "id": "ABBR-046",
+    "term": "app",
+    "replacement": "ứng dụng",
+    "context_keywords": [],
+    "category": "nền_tảng",
+    "note": "Cần làm rõ web app hay mobile app"
+  },
+  {
+    "id": "ABBR-047",
+    "term": "web",
+    "replacement": "website chạy trên trình duyệt",
+    "context_keywords": [],
+    "category": "nền_tảng",
+    "note": "Ứng dụng web"
+  },
+  {
+    "id": "ABBR-048",
+    "term": "landing",
+    "replacement": "trang giới thiệu một trang (landing page)",
+    "context_keywords": [],
+    "category": "loại_sản_phẩm",
+    "note": "Trang đích quảng bá"
+  },
+  {
+    "id": "ABBR-049",
+    "term": "ldp",
+    "replacement": "landing page",
+    "context_keywords": [],
+    "category": "loại_sản_phẩm",
+    "note": "Viết tắt landing page"
+  },
+  {
+    "id": "ABBR-050",
+    "term": "cv",
+    "replacement": "hồ sơ năng lực cá nhân (CV)",
+    "context_keywords": [
+      "trang cv",
+      "web cv",
+      "tạo cv",
+      "xuất cv"
+    ],
+    "category": "loại_sản_phẩm",
+    "note": "Hồ sơ xin việc"
+  },
+  {
+    "id": "ABBR-051",
+    "term": "cv",
+    "replacement": "công việc",
+    "context_keywords": [
+      "ql cv",
+      "giao cv",
+      "nhắc cv",
+      "tiến độ cv"
+    ],
+    "category": "nghiệp_vụ",
+    "note": "Task công việc"
+  },
+  {
+    "id": "ABBR-052",
+    "term": "ds",
+    "replacement": "danh sách",
+    "context_keywords": [],
+    "category": "giao_diện",
+    "note": "Hiển thị dạng danh sách"
+  },
+  {
+    "id": "ABBR-053",
+    "term": "ct",
+    "replacement": "chi tiết",
+    "context_keywords": [
+      "trang ct",
+      "xem ct",
+      "màn ct"
+    ],
+    "category": "giao_diện",
+    "note": "Màn hình chi tiết"
+  },
+  {
+    "id": "ABBR-054",
+    "term": "sl",
+    "replacement": "số lượng",
+    "context_keywords": [],
+    "category": "dữ_liệu",
+    "note": "Số lượng mặt hàng/bản ghi"
+  },
+  {
+    "id": "ABBR-055",
+    "term": "đv",
+    "replacement": "đơn vị tính",
+    "context_keywords": [
+      "theo đv",
+      "cột đv"
+    ],
+    "category": "dữ_liệu",
+    "note": "Cái, chiếc, hộp, kg..."
+  },
+  {
+    "id": "ABBR-056",
+    "term": "dt",
+    "replacement": "doanh thu",
+    "context_keywords": [
+      "tính dt",
+      "báo cáo dt",
+      "xem dt",
+      "tổng dt"
+    ],
+    "category": "nghiệp_vụ",
+    "note": "Tổng tiền bán hàng"
+  },
+  {
+    "id": "ABBR-057",
+    "term": "ln",
+    "replacement": "lợi nhuận",
+    "context_keywords": [
+      "tính ln",
+      "xem ln"
+    ],
+    "category": "nghiệp_vụ",
+    "note": "Lãi ròng"
+  },
+  {
+    "id": "ABBR-058",
+    "term": "tồn",
+    "replacement": "số lượng tồn kho",
+    "context_keywords": [],
+    "category": "nghiệp_vụ",
+    "note": "Hàng còn trong kho"
+  },
+  {
+    "id": "ABBR-059",
+    "term": "full",
+    "replacement": "đầy đủ các thao tác cơ bản",
+    "context_keywords": [],
+    "category": "mơ_hồ",
+    "note": "Từ mơ hồ cần quy về danh sách chức năng cụ thể"
+  },
+  {
+    "id": "ABBR-060",
+    "term": "xịn",
+    "replacement": "bố cục hiện đại, rõ ràng, thao tác mượt",
+    "context_keywords": [],
+    "category": "thẩm_mỹ",
+    "note": "Từ cảm tính cần chuyển thành đề xuất giao diện sửa được"
+  },
+  {
+    "id": "ABBR-061",
+    "term": "đẹp",
+    "replacement": "giao diện sáng sủa, phân cấp chữ và khoảng trắng rõ ràng",
+    "context_keywords": [],
+    "category": "thẩm_mỹ",
+    "note": "Từ cảm tính cần gắn nhãn giả định"
+  },
+  {
+    "id": "ABBR-062",
+    "term": "sang",
+    "replacement": "tông màu tối giản, font chữ thanh lịch, nhiều khoảng thoáng",
+    "context_keywords": [],
+    "category": "thẩm_mỹ",
+    "note": "Phong cách thẩm mỹ"
+  },
+  {
+    "id": "ABBR-063",
+    "term": "cute",
+    "replacement": "tông màu pastel nhẹ, góc bo tròn, biểu tượng thân thiện",
+    "context_keywords": [],
+    "category": "thẩm_mỹ",
+    "note": "Phong cách dễ thương"
+  },
+  {
+    "id": "ABBR-064",
+    "term": "nhanh gọn",
+    "replacement": "tối giản số bước thao tác, tải trang nhẹ",
+    "context_keywords": [],
+    "category": "trải_nghiệm",
+    "note": "Yêu cầu phi chức năng"
+  },
+  {
+    "id": "ABBR-065",
+    "term": "dễ xài",
+    "replacement": "nút bấm rõ nhãn tiếng Việt, luồng thao tác trực quan",
+    "context_keywords": [],
+    "category": "trải_nghiệm",
+    "note": "Trải nghiệm người dùng"
+  },
+  {
+    "id": "ABBR-066",
+    "term": "auto",
+    "replacement": "tự động xử lý theo quy tắc định sẵn",
+    "context_keywords": [],
+    "category": "hành_vi",
+    "note": "Cần nêu rõ sự kiện kích hoạt"
+  },
+  {
+    "id": "ABBR-067",
+    "term": "realtime",
+    "replacement": "cập nhật ngay trên giao diện không cần tải lại trang",
+    "context_keywords": [],
+    "category": "kỹ_thuật",
+    "note": "Phản hồi tức thời"
+  },
+  {
+    "id": "ABBR-068",
+    "term": "f5",
+    "replacement": "tải lại trang trình duyệt",
+    "context_keywords": [],
+    "category": "hành_vi",
+    "note": "Thao tác refresh trang"
+  },
+  {
+    "id": "ABBR-069",
+    "term": "reload",
+    "replacement": "tải lại trang trình duyệt",
+    "context_keywords": [],
+    "category": "hành_vi",
+    "note": "Thao tác refresh trang"
+  },
+  {
+    "id": "ABBR-070",
+    "term": "local",
+    "replacement": "chạy trực tiếp trên máy cục bộ",
+    "context_keywords": [],
+    "category": "triển_khai",
+    "note": "Không phụ thuộc máy chủ đám mây"
+  },
+  {
+    "id": "ABBR-071",
+    "term": "onl",
+    "replacement": "trực tuyến (online)",
+    "context_keywords": [],
+    "category": "nghiệp_vụ",
+    "note": "Hoạt động qua mạng"
+  },
+  {
+    "id": "ABBR-072",
+    "term": "off",
+    "replacement": "ngoại tuyến / trực tiếp tại quầy",
+    "context_keywords": [],
+    "category": "nghiệp_vụ",
+    "note": "Không qua mạng hoặc tại chỗ"
+  },
+  {
+    "id": "ABBR-073",
+    "term": "crud",
+    "replacement": "thêm mới, xem danh sách/chi tiết, chỉnh sửa và xóa",
+    "context_keywords": [],
+    "category": "kỹ_thuật",
+    "note": "4 thao tác dữ liệu cơ bản"
+  },
+  {
+    "id": "ABBR-074",
+    "term": "ui",
+    "replacement": "giao diện người dùng (UI)",
+    "context_keywords": [],
+    "category": "giao_diện",
+    "note": "Bố cục hiển thị"
+  },
+  {
+    "id": "ABBR-075",
+    "term": "ux",
+    "replacement": "trải nghiệm thao tác người dùng (UX)",
+    "context_keywords": [],
+    "category": "trải_nghiệm",
+    "note": "Luồng sử dụng"
+  },
+  {
+    "id": "ABBR-076",
+    "term": "responsive",
+    "replacement": "bố cục tự co giãn tương thích cả điện thoại và máy tính",
+    "context_keywords": [],
+    "category": "nền_tảng",
+    "note": "Thiết kế đáp ứng"
+  },
+  {
+    "id": "ABBR-077",
+    "term": "darkmode",
+    "replacement": "chế độ nền tối (Dark Mode)",
+    "context_keywords": [],
+    "category": "giao_diện",
+    "note": "Chuyển đổi giao diện sáng/tối"
+  },
+  {
+    "id": "ABBR-078",
+    "term": "popup",
+    "replacement": "hộp thoại nổi (modal/popup)",
+    "context_keywords": [],
+    "category": "giao_diện",
+    "note": "Cửa sổ phụ trên màn hình"
+  },
+  {
+    "id": "ABBR-079",
+    "term": "tab",
+    "replacement": "thẻ chuyển trang (tab)",
+    "context_keywords": [],
+    "category": "giao_diện",
+    "note": "Phân vùng nội dung"
+  },
+  {
+    "id": "ABBR-080",
+    "term": "filter",
+    "replacement": "bộ lọc theo tiêu chí",
+    "context_keywords": [],
+    "category": "tính_năng",
+    "note": "Lọc danh sách"
+  },
+  {
+    "id": "ABBR-081",
+    "term": "search",
+    "replacement": "ô tìm kiếm theo từ khóa",
+    "context_keywords": [],
+    "category": "tính_năng",
+    "note": "Tìm kiếm nhanh"
+  },
+  {
+    "id": "ABBR-082",
+    "term": "sort",
+    "replacement": "sắp xếp thứ tự",
+    "context_keywords": [],
+    "category": "tính_năng",
+    "note": "Sắp xếp tăng/giảm"
+  },
+  {
+    "id": "ABBR-083",
+    "term": "export",
+    "replacement": "xuất dữ liệu ra tệp",
+    "context_keywords": [],
+    "category": "tính_năng",
+    "note": "Tải file CSV/Excel/PDF"
+  },
+  {
+    "id": "ABBR-084",
+    "term": "import",
+    "replacement": "nhập dữ liệu từ tệp ngoài",
+    "context_keywords": [],
+    "category": "tính_năng",
+    "note": "Tải lên file CSV/Excel"
+  },
+  {
+    "id": "ABBR-085",
+    "term": "excel",
+    "replacement": "tệp bảng tính Excel (.xlsx/.csv)",
+    "context_keywords": [],
+    "category": "dữ_liệu",
+    "note": "Định dạng bảng tính"
+  },
+  {
+    "id": "ABBR-086",
+    "term": "pdf",
+    "replacement": "tệp tài liệu PDF",
+    "context_keywords": [],
+    "category": "dữ_liệu",
+    "note": "Định dạng in ấn"
+  },
+  {
+    "id": "ABBR-087",
+    "term": "pos",
+    "replacement": "màn hình bán hàng tại quầy (POS)",
+    "context_keywords": [],
+    "category": "loại_sản_phẩm",
+    "note": "Tính tiền nhanh cho thu ngân"
+  },
+  {
+    "id": "ABBR-088",
+    "term": "bill",
+    "replacement": "hóa đơn thanh toán",
+    "context_keywords": [],
+    "category": "nghiệp_vụ",
+    "note": "Phiếu tính tiền"
+  },
+  {
+    "id": "ABBR-089",
+    "term": "menu",
+    "replacement": "thực đơn / danh mục chọn",
+    "context_keywords": [],
+    "category": "nghiệp_vụ",
+    "note": "Danh sách món hoặc điều hướng"
+  },
+  {
+    "id": "ABBR-090",
+    "term": "order",
+    "replacement": "gọi món / đặt đơn",
+    "context_keywords": [],
+    "category": "nghiệp_vụ",
+    "note": "Tạo yêu cầu mua"
+  },
+  {
+    "id": "ABBR-091",
+    "term": "booking",
+    "replacement": "đặt lịch hẹn / đặt chỗ",
+    "context_keywords": [],
+    "category": "loại_sản_phẩm",
+    "note": "Nghiệp vụ giữ lịch"
+  },
+  {
+    "id": "ABBR-092",
+    "term": "slot",
+    "replacement": "khung giờ trống",
+    "context_keywords": [],
+    "category": "nghiệp_vụ",
+    "note": "Ca/giờ có thể đặt"
+  },
+  {
+    "id": "ABBR-093",
+    "term": "flashcard",
+    "replacement": "thẻ lật ghi nhớ từ vựng/kiến thức",
+    "context_keywords": [],
+    "category": "loại_sản_phẩm",
+    "note": "Công cụ ôn tập"
+  },
+  {
+    "id": "ABBR-094",
+    "term": "quiz",
+    "replacement": "bài trắc nghiệm chấm điểm",
+    "context_keywords": [],
+    "category": "loại_sản_phẩm",
+    "note": "Câu hỏi nhiều lựa chọn"
+  },
+  {
+    "id": "ABBR-095",
+    "term": "todo",
+    "replacement": "danh sách việc cần làm (To-do list)",
+    "context_keywords": [],
+    "category": "loại_sản_phẩm",
+    "note": "Quản lý tác vụ cá nhân"
+  },
+  {
+    "id": "ABBR-096",
+    "term": "kanban",
+    "replacement": "bảng kéo thả trạng thái công việc (Kanban)",
+    "context_keywords": [],
+    "category": "giao_diện",
+    "note": "Chia cột Cần làm - Đang làm - Hoàn thành"
+  },
+  {
+    "id": "ABBR-097",
+    "term": "dashboard",
+    "replacement": "bảng điều khiển tổng hợp số liệu và biểu đồ",
+    "context_keywords": [],
+    "category": "loại_sản_phẩm",
+    "note": "Màn hình theo dõi chỉ số"
+  },
+  {
+    "id": "ABBR-098",
+    "term": "blog",
+    "replacement": "website đăng bài viết tin tức / chia sẻ",
+    "context_keywords": [],
+    "category": "loại_sản_phẩm",
+    "note": "Hệ thống bài viết"
+  },
+  {
+    "id": "ABBR-099",
+    "term": "cmt",
+    "replacement": "bình luận (comment)",
+    "context_keywords": [],
+    "category": "tính_năng",
+    "note": "Phản hồi dưới bài viết/sản phẩm"
+  },
+  {
+    "id": "ABBR-100",
+    "term": "tym",
+    "replacement": "nút yêu thích / thả tim",
+    "context_keywords": [],
+    "category": "tính_năng",
+    "note": "Lưu mục ưa thích"
+  },
+  {
+    "id": "ABBR-101",
+    "term": "voucher",
+    "replacement": "mã giảm giá (voucher)",
+    "context_keywords": [],
+    "category": "nghiệp_vụ",
+    "note": "Mã ưu đãi"
+  },
+  {
+    "id": "ABBR-102",
+    "term": "ship",
+    "replacement": "giao hàng / phí vận chuyển",
+    "context_keywords": [],
+    "category": "nghiệp_vụ",
+    "note": "Vận chuyển đơn hàng"
+  },
+  {
+    "id": "ABBR-103",
+    "term": "freeship",
+    "replacement": "miễn phí vận chuyển",
+    "context_keywords": [],
+    "category": "nghiệp_vụ",
+    "note": "Ưu đãi phí giao"
+  },
+  {
+    "id": "ABBR-104",
+    "term": "pass",
+    "replacement": "mật khẩu",
+    "context_keywords": [
+      "nhập pass",
+      "đổi pass",
+      "quên pass"
+    ],
+    "category": "tính_năng",
+    "note": "Mật khẩu đăng nhập"
+  },
+  {
+    "id": "ABBR-105",
+    "term": "noti",
+    "replacement": "thông báo nhắc nhở",
+    "context_keywords": [],
+    "category": "tính_năng",
+    "note": "Hiển thị cảnh báo hoặc nhắc lịch"
+  }
+]

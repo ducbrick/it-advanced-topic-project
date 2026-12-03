@@ -1,0 +1,146 @@
+[
+  {
+    "id": "DEF-01",
+    "name": "Giao diện sáng dễ đọc cho mô tả cảm tính ('đẹp', 'xịn')",
+    "applies_when": "Người dùng dùng từ cảm tính như 'đẹp', 'xịn', 'gọn' mà chưa nêu bảng màu",
+    "proposal": "Đề xuất dùng nền sáng, ảnh sản phẩm/khối nội dung lớn, độ tương phản chữ cao và nút hành động chính nổi bật.",
+    "rationale": "Từ 'đẹp xịn' mang tính cá nhân; nền sáng giúp dễ kiểm tra bố cục ban đầu và tránh lạm dụng màu gây rối mắt.",
+    "how_to_change": "Người dùng có thể sửa trực tiếp dòng giả định thành mã màu nhận diện riêng (ví dụ: nền trắng, chữ đen, nút xanh đậm)."
+  },
+  {
+    "id": "DEF-02",
+    "name": "Lưu dữ liệu trình duyệt bằng localStorage",
+    "applies_when": "Người dùng cần giữ giỏ hàng/công việc sau khi tải lại trang nhưng chưa chỉ định công nghệ lưu trữ",
+    "proposal": "Đề xuất lưu trạng thái bằng localStorage của trình duyệt.",
+    "rationale": "Đáp ứng yêu cầu giữ dữ liệu sau khi nhấn tải lại trang (F5) trên cùng trình duyệt mà không bắt buộc dựng máy chủ cơ sở dữ liệu phức tạp ở bản đầu.",
+    "how_to_change": "Đổi thành SQLite hoặc REST API nếu muốn đồng bộ dữ liệu giữa nhiều thiết bị khác nhau."
+  },
+  {
+    "id": "DEF-03",
+    "name": "Dữ liệu mẫu khởi tạo sẵn (8–12 bản ghi tiếng Việt)",
+    "applies_when": "Người dùng chưa có tệp dữ liệu thật hoặc chưa làm trang quản trị",
+    "proposal": "Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang.",
+    "rationale": "Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.",
+    "how_to_change": "Ghi rõ số lượng, danh mục mặt hàng riêng của shop hoặc yêu cầu thêm chức năng nhập từ CSV."
+  },
+  {
+    "id": "DEF-04",
+    "name": "Chuẩn chiều rộng di động 360px không cuộn ngang",
+    "applies_when": "Yêu cầu có nhắc 'điện thoại', 'mobile', 'đt' hoặc ưu tiên khách lẻ",
+    "proposal": "Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang.",
+    "rationale": "360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.",
+    "how_to_change": "Đổi sang ưu tiên màn hình rộng 1280px nếu công cụ chỉ dùng trên máy tính văn phòng."
+  },
+  {
+    "id": "DEF-05",
+    "name": "Định dạng tiền tệ Việt Nam Đồng (VNĐ)",
+    "applies_when": "Ứng dụng có hiển thị giá bán, tổng tiền, thu chi hoặc hóa đơn",
+    "proposal": "Định dạng số tiền có dấu chấm phân cách hàng nghìn kèm đơn vị 'đ' hoặc 'VNĐ' (ví dụ: 250.000 đ).",
+    "rationale": "Tránh nhầm lẫn số 0 khi đọc giá hàng trăm nghìn hoặc hàng triệu đồng trong ngữ cảnh người dùng Việt Nam.",
+    "how_to_change": "Sửa thành USD hoặc đơn vị tiền tệ khác nếu bán hàng quốc tế."
+  },
+  {
+    "id": "DEF-06",
+    "name": "Định dạng ngày giờ chuẩn Việt Nam (DD/MM/YYYY)",
+    "applies_when": "Hệ thống có lịch hẹn, hạn hoàn thành hoặc lịch sử giao dịch",
+    "proposal": "Hiển thị ngày tháng theo định dạng Ngày/Tháng/Năm (DD/MM/YYYY) và múi giờ 24h.",
+    "rationale": "Tránh nhầm lẫn ngày và tháng kiểu Mỹ (MM/DD/YYYY) khi đặt lịch hẹn hoặc xem báo cáo.",
+    "how_to_change": "Có thể đổi sang YYYY-MM-DD nếu phục vụ xuất dữ liệu kỹ thuật."
+  },
+  {
+    "id": "DEF-07",
+    "name": "Mở quyền truy cập trực tiếp không bắt đăng nhập ở bản MVP",
+    "applies_when": "Người dùng không yêu cầu tài khoản cá nhân hay phân quyền nhiều người",
+    "proposal": "Cho phép mở ứng dụng và thao tác ngay vào luồng chính, chưa bắt buộc màn hình đăng ký/đăng nhập.",
+    "rationale": "Giảm rào cản dùng thử và giữ tập trung vào chức năng cốt lõi của bản đầu tiên.",
+    "how_to_change": "Yêu cầu bổ sung màn hình đăng nhập email/mật khẩu nếu cần bảo mật dữ liệu riêng tư."
+  },
+  {
+    "id": "DEF-08",
+    "name": "Kiểm tra hợp lệ biểu mẫu và thông báo tiếng Việt rõ ràng",
+    "applies_when": "Có biểu mẫu nhập thông tin, số lượng hoặc số tiền",
+    "proposal": "Chặn gửi biểu mẫu rỗng, chặn số lượng/giá trị âm và hiển thị câu báo lỗi tiếng Việt ngay cạnh ô nhập.",
+    "rationale": "Ngăn dữ liệu rác làm hỏng phép tính tổng tiền hoặc lịch hẹn mà người dùng phổ thông vẫn hiểu lý do.",
+    "how_to_change": "Bổ sung quy tắc kiểm tra riêng (ví dụ: số điện thoại đúng 10 chữ số bắt đầu bằng số 0)."
+  },
+  {
+    "id": "DEF-09",
+    "name": "Hiển thị trạng thái trống (Empty State) có hướng dẫn",
+    "applies_when": "Giỏ hàng, danh sách việc hoặc kết quả tìm kiếm không có phần tử nào",
+    "proposal": "Hiển thị thông báo rõ trạng thái trống (ví dụ: 'Giỏ hàng đang trống') kèm nút quay lại danh sách hoặc thêm mới.",
+    "rationale": "Giúp phân biệt rõ giữa việc xóa thành công về rỗng với lỗi không tải được giao diện.",
+    "how_to_change": "Tùy chỉnh câu thông báo theo giọng điệu thương hiệu."
+  },
+  {
+    "id": "DEF-10",
+    "name": "Xác nhận trước khi xóa dữ liệu quan trọng",
+    "applies_when": "Có thao tác xóa đơn hàng, xóa lịch hẹn, xóa khoản thu chi hoặc làm trống toàn bộ danh sách",
+    "proposal": "Hiển thị bước hỏi xác nhận ngắn trước khi xóa vĩnh viễn bản ghi quan trọng.",
+    "rationale": "Hạn chế thao tác bấm nhầm trên màn hình cảm ứng điện thoại.",
+    "how_to_change": "Bỏ bước hỏi xác nhận nếu muốn xóa tức thì 1 chạm cho các mục nhỏ."
+  },
+  {
+    "id": "DEF-11",
+    "name": "Tìm kiếm tiếng Việt không phân biệt hoa thường và dấu",
+    "applies_when": "Có thanh tìm kiếm sản phẩm, học viên hoặc bài viết",
+    "proposal": "Đề xuất hỗ trợ tìm từ khóa không phân biệt chữ hoa/thường và khớp được cả khi gõ tiếng Việt không dấu.",
+    "rationale": "Người dùng trên điện thoại thường gõ nhanh không dấu (ví dụ gõ 'ao thun' vẫn tìm thấy 'Áo thun').",
+    "how_to_change": "Giữ tìm kiếm khớp chính xác ký tự nếu làm tra cứu mã định danh."
+  },
+  {
+    "id": "DEF-12",
+    "name": "Gợi ý bộ thao tác chuẩn theo mẫu cửa hàng (Xem - Chi tiết - Sửa/Xóa giỏ)",
+    "applies_when": "Loại sản phẩm là cửa hàng trực tuyến có giỏ hàng",
+    "proposal": "Bao gồm danh sách sản phẩm, xem chi tiết mặt hàng và các thao tác thêm, đổi số lượng, xóa trong giỏ.",
+    "rationale": "Nếu chỉ có nút 'Thêm vào giỏ' mà không sửa/xóa được thì khách bấm nhầm sẽ không tự điều chỉnh được đơn.",
+    "how_to_change": "Có thể lược bỏ trang chi tiết riêng nếu chỉ bán ít mặt hàng trên cùng 1 trang."
+  },
+  {
+    "id": "DEF-13",
+    "name": "Chạy độc lập trên máy cục bộ kèm tài liệu README",
+    "applies_when": "Mọi dự án sinh mã cho bản đầu tiên",
+    "proposal": "Yêu cầu bàn giao kèm hướng dẫn cài đặt, lệnh chạy local từng bước và kịch bản tự kiểm tra tính năng.",
+    "rationale": "Đảm bảo người nhận code chạy lại được ngay trên máy cá nhân mà không tốn phí thuê máy chủ đám mây.",
+    "how_to_change": "Bổ sung yêu cầu Dockerfile hoặc cấu hình triển khai Vercel/Render nếu muốn đưa lên mạng."
+  },
+  {
+    "id": "DEF-14",
+    "name": "Không tự ý gọi dịch vụ trả phí bên thứ ba",
+    "applies_when": "Người dùng không chỉ định cổng SMS, Email API hay cổng thanh toán thương mại",
+    "proposal": "Không tích hợp các API trả phí cần khóa bí mật bên ngoài; dùng giao diện mô phỏng hoặc lưu cục bộ.",
+    "rationale": "Tránh sinh ra mã nguồn bị lỗi ngay khi chạy thử vì thiếu API Key thương mại.",
+    "how_to_change": "Cung cấp rõ tên nhà cung cấp (ví dụ: PayOS, SendGrid) nếu thực sự muốn kết nối thật."
+  },
+  {
+    "id": "DEF-15",
+    "name": "Lưu tệp SQLite cục bộ cho bài toán nhiều bảng liên kết",
+    "applies_when": "Bài toán quản lý kho, lớp học hoặc thu chi có yêu cầu lưu bền vững trên máy tính",
+    "proposal": "Đề xuất dùng SQLite sẵn có trong Python/hệ thống thay vì cài đặt máy chủ MySQL/PostgreSQL rời.",
+    "rationale": "SQLite lưu gọn trong 1 tệp trên ổ cứng, không cần cấu hình dịch vụ chạy nền phức tạp.",
+    "how_to_change": "Đổi sang PostgreSQL/MySQL nếu triển khai cho nhiều máy trạm truy cập đồng thời."
+  },
+  {
+    "id": "DEF-16",
+    "name": "Xuất tệp CSV mã hóa UTF-8 có BOM cho Excel tiếng Việt",
+    "applies_when": "Người dùng yêu cầu xuất báo cáo Excel / CSV tiếng Việt",
+    "proposal": "Xuất tệp CSV chuẩn mã hóa UTF-8-SIG (có BOM) để mở trực tiếp bằng Microsoft Excel không bị lỗi font chữ tiếng Việt.",
+    "rationale": "Lỗi vỡ dấu tiếng Việt khi mở CSV bằng Excel là lỗi thực tế rất phổ biến.",
+    "how_to_change": "Đổi sang thư viện xuất tệp .xlsx nguyên bản nếu cần định dạng nhiều trang tính."
+  },
+  {
+    "id": "DEF-17",
+    "name": "Phản hồi trạng thái tức thì sau thao tác người dùng",
+    "applies_when": "Người dùng bấm Thêm vào giỏ, Lưu công việc hoặc Đặt lịch",
+    "proposal": "Hiển thị thông báo ngắn (toast/badge cập nhật số lượng) ngay khi bấm nút thành công.",
+    "rationale": "Nếu bấm Thêm vào giỏ mà giao diện đứng yên không đổi số lượng trên biểu tượng giỏ, khách sẽ tưởng nút bị hỏng và bấm lặp nhiều lần.",
+    "how_to_change": "Đổi thành chuyển thẳng sang trang giỏ hàng ngay khi bấm Mua ngay."
+  },
+  {
+    "id": "DEF-18",
+    "name": "Tách bạch mục 'Cần xác nhận' khi người dùng bỏ qua câu hỏi",
+    "applies_when": "Người dùng để trống hoặc bấm bỏ qua một câu hỏi làm rõ phạm vi",
+    "proposal": "Ghi rõ điểm chưa trả lời vào mục 'Giả định có thể sửa / Cần xác nhận' và không đưa tính năng đó vào danh sách bắt buộc xây dựng.",
+    "rationale": "Tuân thủ nguyên tắc không đoán mò thay quyết định kinh doanh của chủ sản phẩm.",
+    "how_to_change": "Trả lời bổ sung hoặc xóa dòng xác nhận nếu xác định không cần tính năng đó."
+  }
+]

@@ -1,0 +1,854 @@
+{
+  "summary": {
+    "total_cases": 20,
+    "avg_raw_score": 3.2,
+    "avg_template_baseline_score": 3.75,
+    "avg_optimized_score": 7.7,
+    "avg_gain_vs_raw": 4.5,
+    "avg_gain_vs_template_baseline": 3.95,
+    "improved_count": 20,
+    "unchanged_count": 0,
+    "decreased_count": 0,
+    "zero_question_cases": {
+      "count": 5,
+      "avg_raw": 5.0,
+      "avg_optimized": 7.0
+    },
+    "clarified_cases": {
+      "count": 15,
+      "avg_questions": 2.53,
+      "avg_raw": 2.6,
+      "avg_optimized": 7.93
+    },
+    "criterion_averages": {
+      "du_y": {
+        "raw": 0.65,
+        "template_baseline": 1.5,
+        "optimized": 1.85
+      },
+      "ro_rang": {
+        "raw": 0.45,
+        "template_baseline": 1.0,
+        "optimized": 1.9
+      },
+      "it_gia_dinh": {
+        "raw": 1.2,
+        "template_baseline": 0.0,
+        "optimized": 1.95
+      },
+      "kha_thi": {
+        "raw": 0.9,
+        "template_baseline": 1.25,
+        "optimized": 2.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "TC-01",
+      "scenario_type": "thiếu_nhiều_thông_tin",
+      "detected_product_type": "Website cửa hàng thương mại điện tử (E-commerce)",
+      "raw_request": "Làm giúp mình web bán cây cảnh mini để bàn đẹp xịn xem trên đt, có gh chọn cây.",
+      "normalized_request": "Làm giúp mình website chạy trên trình duyệt bán cây cảnh mini để bàn đẹp xịn xem trên điện thoại, có giỏ hàng chọn cây.",
+      "questions_asked_count": 3,
+      "questions_asked": [
+        "Khách có cần thanh toán trực tuyến ngay trên web không?",
+        "Shop có cần màn hình riêng để tự thêm, sửa sản phẩm không?",
+        "Sau khi tải lại trang trên cùng trình duyệt, khách có cần thấy lại giỏ hàng không?"
+      ],
+      "answers_provided": {
+        "payment_flow": "Chưa cần. Bản đầu chỉ cho xem sản phẩm và dùng giỏ hàng.",
+        "admin_catalog": "Chưa. Dùng danh sách sản phẩm mẫu có sẵn.",
+        "cart_persistence": "Có, giữ cả sản phẩm và số lượng đã chọn."
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm giúp mình web bán cây cảnh mini để bàn đẹp xịn xem trên đt, có gh chọn cây.\n\n## Thông tin trả lời thêm\n- payment_flow: Chưa cần. Bản đầu chỉ cho xem sản phẩm và dùng giỏ hàng.\n- admin_catalog: Chưa. Dùng danh sách sản phẩm mẫu có sẵn.\n- cart_persistence: Có, giữ cả sản phẩm và số lượng đã chọn.\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho website chạy trên trình duyệt bán cây cảnh mini để bàn xem trên điện thoại, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nWebsite ưu tiên trình duyệt trên điện thoại. Bố cục tự điều chỉnh theo chiều rộng màn hình di động (tối ưu ở khung 360px, không cuộn ngang).\n\n## Tính năng\n- Hiển thị danh sách sản phẩm gồm ảnh, tên, giá và màn hình xem chi tiết sản phẩm.\n- Giỏ hàng cần hỗ trợ thêm sản phẩm, tăng/giảm số lượng, xóa mặt hàng và tính tổng tiền tạm tính.\n- Cho khách thêm sản phẩm vào giỏ, đổi số lượng và xóa sản phẩm.\n- Giữ nguyên danh sách sản phẩm và số lượng trong giỏ hàng sau khi khách tải lại trang trên cùng trình duyệt.\n\n## Ràng buộc đã xác nhận\n- Chưa cần. Bản đầu chỉ cho xem sản phẩm và dùng giỏ hàng.\n- Chưa. Dùng danh sách sản phẩm mẫu có sẵn.\n\n## Giả định có thể sửa\n- Đề xuất dùng nền sáng, ảnh sản phẩm/khối nội dung lớn, độ tương phản chữ cao và nút hành động chính nổi bật. (Lý do: Từ 'đẹp xịn' mang tính cá nhân; nền sáng giúp dễ kiểm tra bố cục ban đầu và tránh lạm dụng màu gây rối mắt.)\n- Đề xuất lưu trạng thái bằng localStorage của trình duyệt. (Lý do: Đáp ứng yêu cầu giữ dữ liệu sau khi nhấn tải lại trang (F5) trên cùng trình duyệt mà không bắt buộc dựng máy chủ cơ sở dữ liệu phức tạp ở bản đầu.)\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng ở kích thước màn hình rộng 360px: toàn bộ danh sách, biểu mẫu và nút thao tác chính hiển thị trọn vẹn, bấm được bình thường mà không phát sinh thanh cuộn ngang.\n2. Thêm 1 mặt hàng vào giỏ, tăng số lượng lên 2 rồi nhấn tải lại trang (F5): giỏ hàng vẫn giữ đúng mặt hàng đó với số lượng 2 và tổng tiền khớp đơn giá x 2.\n3. Xóa hết mặt hàng trong giỏ rồi nhấn tải lại trang: giỏ hàng hiển thị rõ thông báo trạng thái trống.\n4. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 0,
+        "ro_rang": 1,
+        "it_gia_dinh": 1,
+        "kha_thi": 1,
+        "total": 3
+      },
+      "baseline_scores": {
+        "du_y": 0,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 2,
+        "total": 3
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "Hỏi đúng 3 quyết định phạm vi cốt lõi, tách giả định giao diện/lưu trữ và bổ sung tiêu chí nghiệm thu (+5đ)."
+    },
+    {
+      "case_id": "TC-02",
+      "scenario_type": "đã_có_ràng_buộc_phủ_định",
+      "detected_product_type": "Website cửa hàng thương mại điện tử (E-commerce)",
+      "raw_request": "Tạo web bán nến thơm handmade chạy trên đt, chỉ làm giỏ hàng, chưa cần thanh toán online.",
+      "normalized_request": "Tạo website chạy trên trình duyệt bán nến thơm handmade chạy trên điện thoại, chỉ làm giỏ hàng, chưa cần thanh toán online.",
+      "questions_asked_count": 2,
+      "questions_asked": [
+        "Shop có cần màn hình riêng để tự thêm, sửa sản phẩm không?",
+        "Sau khi tải lại trang trên cùng trình duyệt, khách có cần thấy lại giỏ hàng không?"
+      ],
+      "answers_provided": {
+        "admin_catalog": "Chưa. Dùng danh sách sản phẩm mẫu có sẵn.",
+        "cart_persistence": "Có, giữ cả sản phẩm và số lượng đã chọn."
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Tạo web bán nến thơm handmade chạy trên đt, chỉ làm giỏ hàng, chưa cần thanh toán online.\n\n## Thông tin trả lời thêm\n- admin_catalog: Chưa. Dùng danh sách sản phẩm mẫu có sẵn.\n- cart_persistence: Có, giữ cả sản phẩm và số lượng đã chọn.\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho website chạy trên trình duyệt bán nến thơm handmade chạy trên điện thoại, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nWebsite ưu tiên trình duyệt trên điện thoại. Bố cục tự điều chỉnh theo chiều rộng màn hình di động (tối ưu ở khung 360px, không cuộn ngang).\n\n## Tính năng\n- Hiển thị danh sách sản phẩm gồm ảnh, tên, giá và màn hình xem chi tiết sản phẩm.\n- Giỏ hàng cần hỗ trợ thêm sản phẩm, tăng/giảm số lượng, xóa mặt hàng và tính tổng tiền tạm tính.\n- Cho khách thêm sản phẩm vào giỏ, đổi số lượng và xóa sản phẩm.\n- Giữ nguyên danh sách sản phẩm và số lượng trong giỏ hàng sau khi khách tải lại trang trên cùng trình duyệt.\n\n## Ràng buộc đã xác nhận\n- Không bao gồm / chưa yêu cầu: thanh toán online\n- Giới hạn phạm vi bản đầu: chỉ tập trung giỏ hàng\n- Đã chốt từ yêu cầu gốc: Chưa tích hợp thanh toán trực tuyến ở bản đầu.\n- Chưa. Dùng danh sách sản phẩm mẫu có sẵn.\n\n## Giả định có thể sửa\n- Đề xuất lưu trạng thái bằng localStorage của trình duyệt. (Lý do: Đáp ứng yêu cầu giữ dữ liệu sau khi nhấn tải lại trang (F5) trên cùng trình duyệt mà không bắt buộc dựng máy chủ cơ sở dữ liệu phức tạp ở bản đầu.)\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Định dạng số tiền có dấu chấm phân cách hàng nghìn kèm đơn vị 'đ' hoặc 'VNĐ' (ví dụ: 250.000 đ). (Lý do: Tránh nhầm lẫn số 0 khi đọc giá hàng trăm nghìn hoặc hàng triệu đồng trong ngữ cảnh người dùng Việt Nam.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng ở kích thước màn hình rộng 360px: toàn bộ danh sách, biểu mẫu và nút thao tác chính hiển thị trọn vẹn, bấm được bình thường mà không phát sinh thanh cuộn ngang.\n2. Thêm 1 mặt hàng vào giỏ, tăng số lượng lên 2 rồi nhấn tải lại trang (F5): giỏ hàng vẫn giữ đúng mặt hàng đó với số lượng 2 và tổng tiền khớp đơn giá x 2.\n3. Xóa hết mặt hàng trong giỏ rồi nhấn tải lại trang: giỏ hàng hiển thị rõ thông báo trạng thái trống.\n4. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 1,
+        "ro_rang": 1,
+        "it_gia_dinh": 1,
+        "kha_thi": 1,
+        "total": 4
+      },
+      "baseline_scores": {
+        "du_y": 1,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 2,
+        "total": 4
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "Tự động bỏ qua câu hỏi đã phủ định trong câu gốc, chỉ hỏi 2 ý còn thiếu; giữ chặt phạm vi loại trừ, tăng +4đ."
+    },
+    {
+      "case_id": "TC-03",
+      "scenario_type": "đã_nêu_đầy_đủ_0_câu_hỏi",
+      "detected_product_type": "Website cửa hàng thương mại điện tử (E-commerce)",
+      "raw_request": "Làm web bán bàn phím cơ trên máy tính và đt dùng danh sách mẫu JSON có sẵn, có giỏ hàng lưu localStorage giữ nguyên khi F5 và form đặt ship COD nhập tên SĐT địa chỉ, ko làm trang admin.",
+      "normalized_request": "Làm website chạy trên trình duyệt bán bàn phím cơ trên máy tính và điện thoại dùng danh sách mẫu JSON có sẵn, có giỏ hàng lưu localStorage giữ nguyên khi tải lại trang trình duyệt và form đặt giao hàng / phí vận chuyển thanh toán khi nhận hàng (COD) nhập tên số điện thoại địa chỉ, không làm trang admin.",
+      "questions_asked_count": 0,
+      "questions_asked": [],
+      "answers_provided": {},
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm web bán bàn phím cơ trên máy tính và đt dùng danh sách mẫu JSON có sẵn, có giỏ hàng lưu localStorage giữ nguyên khi F5 và form đặt ship COD nhập tên SĐT địa chỉ, ko làm trang admin.\n\n## Thông tin trả lời thêm\n- (Không có thông tin bổ sung)\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho website chạy trên trình duyệt bán bàn phím cơ trên máy tính và điện thoại, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nWebsite đáp ứng (Responsive Web) hiển thị chuẩn trên cả màn hình máy tính và trình duyệt điện thoại (khung nhìn từ 360px trở lên).\n\n## Tính năng\n- Hiển thị danh sách sản phẩm gồm ảnh, tên, giá và màn hình xem chi tiết sản phẩm.\n- Giỏ hàng cần hỗ trợ thêm sản phẩm, tăng/giảm số lượng, xóa mặt hàng và tính tổng tiền tạm tính.\n- Cho khách thêm sản phẩm vào giỏ, đổi số lượng và xóa sản phẩm.\n- Cung cấp biểu mẫu đặt hàng giao tận nơi (COD) gồm Họ tên, Số điện thoại, Địa chỉ nhận và xác nhận đơn.\n- Giữ nguyên trạng thái dữ liệu đã chọn sau khi tải lại trang trình duyệt.\n\n## Ràng buộc đã xác nhận\n- Không bao gồm / chưa yêu cầu: trang admin\n- Đã nêu phương thức đặt/thanh toán trong yêu cầu gốc (thanh toán khi nhận hàng).\n- Đã chốt từ yêu cầu gốc: Dùng danh sách sản phẩm mẫu có sẵn, không làm trang quản trị.\n- Đã chốt từ yêu cầu gốc: Giữ nguyên giỏ hàng sau khi tải lại trang trình duyệt.\n\n## Giả định có thể sửa\n- Đề xuất lưu trạng thái bằng localStorage của trình duyệt. (Lý do: Đáp ứng yêu cầu giữ dữ liệu sau khi nhấn tải lại trang (F5) trên cùng trình duyệt mà không bắt buộc dựng máy chủ cơ sở dữ liệu phức tạp ở bản đầu.)\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Định dạng số tiền có dấu chấm phân cách hàng nghìn kèm đơn vị 'đ' hoặc 'VNĐ' (ví dụ: 250.000 đ). (Lý do: Tránh nhầm lẫn số 0 khi đọc giá hàng trăm nghìn hoặc hàng triệu đồng trong ngữ cảnh người dùng Việt Nam.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng ở kích thước màn hình rộng 360px: toàn bộ danh sách, biểu mẫu và nút thao tác chính hiển thị trọn vẹn, bấm được bình thường mà không phát sinh thanh cuộn ngang.\n2. Thêm 1 mặt hàng vào giỏ, tăng số lượng lên 2 rồi nhấn tải lại trang (F5): giỏ hàng vẫn giữ đúng mặt hàng đó với số lượng 2 và tổng tiền khớp đơn giá x 2.\n3. Xóa hết mặt hàng trong giỏ rồi nhấn tải lại trang: giỏ hàng hiển thị rõ thông báo trạng thái trống.\n4. Thử gửi biểu mẫu đặt hàng khi để trống số điện thoại: hệ thống chặn gửi và báo lỗi tiếng Việt; khi điền đủ tên, số điện thoại hợp lệ và địa chỉ thì tạo đơn thành công.\n5. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 7
+      },
+      "baseline_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 2,
+        "total": 5
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "0 câu hỏi (đi thẳng tới kết quả): Giữ trọn ý gốc, tăng +1đ nhờ chuẩn hóa từ viết tắt và chuyển mô tả thành các bước nghiệm thu đo được."
+    },
+    {
+      "case_id": "TC-04",
+      "scenario_type": "người_dùng_bỏ_qua_câu_hỏi",
+      "detected_product_type": "Website cửa hàng thương mại điện tử (E-commerce)",
+      "raw_request": "Làm web bán túi vải canvas trên đt có giỏ hàng cho khách chọn mẫu.",
+      "normalized_request": "Làm website chạy trên trình duyệt bán túi vải canvas trên điện thoại có giỏ hàng cho khách chọn mẫu.",
+      "questions_asked_count": 3,
+      "questions_asked": [
+        "Khách có cần thanh toán trực tuyến ngay trên web không?",
+        "Shop có cần màn hình riêng để tự thêm, sửa sản phẩm không?",
+        "Sau khi tải lại trang trên cùng trình duyệt, khách có cần thấy lại giỏ hàng không?"
+      ],
+      "answers_provided": {
+        "payment_flow": "__SKIP__",
+        "admin_catalog": "Chưa. Dùng danh sách sản phẩm mẫu có sẵn.",
+        "cart_persistence": "Có, giữ cả sản phẩm và số lượng đã chọn."
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm web bán túi vải canvas trên đt có giỏ hàng cho khách chọn mẫu.\n\n## Thông tin trả lời thêm\n- admin_catalog: Chưa. Dùng danh sách sản phẩm mẫu có sẵn.\n- cart_persistence: Có, giữ cả sản phẩm và số lượng đã chọn.\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho website chạy trên trình duyệt bán túi vải canvas trên điện thoại, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nWebsite ưu tiên trình duyệt trên điện thoại. Bố cục tự điều chỉnh theo chiều rộng màn hình di động (tối ưu ở khung 360px, không cuộn ngang).\n\n## Tính năng\n- Hiển thị danh sách sản phẩm gồm ảnh, tên, giá và màn hình xem chi tiết sản phẩm.\n- Giỏ hàng cần hỗ trợ thêm sản phẩm, tăng/giảm số lượng, xóa mặt hàng và tính tổng tiền tạm tính.\n- Cho khách thêm sản phẩm vào giỏ, đổi số lượng và xóa sản phẩm.\n- Giữ nguyên danh sách sản phẩm và số lượng trong giỏ hàng sau khi khách tải lại trang trên cùng trình duyệt.\n\n## Ràng buộc đã xác nhận\n- Chưa. Dùng danh sách sản phẩm mẫu có sẵn.\n\n## Giả định có thể sửa\n- [Cần xác nhận] Chưa chốt luồng thanh toán trực tuyến; bản đầu chưa đưa cổng thanh toán vào danh sách bắt buộc.\n- Đề xuất lưu trạng thái bằng localStorage của trình duyệt. (Lý do: Đáp ứng yêu cầu giữ dữ liệu sau khi nhấn tải lại trang (F5) trên cùng trình duyệt mà không bắt buộc dựng máy chủ cơ sở dữ liệu phức tạp ở bản đầu.)\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Định dạng số tiền có dấu chấm phân cách hàng nghìn kèm đơn vị 'đ' hoặc 'VNĐ' (ví dụ: 250.000 đ). (Lý do: Tránh nhầm lẫn số 0 khi đọc giá hàng trăm nghìn hoặc hàng triệu đồng trong ngữ cảnh người dùng Việt Nam.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng ở kích thước màn hình rộng 360px: toàn bộ danh sách, biểu mẫu và nút thao tác chính hiển thị trọn vẹn, bấm được bình thường mà không phát sinh thanh cuộn ngang.\n2. Thêm 1 mặt hàng vào giỏ, tăng số lượng lên 2 rồi nhấn tải lại trang (F5): giỏ hàng vẫn giữ đúng mặt hàng đó với số lượng 2 và tổng tiền khớp đơn giá x 2.\n3. Xóa hết mặt hàng trong giỏ rồi nhấn tải lại trang: giỏ hàng hiển thị rõ thông báo trạng thái trống.\n4. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 1,
+        "ro_rang": 1,
+        "it_gia_dinh": 1,
+        "kha_thi": 1,
+        "total": 4
+      },
+      "baseline_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 4
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "Người dùng bỏ qua câu hỏi thanh toán: Công cụ gắn nhãn [Cần xác nhận] và KHÔNG tự thêm cổng thanh toán vào Tính năng."
+    },
+    {
+      "case_id": "TC-05",
+      "scenario_type": "thiếu_nhiều_thông_tin",
+      "detected_product_type": "Website đặt món ăn uống / Quán cà phê - trà sữa (F&B Ordering)",
+      "raw_request": "Làm web đặt nước ép trái cây cho quán nhỏ chạy trên đt.",
+      "normalized_request": "Làm website chạy trên trình duyệt đặt nước ép trái cây cho quán nhỏ chạy trên điện thoại.",
+      "questions_asked_count": 3,
+      "questions_asked": [
+        "Khách đặt món để phục vụ tại bàn hay giao mang đi?",
+        "Mỗi món có cần chọn size, mức đường/đá hoặc topping cộng thêm tiền không?",
+        "Quán có cần màn hình riêng cho nhân viên xem và đổi trạng thái đơn vừa đặt không?"
+      ],
+      "answers_provided": {
+        "dining_mode": "Giao mang đi: khách nhập tên, số điện thoại và địa chỉ nhận.",
+        "item_options": "Có, cho chọn size (S/M/L), mức đá/đường và tính cộng giá tự động.",
+        "staff_screen": "Chưa cần, bản đầu chỉ làm giao diện phía khách đặt món."
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm web đặt nước ép trái cây cho quán nhỏ chạy trên đt.\n\n## Thông tin trả lời thêm\n- dining_mode: Giao mang đi: khách nhập tên, số điện thoại và địa chỉ nhận.\n- item_options: Có, cho chọn size (S/M/L), mức đá/đường và tính cộng giá tự động.\n- staff_screen: Chưa cần, bản đầu chỉ làm giao diện phía khách đặt món.\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho website chạy trên trình duyệt đặt nước ép trái cây cho quán nhỏ chạy trên điện thoại, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nWebsite ưu tiên trình duyệt trên điện thoại. Bố cục tự điều chỉnh theo chiều rộng màn hình di động (tối ưu ở khung 360px, không cuộn ngang).\n\n## Tính năng\n- Phân nhóm thực đơn theo danh mục (Cà phê, Trà, Bánh...) kèm giá rõ ràng.\n- Hỗ trợ ghi chú khẩu vị (ít đá, ít đường) hoặc chọn kích cỡ khi thêm món.\n- Phương thức nhận đơn ăn uống: Giao mang đi: khách nhập tên, số điện thoại và địa chỉ nhận.\n- Cho phép khách chọn kích cỡ (S/M/L), tùy chỉnh mức đường/đá hoặc topping và tự động cộng/trừ vào đơn giá món.\n\n## Ràng buộc đã xác nhận\n- Chưa cần, bản đầu chỉ làm giao diện phía khách đặt món.\n\n## Giả định có thể sửa\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Định dạng số tiền có dấu chấm phân cách hàng nghìn kèm đơn vị 'đ' hoặc 'VNĐ' (ví dụ: 250.000 đ). (Lý do: Tránh nhầm lẫn số 0 khi đọc giá hàng trăm nghìn hoặc hàng triệu đồng trong ngữ cảnh người dùng Việt Nam.)\n- Cho phép mở ứng dụng và thao tác ngay vào luồng chính, chưa bắt buộc màn hình đăng ký/đăng nhập. (Lý do: Giảm rào cản dùng thử và giữ tập trung vào chức năng cốt lõi của bản đầu tiên.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng ở kích thước màn hình rộng 360px: toàn bộ danh sách, biểu mẫu và nút thao tác chính hiển thị trọn vẹn, bấm được bình thường mà không phát sinh thanh cuộn ngang.\n2. Chọn 1 món trong thực đơn kèm tùy chọn/ghi chú (ví dụ: size L hoặc ít đá), kiểm tra tổng tiền đơn hàng tự động cộng đúng phần chênh lệch giá (nếu có) và hiển thị đầy đủ ghi chú.\n3. Thử gửi đơn khi chưa nhập thông tin nhận/số bàn bắt buộc: hệ thống hiển thị cảnh báo hợp lệ trước khi cho xác nhận.\n4. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 0,
+        "ro_rang": 0,
+        "it_gia_dinh": 1,
+        "kha_thi": 1,
+        "total": 2
+      },
+      "baseline_scores": {
+        "du_y": 1,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 3
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "Hỏi đúng 3 quyết định phạm vi cốt lõi, tách giả định giao diện/lưu trữ và bổ sung tiêu chí nghiệm thu (+6đ)."
+    },
+    {
+      "case_id": "TC-06",
+      "scenario_type": "viết_tắt_ngữ_cảnh",
+      "detected_product_type": "Website đặt món ăn uống / Quán cà phê - trà sữa (F&B Ordering)",
+      "raw_request": "Làm menu gọi món phở tại bàn trên đt cho kh nhập số bàn và ghi chú ko hành, có màn cho nv bếp xem đh mới.",
+      "normalized_request": "Làm thực đơn / danh mục chọn gọi món phở tại bàn trên điện thoại cho khách hàng nhập số bàn và ghi chú không hành, có màn cho nhân viên bếp xem đơn hàng mới.",
+      "questions_asked_count": 1,
+      "questions_asked": [
+        "Mỗi món có cần chọn size, mức đường/đá hoặc topping cộng thêm tiền không?"
+      ],
+      "answers_provided": {
+        "item_options": "__SKIP__"
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm menu gọi món phở tại bàn trên đt cho kh nhập số bàn và ghi chú ko hành, có màn cho nv bếp xem đh mới.\n\n## Thông tin trả lời thêm\n- (Không có thông tin bổ sung)\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho thực đơn / danh mục chọn gọi món phở tại bàn trên điện thoại cho khách hàng nhập số bàn và ghi chú không hành, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nWebsite ưu tiên trình duyệt trên điện thoại. Bố cục tự điều chỉnh theo chiều rộng màn hình di động (tối ưu ở khung 360px, không cuộn ngang).\n\n## Tính năng\n- Phân nhóm thực đơn theo danh mục (Cà phê, Trà, Bánh...) kèm giá rõ ràng.\n- Hỗ trợ ghi chú khẩu vị (ít đá, ít đường) hoặc chọn kích cỡ khi thêm món.\n- Cho phép nhập ghi chú yêu cầu riêng trên từng món.\n- Cho phép chọn/nhập số bàn phục vụ tại quán.\n- Có màn hình riêng cho bộ phận bếp/quầy xem và cập nhật trạng thái đơn mới.\n\n## Ràng buộc đã xác nhận\n- Đã được người dùng đề cập trực tiếp trong yêu cầu gốc ('tại bàn').\n- Đã được người dùng đề cập trực tiếp trong yêu cầu gốc ('nhân viên').\n\n## Giả định có thể sửa\n- [Cần xác nhận] Chưa chốt cấu hình biến thể size/topping; tạm đề xuất ô ghi chú món.\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Định dạng số tiền có dấu chấm phân cách hàng nghìn kèm đơn vị 'đ' hoặc 'VNĐ' (ví dụ: 250.000 đ). (Lý do: Tránh nhầm lẫn số 0 khi đọc giá hàng trăm nghìn hoặc hàng triệu đồng trong ngữ cảnh người dùng Việt Nam.)\n- Cho phép mở ứng dụng và thao tác ngay vào luồng chính, chưa bắt buộc màn hình đăng ký/đăng nhập. (Lý do: Giảm rào cản dùng thử và giữ tập trung vào chức năng cốt lõi của bản đầu tiên.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng ở kích thước màn hình rộng 360px: toàn bộ danh sách, biểu mẫu và nút thao tác chính hiển thị trọn vẹn, bấm được bình thường mà không phát sinh thanh cuộn ngang.\n2. Chọn 1 món trong thực đơn kèm tùy chọn/ghi chú (ví dụ: size L hoặc ít đá), kiểm tra tổng tiền đơn hàng tự động cộng đúng phần chênh lệch giá (nếu có) và hiển thị đầy đủ ghi chú.\n3. Thử gửi đơn khi chưa nhập thông tin nhận/số bàn bắt buộc: hệ thống hiển thị cảnh báo hợp lệ trước khi cho xác nhận.\n4. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 2,
+        "kha_thi": 1,
+        "total": 6
+      },
+      "baseline_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 4
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "Giải nghĩa chính xác 'đt'→điện thoại, 'kh'→khách hàng, 'nv'→nhân viên, 'đh'→đơn hàng (1 câu hỏi), tăng +2đ."
+    },
+    {
+      "case_id": "TC-07",
+      "scenario_type": "thiếu_nhiều_thông_tin",
+      "detected_product_type": "Hệ thống đặt lịch hẹn dịch vụ (Booking / Spa / Phòng khám / Sân bóng)",
+      "raw_request": "Làm web đặt lịch chụp ảnh thẻ lấy ngay cho tiệm ảnh.",
+      "normalized_request": "Làm website chạy trên trình duyệt đặt lịch chụp ảnh thẻ lấy ngay cho tiệm ảnh.",
+      "questions_asked_count": 3,
+      "questions_asked": [
+        "Một khung giờ có nhận nhiều khách cùng lúc hay chỉ 1 khách duy nhất?",
+        "Khách đặt lịch có phải đặt cọc tiền trực tuyến không?",
+        "Khách hoặc quản lý có cần tra cứu lại lịch để hủy / dời giờ hẹn không?"
+      ],
+      "answers_provided": {
+        "slot_conflict": "Mỗi khung giờ / mỗi sân chỉ nhận 1 lượt đặt, đặt rồi phải khóa khung giờ đó.",
+        "deposit_payment": "Không cần đặt cọc, chỉ lưu thông tin hẹn và số điện thoại xác nhận.",
+        "cancel_reschedule": "Có, cho tra cứu bằng số điện thoại hoặc màn hình quản lý để hủy lịch."
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm web đặt lịch chụp ảnh thẻ lấy ngay cho tiệm ảnh.\n\n## Thông tin trả lời thêm\n- slot_conflict: Mỗi khung giờ / mỗi sân chỉ nhận 1 lượt đặt, đặt rồi phải khóa khung giờ đó.\n- deposit_payment: Không cần đặt cọc, chỉ lưu thông tin hẹn và số điện thoại xác nhận.\n- cancel_reschedule: Có, cho tra cứu bằng số điện thoại hoặc màn hình quản lý để hủy lịch.\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho website chạy trên trình duyệt đặt lịch chụp ảnh thẻ lấy ngay cho tiệm ảnh, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nWebsite đáp ứng (Responsive Web) dùng tốt trên cả điện thoại và máy tính.\n\n## Tính năng\n- Hiển thị ngày và các khung giờ trống, chặn đặt trùng cùng khung giờ đã kín.\n- Hiển thị tóm tắt thông tin lịch hẹn gồm dịch vụ, ngày giờ và số điện thoại khách.\n- Kiểm soát khung giờ đặt lịch: Mỗi khung giờ / mỗi sân chỉ nhận 1 lượt đặt, đặt rồi phải khóa khung giờ đó.\n- Hỗ trợ tra cứu lại lịch hẹn bằng số điện thoại hoặc từ màn hình quản lý để thực hiện hủy lịch và mở lại khung giờ.\n\n## Ràng buộc đã xác nhận\n- Không cần đặt cọc, chỉ lưu thông tin hẹn và số điện thoại xác nhận.\n\n## Giả định có thể sửa\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Hiển thị ngày tháng theo định dạng Ngày/Tháng/Năm (DD/MM/YYYY) và múi giờ 24h. (Lý do: Tránh nhầm lẫn ngày và tháng kiểu Mỹ (MM/DD/YYYY) khi đặt lịch hẹn hoặc xem báo cáo.)\n- Cho phép mở ứng dụng và thao tác ngay vào luồng chính, chưa bắt buộc màn hình đăng ký/đăng nhập. (Lý do: Giảm rào cản dùng thử và giữ tập trung vào chức năng cốt lõi của bản đầu tiên.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng ở kích thước màn hình rộng 360px: toàn bộ danh sách, biểu mẫu và nút thao tác chính hiển thị trọn vẹn, bấm được bình thường mà không phát sinh thanh cuộn ngang.\n2. Chọn 1 ngày và 1 khung giờ trống, nhập họ tên + số điện thoại hợp lệ rồi bấm Đặt lịch: khung giờ đó chuyển ngay sang trạng thái Đã kín / Khóa, không cho khách thứ hai đặt trùng.\n3. Tra cứu lại lịch vừa đặt bằng số điện thoại và bấm Hủy lịch: trạng thái lịch chuyển sang Đã hủy và khung giờ đó mở trống trở lại.\n4. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 0,
+        "ro_rang": 0,
+        "it_gia_dinh": 1,
+        "kha_thi": 1,
+        "total": 2
+      },
+      "baseline_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 4
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "Hỏi đúng 3 quyết định phạm vi cốt lõi, tách giả định giao diện/lưu trữ và bổ sung tiêu chí nghiệm thu (+6đ)."
+    },
+    {
+      "case_id": "TC-08",
+      "scenario_type": "đã_có_ràng_buộc_phủ_định",
+      "detected_product_type": "Hệ thống đặt lịch hẹn dịch vụ (Booking / Spa / Phòng khám / Sân bóng)",
+      "raw_request": "Tạo trang đk lịch tư vấn tâm lý 1-1 theo slot giờ, ko cọc tiền trước.",
+      "normalized_request": "Tạo trang đk lịch tư vấn tâm lý 1-1 theo khung giờ trống giờ, không cọc tiền trước.",
+      "questions_asked_count": 2,
+      "questions_asked": [
+        "Một khung giờ có nhận nhiều khách cùng lúc hay chỉ 1 khách duy nhất?",
+        "Khách hoặc quản lý có cần tra cứu lại lịch để hủy / dời giờ hẹn không?"
+      ],
+      "answers_provided": {
+        "slot_conflict": "Mỗi khung giờ / mỗi sân chỉ nhận 1 lượt đặt, đặt rồi phải khóa khung giờ đó.",
+        "cancel_reschedule": "Chưa cần, bản đầu chỉ tập trung luồng đặt lịch mới."
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Tạo trang đk lịch tư vấn tâm lý 1-1 theo slot giờ, ko cọc tiền trước.\n\n## Thông tin trả lời thêm\n- slot_conflict: Mỗi khung giờ / mỗi sân chỉ nhận 1 lượt đặt, đặt rồi phải khóa khung giờ đó.\n- cancel_reschedule: Chưa cần, bản đầu chỉ tập trung luồng đặt lịch mới.\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho trang đk lịch tư vấn tâm lý 1-1 theo khung giờ trống giờ, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nWebsite đáp ứng (Responsive Web) dùng tốt trên cả điện thoại và máy tính.\n\n## Tính năng\n- Hiển thị ngày và các khung giờ trống, chặn đặt trùng cùng khung giờ đã kín.\n- Hiển thị tóm tắt thông tin lịch hẹn gồm dịch vụ, ngày giờ và số điện thoại khách.\n- Kiểm soát khung giờ đặt lịch: Mỗi khung giờ / mỗi sân chỉ nhận 1 lượt đặt, đặt rồi phải khóa khung giờ đó.\n- Hiển thị thông tin buổi tư vấn, danh sách khung giờ trống và biểu mẫu nhập Họ tên, Số điện thoại để đặt hẹn.\n\n## Ràng buộc đã xác nhận\n- Đã chốt từ yêu cầu gốc: Không thu tiền đặt cọc trực tuyến.\n- Chưa cần, bản đầu chỉ tập trung luồng đặt lịch mới.\n\n## Giả định có thể sửa\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Hiển thị ngày tháng theo định dạng Ngày/Tháng/Năm (DD/MM/YYYY) và múi giờ 24h. (Lý do: Tránh nhầm lẫn ngày và tháng kiểu Mỹ (MM/DD/YYYY) khi đặt lịch hẹn hoặc xem báo cáo.)\n- Cho phép mở ứng dụng và thao tác ngay vào luồng chính, chưa bắt buộc màn hình đăng ký/đăng nhập. (Lý do: Giảm rào cản dùng thử và giữ tập trung vào chức năng cốt lõi của bản đầu tiên.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng trên trình duyệt máy tính (1280px) và kiểm tra thu nhỏ khung nhìn: bố cục hiển thị rõ ràng, đầy đủ dữ liệu khởi tạo mẫu ngay lần chạy đầu tiên.\n2. Chọn 1 ngày và 1 khung giờ trống, nhập họ tên + số điện thoại hợp lệ rồi bấm Đặt lịch: khung giờ đó chuyển ngay sang trạng thái Đã kín / Khóa, không cho khách thứ hai đặt trùng.\n3. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 1,
+        "ro_rang": 0,
+        "it_gia_dinh": 1,
+        "kha_thi": 0,
+        "total": 2
+      },
+      "baseline_scores": {
+        "du_y": 1,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 3
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "Tự động bỏ qua câu hỏi đã phủ định trong câu gốc, chỉ hỏi 2 ý còn thiếu; giữ chặt phạm vi loại trừ, tăng +6đ."
+    },
+    {
+      "case_id": "TC-09",
+      "scenario_type": "thiếu_nhiều_thông_tin",
+      "detected_product_type": "Ứng dụng quản lý công việc / nhắc việc cá nhân & nhóm (To-do / Kanban)",
+      "raw_request": "Làm web ql cv hàng ngày gọn nhẹ dễ xài.",
+      "normalized_request": "Làm website chạy trên trình duyệt quản lý công việc hàng ngày gọn nhẹ nút bấm rõ nhãn tiếng Việt, luồng thao tác trực quan.",
+      "questions_asked_count": 3,
+      "questions_asked": [
+        "Công cụ này phục vụ 1 người dùng cá nhân hay chia việc cho nhiều thành viên trong nhóm?",
+        "Bạn muốn quản lý theo danh sách kiểm (checklist) hay bảng kéo thả trạng thái (Kanban)?",
+        "Dữ liệu công việc cần lưu lại như thế nào khi đóng trình duyệt?"
+      ],
+      "answers_provided": {
+        "team_or_personal": "Cá nhân 1 người dùng, mở lên dùng ngay không cần đăng nhập.",
+        "view_layout": "Danh sách gọn có lọc theo Tất cả / Đang làm / Đã xong và mức ưu tiên.",
+        "data_storage_todo": "Lưu ngay trên trình duyệt (localStorage) hoặc tệp JSON cục bộ trên máy."
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm web ql cv hàng ngày gọn nhẹ dễ xài.\n\n## Thông tin trả lời thêm\n- team_or_personal: Cá nhân 1 người dùng, mở lên dùng ngay không cần đăng nhập.\n- view_layout: Danh sách gọn có lọc theo Tất cả / Đang làm / Đã xong và mức ưu tiên.\n- data_storage_todo: Lưu ngay trên trình duyệt (localStorage) hoặc tệp JSON cục bộ trên máy.\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho website chạy trên trình duyệt quản lý công việc hàng ngày gọn nhẹ nút bấm rõ nhãn tiếng Việt, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nỨng dụng web chạy trên trình duyệt máy tính và điện thoại.\n\n## Tính năng\n- Cho phép thêm công việc mới, đánh dấu hoàn thành, chỉnh sửa tiêu đề và xóa việc.\n- Làm nổi bật các đầu việc quá hạn hoặc đến hạn trong ngày.\n- Bố cục quản lý đầu việc: Danh sách gọn có lọc theo Tất cả / Đang làm / Đã xong và mức ưu tiên.\n- Cơ chế lưu trữ công việc: Lưu ngay trên trình duyệt (localStorage) hoặc tệp JSON cục bộ trên máy.\n\n## Ràng buộc đã xác nhận\n- Cá nhân 1 người dùng, mở lên dùng ngay không cần đăng nhập.\n\n## Giả định có thể sửa\n- Đề xuất dùng nền sáng, ảnh sản phẩm/khối nội dung lớn, độ tương phản chữ cao và nút hành động chính nổi bật. (Lý do: Từ 'đẹp xịn' mang tính cá nhân; nền sáng giúp dễ kiểm tra bố cục ban đầu và tránh lạm dụng màu gây rối mắt.)\n- Đề xuất lưu trạng thái bằng localStorage của trình duyệt. (Lý do: Đáp ứng yêu cầu giữ dữ liệu sau khi nhấn tải lại trang (F5) trên cùng trình duyệt mà không bắt buộc dựng máy chủ cơ sở dữ liệu phức tạp ở bản đầu.)\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng trên trình duyệt máy tính (1280px) và kiểm tra thu nhỏ khung nhìn: bố cục hiển thị rõ ràng, đầy đủ dữ liệu khởi tạo mẫu ngay lần chạy đầu tiên.\n2. Tạo mới 2 đầu việc có mức ưu tiên/hạn chót khác nhau, chuyển trạng thái 1 việc sang Đã hoàn thành rồi tải lại trang (hoặc mở lại ứng dụng): trạng thái và dữ liệu lưu trữ (localStorage/SQLite) được giữ nguyên.\n3. Sử dụng bộ lọc trạng thái hoặc thành viên phụ trách: danh sách/bảng cột chỉ hiển thị đúng các đầu việc khớp điều kiện lọc.\n4. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 0,
+        "ro_rang": 0,
+        "it_gia_dinh": 1,
+        "kha_thi": 1,
+        "total": 2
+      },
+      "baseline_scores": {
+        "du_y": 1,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 3
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "Hỏi đúng 3 quyết định phạm vi cốt lõi, tách giả định giao diện/lưu trữ và bổ sung tiêu chí nghiệm thu (+6đ)."
+    },
+    {
+      "case_id": "TC-10",
+      "scenario_type": "đã_nêu_đầy_đủ_0_câu_hỏi",
+      "detected_product_type": "Ứng dụng quản lý công việc / nhắc việc cá nhân & nhóm (To-do / Kanban)",
+      "raw_request": "Làm bảng kanban 3 cột cho nhóm marketing phân công thành viên, có hạn chót và lưu vào sqlite trên máy.",
+      "normalized_request": "Làm bảng bảng kéo thả trạng thái công việc (Kanban) 3 cột cho nhóm marketing phân công thành viên, có hạn chót và lưu vào sqlite trên máy.",
+      "questions_asked_count": 0,
+      "questions_asked": [],
+      "answers_provided": {},
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm bảng kanban 3 cột cho nhóm marketing phân công thành viên, có hạn chót và lưu vào sqlite trên máy.\n\n## Thông tin trả lời thêm\n- (Không có thông tin bổ sung)\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho bảng bảng kéo thả trạng thái công việc (Kanban) 3 cột cho nhóm marketing phân công thành viên, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nỨng dụng web chạy trên trình duyệt máy tính và điện thoại.\n\n## Tính năng\n- Cho phép thêm công việc mới, đánh dấu hoàn thành, chỉnh sửa tiêu đề và xóa việc.\n- Làm nổi bật các đầu việc quá hạn hoặc đến hạn trong ngày.\n- Hiển thị bảng công việc 3 cột trạng thái: Cần làm - Đang làm - Hoàn thành.\n- Gắn tên thành viên phụ trách và lọc công việc theo người thực hiện.\n- Gắn ngày hạn hoàn thành và làm nổi bật đầu việc quá hạn.\n- Lưu trữ bền vững dữ liệu vào cơ sở dữ liệu SQLite cục bộ trên máy.\n\n## Ràng buộc đã xác nhận\n- Đã được người dùng đề cập trực tiếp trong yêu cầu gốc ('phân công').\n- Đã được người dùng đề cập trực tiếp trong yêu cầu gốc ('kanban').\n- Đã được người dùng đề cập trực tiếp trong yêu cầu gốc ('sqlite').\n\n## Giả định có thể sửa\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Hiển thị ngày tháng theo định dạng Ngày/Tháng/Năm (DD/MM/YYYY) và múi giờ 24h. (Lý do: Tránh nhầm lẫn ngày và tháng kiểu Mỹ (MM/DD/YYYY) khi đặt lịch hẹn hoặc xem báo cáo.)\n- Cho phép mở ứng dụng và thao tác ngay vào luồng chính, chưa bắt buộc màn hình đăng ký/đăng nhập. (Lý do: Giảm rào cản dùng thử và giữ tập trung vào chức năng cốt lõi của bản đầu tiên.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng trên trình duyệt máy tính (1280px) và kiểm tra thu nhỏ khung nhìn: bố cục hiển thị rõ ràng, đầy đủ dữ liệu khởi tạo mẫu ngay lần chạy đầu tiên.\n2. Tạo mới 2 đầu việc có mức ưu tiên/hạn chót khác nhau, chuyển trạng thái 1 việc sang Đã hoàn thành rồi tải lại trang (hoặc mở lại ứng dụng): trạng thái và dữ liệu lưu trữ (localStorage/SQLite) được giữ nguyên.\n3. Sử dụng bộ lọc trạng thái hoặc thành viên phụ trách: danh sách/bảng cột chỉ hiển thị đúng các đầu việc khớp điều kiện lọc.\n4. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 2,
+        "kha_thi": 1,
+        "total": 6
+      },
+      "baseline_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 4
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "0 câu hỏi (đi thẳng tới kết quả): Giữ trọn ý gốc, tăng +2đ nhờ chuẩn hóa từ viết tắt và chuyển mô tả thành các bước nghiệm thu đo được."
+    },
+    {
+      "case_id": "TC-11",
+      "scenario_type": "thiếu_nhiều_thông_tin",
+      "detected_product_type": "Ứng dụng quản lý chi tiêu / sổ thu chi cá nhân & hộ kinh doanh",
+      "raw_request": "Làm app web ghi chép thu chi sinh viên trên đt.",
+      "normalized_request": "Làm ứng dụng website chạy trên trình duyệt ghi chép thu chi sinh viên trên điện thoại.",
+      "questions_asked_count": 3,
+      "questions_asked": [
+        "Có cần đặt hạn mức chi tiêu tháng và cảnh báo khi vượt ngân sách không?",
+        "Bạn có cần biểu đồ tỷ lệ chi tiêu theo danh mục hoặc xuất file Excel/CSV không?",
+        "Có cần tách nhiều ví (Tiền mặt, Ngân hàng, Ví điện tử) hay gộp chung 1 sổ?"
+      ],
+      "answers_provided": {
+        "budget_alert": "Có, cho nhập hạn mức tháng và đổi màu cảnh báo khi chi vượt ngưỡng.",
+        "chart_export": "Có cả biểu đồ tròn theo danh mục và nút tải file CSV.",
+        "multi_wallet": "Gộp chung 1 sổ thu chi duy nhất cho đơn giản."
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm app web ghi chép thu chi sinh viên trên đt.\n\n## Thông tin trả lời thêm\n- budget_alert: Có, cho nhập hạn mức tháng và đổi màu cảnh báo khi chi vượt ngưỡng.\n- chart_export: Có cả biểu đồ tròn theo danh mục và nút tải file CSV.\n- multi_wallet: Gộp chung 1 sổ thu chi duy nhất cho đơn giản.\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho ứng dụng website chạy trên trình duyệt ghi chép thu chi sinh viên trên điện thoại (kết hợp nghiệp vụ phụ đã nêu trong yêu cầu gốc), đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nWebsite ưu tiên trình duyệt trên điện thoại. Bố cục tự điều chỉnh theo chiều rộng màn hình di động (tối ưu ở khung 360px, không cuộn ngang).\n\n## Tính năng\n- Ghi nhận khoản Thu hoặc Chi kèm số tiền, danh mục, ngày phát sinh và ghi chú.\n- Tự động tính Tổng thu, Tổng chi và Số dư còn lại theo tháng hoặc khoảng ngày đang chọn.\n- Cho phép thiết lập hạn mức chi tiêu tháng và đổi màu cảnh báo trực quan ngay khi tổng chi vượt ngưỡng.\n- Báo cáo và trích xuất thu chi: Có cả biểu đồ tròn theo danh mục và nút tải file CSV.\n- Gộp chung 1 sổ thu chi duy nhất cho đơn giản.\n\n## Ràng buộc đã xác nhận\n- Gộp chung 1 sổ thu chi duy nhất cho đơn giản.\n\n## Giả định có thể sửa\n- [Giả định phạm vi phụ - Cần xác nhận thêm] Do giới hạn tối đa 3 câu hỏi ưu tiên luồng chính, các chi tiết phụ (như giới hạn số chỗ mỗi ca workshop hoặc công thức quy đổi điểm thưởng/hạng thành viên) tạm đề xuất cấu hình mức cơ bản trong tệp JSON để người dùng chỉnh lại.\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Định dạng số tiền có dấu chấm phân cách hàng nghìn kèm đơn vị 'đ' hoặc 'VNĐ' (ví dụ: 250.000 đ). (Lý do: Tránh nhầm lẫn số 0 khi đọc giá hàng trăm nghìn hoặc hàng triệu đồng trong ngữ cảnh người dùng Việt Nam.)\n- Hiển thị ngày tháng theo định dạng Ngày/Tháng/Năm (DD/MM/YYYY) và múi giờ 24h. (Lý do: Tránh nhầm lẫn ngày và tháng kiểu Mỹ (MM/DD/YYYY) khi đặt lịch hẹn hoặc xem báo cáo.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng ở kích thước màn hình rộng 360px: toàn bộ danh sách, biểu mẫu và nút thao tác chính hiển thị trọn vẹn, bấm được bình thường mà không phát sinh thanh cuộn ngang.\n2. Nhập 1 khoản Thu 5.000.000 đ và 2 khoản Chi tổng 1.500.000 đ: thẻ tổng hợp hiển thị chính xác Tổng thu 5.000.000 đ, Tổng chi 1.500.000 đ và Số dư 3.500.000 đ.\n3. Đặt hạn mức chi tháng 1.000.000 đ khi tổng chi đang là 1.500.000 đ: giao diện bật ngay cảnh báo màu đỏ báo vượt ngân sách.\n4. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 1,
+        "ro_rang": 0,
+        "it_gia_dinh": 1,
+        "kha_thi": 1,
+        "total": 3
+      },
+      "baseline_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 4
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "Hỏi đúng 3 quyết định phạm vi cốt lõi, tách giả định giao diện/lưu trữ và bổ sung tiêu chí nghiệm thu (+5đ)."
+    },
+    {
+      "case_id": "TC-12",
+      "scenario_type": "thiếu_nhiều_thông_tin",
+      "detected_product_type": "Ứng dụng / Công cụ phần mềm tùy chỉnh theo yêu cầu",
+      "raw_request": "Làm web ôn từ vựng chuyên ngành CNTT bằng flashcard.",
+      "normalized_request": "Làm website chạy trên trình duyệt ôn từ vựng chuyên ngành CNTT bằng thẻ lật ghi nhớ từ vựng/kiến thức.",
+      "questions_asked_count": 0,
+      "questions_asked": [],
+      "answers_provided": {},
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm web ôn từ vựng chuyên ngành CNTT bằng flashcard.\n\n## Thông tin trả lời thêm\n- (Không có thông tin bổ sung)\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho Làm web ôn từ vựng chuyên ngành CNTT bằng flashcard., đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nỨng dụng web chạy trên trình duyệt máy tính và điện thoại.\n\n## Tính năng\n- Cung cấp giao diện nhập đầu vào rõ ràng, kiểm tra dữ liệu hợp lệ và hiển thị trực quan kết quả đầu ra.\n\n## Ràng buộc đã xác nhận\n- Chỉ xây dựng trong phạm vi bản đầu chạy cục bộ (local), không tự ý tích hợp dịch vụ đám mây trả phí bên thứ ba.\n\n## Giả định có thể sửa\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Cho phép mở ứng dụng và thao tác ngay vào luồng chính, chưa bắt buộc màn hình đăng ký/đăng nhập. (Lý do: Giảm rào cản dùng thử và giữ tập trung vào chức năng cốt lõi của bản đầu tiên.)\n- Chặn gửi biểu mẫu rỗng, chặn số lượng/giá trị âm và hiển thị câu báo lỗi tiếng Việt ngay cạnh ô nhập. (Lý do: Ngăn dữ liệu rác làm hỏng phép tính tổng tiền hoặc lịch hẹn mà người dùng phổ thông vẫn hiểu lý do.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng trên trình duyệt máy tính (1280px) và kiểm tra thu nhỏ khung nhìn: bố cục hiển thị rõ ràng, đầy đủ dữ liệu khởi tạo mẫu ngay lần chạy đầu tiên.\n2. Kiểm tra luồng đầu vào rỗng/sai định dạng (hiển thị thông báo lỗi tiếng Việt rõ ràng) và luồng đầu vào hợp lệ (hiển thị hoặc xuất đúng kết quả đầu ra như đặc tả).\n3. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 0,
+        "ro_rang": 0,
+        "it_gia_dinh": 1,
+        "kha_thi": 1,
+        "total": 2
+      },
+      "baseline_scores": {
+        "du_y": 0,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 2
+      },
+      "optimized_scores": {
+        "du_y": 1,
+        "ro_rang": 1,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 6
+      },
+      "observation_note": "Hỏi đúng 0 quyết định phạm vi cốt lõi, tách giả định giao diện/lưu trữ và bổ sung tiêu chí nghiệm thu (+4đ)."
+    },
+    {
+      "case_id": "TC-13",
+      "scenario_type": "đã_nêu_đầy_đủ_0_câu_hỏi",
+      "detected_product_type": "Website học tập / Ôn từ vựng Flashcard & Thi trắc nghiệm (EdTech / Quiz)",
+      "raw_request": "Làm trang thi trắc nghiệm an toàn thông tin dùng bộ câu hỏi cố định có sẵn, đếm ngược 20 phút hết giờ tự nộp và lưu lịch sử điểm cùng danh sách câu làm sai.",
+      "normalized_request": "Làm trang thi trắc nghiệm an toàn thông tin dùng bộ câu hỏi cố định có sẵn, đếm ngược 20 phút hết giờ tự nộp và lưu lịch sử điểm cùng danh sách câu làm sai.",
+      "questions_asked_count": 0,
+      "questions_asked": [],
+      "answers_provided": {},
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm trang thi trắc nghiệm an toàn thông tin dùng bộ câu hỏi cố định có sẵn, đếm ngược 20 phút hết giờ tự nộp và lưu lịch sử điểm cùng danh sách câu làm sai.\n\n## Thông tin trả lời thêm\n- (Không có thông tin bổ sung)\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho trang thi trắc nghiệm an toàn thông tin dùng bộ câu hỏi cố định có sẵn, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nWebsite tương thích điện thoại và máy tính xách tay.\n\n## Tính năng\n- Hiển thị từng câu hỏi hoặc danh sách câu, chấm điểm tự động và cho xem đáp án đúng sau khi nộp.\n- Cho phép lật mặt trước/mặt sau thẻ và đánh dấu Đã thuộc / Chưa thuộc.\n- Hiển thị đồng hồ đếm ngược và tự động nộp bài khi thời gian về 00:00.\n- Lưu lịch sử điểm các lượt làm và cho lọc xem lại danh sách câu làm sai.\n- Sử dụng bộ câu hỏi cố định có sẵn nạp trực tiếp trong ứng dụng để bắt đầu làm bài ngay.\n\n## Ràng buộc đã xác nhận\n- Đã được người dùng đề cập trực tiếp trong yêu cầu gốc ('có sẵn').\n- Đã được người dùng đề cập trực tiếp trong yêu cầu gốc ('đếm ngược').\n- Đã được người dùng đề cập trực tiếp trong yêu cầu gốc ('lịch sử điểm').\n\n## Giả định có thể sửa\n- Đề xuất lưu trạng thái bằng localStorage của trình duyệt. (Lý do: Đáp ứng yêu cầu giữ dữ liệu sau khi nhấn tải lại trang (F5) trên cùng trình duyệt mà không bắt buộc dựng máy chủ cơ sở dữ liệu phức tạp ở bản đầu.)\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Cho phép mở ứng dụng và thao tác ngay vào luồng chính, chưa bắt buộc màn hình đăng ký/đăng nhập. (Lý do: Giảm rào cản dùng thử và giữ tập trung vào chức năng cốt lõi của bản đầu tiên.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng trên trình duyệt máy tính (1280px) và kiểm tra thu nhỏ khung nhìn: bố cục hiển thị rõ ràng, đầy đủ dữ liệu khởi tạo mẫu ngay lần chạy đầu tiên.\n2. Bắt đầu bài trắc nghiệm, chọn đáp án một số câu và chờ đồng hồ đếm ngược về 00:00 (hoặc bấm Nộp bài): hệ thống tự khóa bài, chấm đúng điểm số và liệt kê rõ các câu làm sai.\n3. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 2,
+        "kha_thi": 1,
+        "total": 6
+      },
+      "baseline_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 4
+      },
+      "optimized_scores": {
+        "du_y": 1,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 7
+      },
+      "observation_note": "0 câu hỏi (đi thẳng tới kết quả): Giữ trọn ý gốc, tăng +1đ nhờ chuẩn hóa từ viết tắt và chuyển mô tả thành các bước nghiệm thu đo được."
+    },
+    {
+      "case_id": "TC-14",
+      "scenario_type": "thiếu_nhiều_thông_tin",
+      "detected_product_type": "Phần mềm quản lý kho / bán hàng nội bộ cửa hàng nhỏ (Inventory / Mini POS)",
+      "raw_request": "Làm phần mềm ql tồn kho phụ tùng xe máy nhỏ trên máy tính.",
+      "normalized_request": "Làm phần mềm quản lý số lượng tồn kho kho phụ tùng xe máy nhỏ trên máy tính.",
+      "questions_asked_count": 3,
+      "questions_asked": [
+        "Trọng tâm bản đầu là quản lý nhập - xuất tồn kho hay màn hình tính tiền nhanh tại quầy?",
+        "Có cần phân quyền đăng nhập riêng giữa Chủ cửa hàng và Nhân viên không?",
+        "Dữ liệu hàng hóa và hóa đơn cần lưu trữ và sao lưu ra sao?"
+      ],
+      "answers_provided": {
+        "stock_workflow": "Quản lý danh mục mặt hàng, nhập kho, xuất kho và cảnh báo sắp hết hàng.",
+        "auth_roles_inv": "Chưa cần đăng nhập phân quyền, dùng nội bộ trên 1 máy của cửa hàng.",
+        "persist_db_inv": "Lưu SQLite / tệp JSON cục bộ trên máy và cho xuất báo cáo CSV."
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm phần mềm ql tồn kho phụ tùng xe máy nhỏ trên máy tính.\n\n## Thông tin trả lời thêm\n- stock_workflow: Quản lý danh mục mặt hàng, nhập kho, xuất kho và cảnh báo sắp hết hàng.\n- auth_roles_inv: Chưa cần đăng nhập phân quyền, dùng nội bộ trên 1 máy của cửa hàng.\n- persist_db_inv: Lưu SQLite / tệp JSON cục bộ trên máy và cho xuất báo cáo CSV.\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho phần mềm quản lý số lượng tồn kho kho phụ tùng xe máy nhỏ trên máy tính, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nỨng dụng web ưu tiên màn hình máy tính để bàn / laptop (từ 1280px), vẫn đảm bảo đọc được trên máy tính bảng và điện thoại.\n\n## Tính năng\n- Cập nhật chính xác số lượng tồn kho sau mỗi phiếu nhập hoặc đơn bán xuất ra.\n- Cảnh báo hoặc chặn xuất bán khi số lượng yêu cầu vượt quá tồn kho hiện có.\n- Nghiệp vụ kho / bán hàng trọng tâm: Quản lý danh mục mặt hàng, nhập kho, xuất kho và cảnh báo sắp hết hàng.\n- Lưu dữ liệu hàng hóa và phiếu giao dịch vào SQLite / JSON cục bộ, kèm nút xuất báo cáo tồn kho ra tệp CSV.\n\n## Ràng buộc đã xác nhận\n- Chưa cần đăng nhập phân quyền, dùng nội bộ trên 1 máy của cửa hàng.\n\n## Giả định có thể sửa\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Định dạng số tiền có dấu chấm phân cách hàng nghìn kèm đơn vị 'đ' hoặc 'VNĐ' (ví dụ: 250.000 đ). (Lý do: Tránh nhầm lẫn số 0 khi đọc giá hàng trăm nghìn hoặc hàng triệu đồng trong ngữ cảnh người dùng Việt Nam.)\n- Chặn gửi biểu mẫu rỗng, chặn số lượng/giá trị âm và hiển thị câu báo lỗi tiếng Việt ngay cạnh ô nhập. (Lý do: Ngăn dữ liệu rác làm hỏng phép tính tổng tiền hoặc lịch hẹn mà người dùng phổ thông vẫn hiểu lý do.)\n- Đề xuất dùng SQLite sẵn có trong Python/hệ thống thay vì cài đặt máy chủ MySQL/PostgreSQL rời. (Lý do: SQLite lưu gọn trong 1 tệp trên ổ cứng, không cần cấu hình dịch vụ chạy nền phức tạp.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng trên trình duyệt máy tính (1280px) và kiểm tra thu nhỏ khung nhìn: bố cục hiển thị rõ ràng, đầy đủ dữ liệu khởi tạo mẫu ngay lần chạy đầu tiên.\n2. Tạo mặt hàng có tồn kho = 5, thực hiện phiếu xuất số lượng = 2 (tồn giảm còn 3); tiếp tục thử xuất số lượng = 4: hệ thống chặn thao tác vượt quá tồn kho và hiện cảnh báo sắp hết hàng.\n3. Bấm nút Xuất báo cáo CSV: tải về được tệp mở bằng bảng tính hiển thị đúng tiếng Việt có dấu và khớp số tồn kho hiện tại.\n4. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 0,
+        "ro_rang": 0,
+        "it_gia_dinh": 1,
+        "kha_thi": 1,
+        "total": 2
+      },
+      "baseline_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 2,
+        "total": 5
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "Hỏi đúng 3 quyết định phạm vi cốt lõi, tách giả định giao diện/lưu trữ và bổ sung tiêu chí nghiệm thu (+6đ)."
+    },
+    {
+      "case_id": "TC-15",
+      "scenario_type": "thiếu_nhiều_thông_tin",
+      "detected_product_type": "Trang giới thiệu cá nhân / Hồ sơ năng lực / Landing Page dịch vụ",
+      "raw_request": "Làm landing page giới thiệu dịch vụ dọn vệ sinh nhà cửa theo giờ đẹp xịn.",
+      "normalized_request": "Làm trang giới thiệu một trang (landing page) page giới thiệu dịch vụ dọn vệ sinh nhà cửa theo giờ đẹp xịn.",
+      "questions_asked_count": 3,
+      "questions_asked": [
+        "Khi khách xem xong và bấm nút liên hệ / đăng ký thì điều gì sẽ xảy ra?",
+        "Nội dung dự án / thông tin trên trang sẽ chỉnh sửa bằng cách nào?",
+        "Bạn ưu tiên tông giao diện hay chế độ hiển thị nào?"
+      ],
+      "answers_provided": {
+        "lead_action": "Điền biểu mẫu liên hệ (Tên, Email/SĐT, Lời nhắn) kiểm tra hợp lệ và lưu lại.",
+        "content_edit_lp": "Tách riêng 1 tệp cấu hình JSON để đổi chữ và ảnh nhanh mà không cần trang quản trị.",
+        "theme_style_lp": "Giao diện sáng tối giản, chuyên nghiệp, dễ đọc khi in hoặc gửi nhà tuyển dụng."
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm landing page giới thiệu dịch vụ dọn vệ sinh nhà cửa theo giờ đẹp xịn.\n\n## Thông tin trả lời thêm\n- lead_action: Điền biểu mẫu liên hệ (Tên, Email/SĐT, Lời nhắn) kiểm tra hợp lệ và lưu lại.\n- content_edit_lp: Tách riêng 1 tệp cấu hình JSON để đổi chữ và ảnh nhanh mà không cần trang quản trị.\n- theme_style_lp: Giao diện sáng tối giản, chuyên nghiệp, dễ đọc khi in hoặc gửi nhà tuyển dụng.\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho trang giới thiệu một trang (landing page) page giới thiệu dịch vụ dọn vệ sinh nhà cửa theo giờ, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nWebsite một trang (Single-page) hiển thị tốt trên cả máy tính và điện thoại.\n\n## Tính năng\n- Bố cục phân đoạn rõ ràng: Mở đầu (Hero), Điểm nổi bật/Kỹ năng, Dự án/Bằng chứng thực tế và Kêu gọi hành động (CTA).\n- Đảm bảo ảnh và khối văn bản tự xếp dọc gọn gàng trên màn hình hẹp.\n- Tích hợp biểu mẫu liên hệ (Họ tên, Email/Số điện thoại, Lời nhắn) có kiểm tra dữ liệu hợp lệ và lưu lại thông tin đăng ký.\n- Giao diện sáng tối giản, chuyên nghiệp, dễ đọc khi in hoặc gửi nhà tuyển dụng.\n\n## Ràng buộc đã xác nhận\n- Tách riêng 1 tệp cấu hình JSON để đổi chữ và ảnh nhanh mà không cần trang quản trị.\n\n## Giả định có thể sửa\n- Đề xuất dùng nền sáng, ảnh sản phẩm/khối nội dung lớn, độ tương phản chữ cao và nút hành động chính nổi bật. (Lý do: Từ 'đẹp xịn' mang tính cá nhân; nền sáng giúp dễ kiểm tra bố cục ban đầu và tránh lạm dụng màu gây rối mắt.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Cho phép mở ứng dụng và thao tác ngay vào luồng chính, chưa bắt buộc màn hình đăng ký/đăng nhập. (Lý do: Giảm rào cản dùng thử và giữ tập trung vào chức năng cốt lõi của bản đầu tiên.)\n- Chặn gửi biểu mẫu rỗng, chặn số lượng/giá trị âm và hiển thị câu báo lỗi tiếng Việt ngay cạnh ô nhập. (Lý do: Ngăn dữ liệu rác làm hỏng phép tính tổng tiền hoặc lịch hẹn mà người dùng phổ thông vẫn hiểu lý do.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng trên trình duyệt máy tính (1280px) và kiểm tra thu nhỏ khung nhìn: bố cục hiển thị rõ ràng, đầy đủ dữ liệu khởi tạo mẫu ngay lần chạy đầu tiên.\n2. Thử bấm gửi biểu mẫu liên hệ khi để trống Số điện thoại/Email: hiển thị lỗi kiểm tra hợp lệ; khi nhập đúng thông tin thì hiển thị thông báo ghi nhận thành công.\n3. Sửa tiêu đề 1 dịch vụ/dự án trong tệp cấu hình JSON rồi tải lại trang: giao diện cập nhật đúng nội dung mới mà không cần sửa mã HTML.\n4. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 0,
+        "ro_rang": 0,
+        "it_gia_dinh": 1,
+        "kha_thi": 0,
+        "total": 1
+      },
+      "baseline_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 4
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "Hỏi đúng 3 quyết định phạm vi cốt lõi, tách giả định giao diện/lưu trữ và bổ sung tiêu chí nghiệm thu (+7đ)."
+    },
+    {
+      "case_id": "TC-16",
+      "scenario_type": "đã_có_ràng_buộc_phủ_định",
+      "detected_product_type": "Website Blog / Tin tức / Chia sẻ công thức & Bài viết",
+      "raw_request": "Làm blog cá nhân chia sẻ kinh nghiệm chạy bộ đọc bài từ file markdown, ko cần đn.",
+      "normalized_request": "Làm website đăng bài viết tin tức / chia sẻ cá nhân chia sẻ kinh nghiệm chạy bộ đọc bài từ file markdown, không cần đăng nhập.",
+      "questions_asked_count": 1,
+      "questions_asked": [
+        "Người đọc có cần bình luận hoặc lưu bài viết yêu thích không?"
+      ],
+      "answers_provided": {
+        "reader_interaction": "Chỉ cần đọc bài, tìm kiếm, lọc chủ đề và lưu bài yêu thích trên trình duyệt."
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm blog cá nhân chia sẻ kinh nghiệm chạy bộ đọc bài từ file markdown, ko cần đn.\n\n## Thông tin trả lời thêm\n- reader_interaction: Chỉ cần đọc bài, tìm kiếm, lọc chủ đề và lưu bài yêu thích trên trình duyệt.\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho website đăng bài viết tin tức / chia sẻ cá nhân chia sẻ kinh nghiệm chạy bộ đọc bài từ file markdown, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nWebsite đáp ứng tối ưu trải nghiệm đọc chữ trên điện thoại và máy tính.\n\n## Tính năng\n- Hỗ trợ danh sách bài viết có ảnh bìa, tóm tắt, lọc theo chủ đề/thẻ (tag), tìm kiếm từ khóa và trang đọc chi tiết.\n- Đọc và hiển thị nội dung bài viết định dạng Markdown kèm lọc chủ đề và tìm kiếm.\n\n## Ràng buộc đã xác nhận\n- Không bao gồm / chưa yêu cầu: đăng nhập\n- Đã được người dùng đề cập trực tiếp trong yêu cầu gốc ('markdown').\n- Đã được người dùng đề cập trực tiếp trong yêu cầu gốc ('không cần đăng nhập').\n\n## Giả định có thể sửa\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Cho phép mở ứng dụng và thao tác ngay vào luồng chính, chưa bắt buộc màn hình đăng ký/đăng nhập. (Lý do: Giảm rào cản dùng thử và giữ tập trung vào chức năng cốt lõi của bản đầu tiên.)\n- Chặn gửi biểu mẫu rỗng, chặn số lượng/giá trị âm và hiển thị câu báo lỗi tiếng Việt ngay cạnh ô nhập. (Lý do: Ngăn dữ liệu rác làm hỏng phép tính tổng tiền hoặc lịch hẹn mà người dùng phổ thông vẫn hiểu lý do.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng trên trình duyệt máy tính (1280px) và kiểm tra thu nhỏ khung nhìn: bố cục hiển thị rõ ràng, đầy đủ dữ liệu khởi tạo mẫu ngay lần chạy đầu tiên.\n2. Gõ từ khóa vào ô tìm kiếm và bấm chọn 1 thẻ chủ đề (tag): danh sách bài viết Markdown lọc đúng các bài khớp điều kiện và mở đọc được trọn vẹn nội dung chi tiết.\n3. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 0,
+        "ro_rang": 1,
+        "it_gia_dinh": 1,
+        "kha_thi": 1,
+        "total": 3
+      },
+      "baseline_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 2,
+        "total": 5
+      },
+      "optimized_scores": {
+        "du_y": 1,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 7
+      },
+      "observation_note": "Tự động bỏ qua câu hỏi đã phủ định trong câu gốc, chỉ hỏi 1 ý còn thiếu; giữ chặt phạm vi loại trừ, tăng +4đ."
+    },
+    {
+      "case_id": "TC-17",
+      "scenario_type": "thiếu_nhiều_thông_tin",
+      "detected_product_type": "Bảng điều khiển phân tích dữ liệu / Báo cáo trực quan (Dashboard / Analytics)",
+      "raw_request": "Làm dashboard theo dõi tk khảo sát mức độ hài lòng của kh.",
+      "normalized_request": "Làm bảng điều khiển tổng hợp số liệu và biểu đồ theo dõi thống kê khảo sát mức độ hài lòng của khách hàng.",
+      "questions_asked_count": 3,
+      "questions_asked": [
+        "Nguồn dữ liệu đưa vào Dashboard lấy từ đâu?",
+        "Người xem cần lọc số liệu theo những chiều thông tin nào?",
+        "Sau khi lọc xong, người dùng có cần tải bảng kết quả đã lọc về máy không?"
+      ],
+      "answers_provided": {
+        "data_source_db": "Cho phép người dùng tải lên tệp CSV/Excel và kèm sẵn 1 tệp dữ liệu mẫu để xem ngay.",
+        "filter_dimensions": "Lọc theo khoảng thời gian (từ ngày - đến ngày) và danh mục/khu vực.",
+        "export_report_db": "Có, cho xuất bảng dữ liệu đang lọc ra tệp CSV."
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm dashboard theo dõi tk khảo sát mức độ hài lòng của kh.\n\n## Thông tin trả lời thêm\n- data_source_db: Cho phép người dùng tải lên tệp CSV/Excel và kèm sẵn 1 tệp dữ liệu mẫu để xem ngay.\n- filter_dimensions: Lọc theo khoảng thời gian (từ ngày - đến ngày) và danh mục/khu vực.\n- export_report_db: Có, cho xuất bảng dữ liệu đang lọc ra tệp CSV.\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho bảng điều khiển tổng hợp số liệu và biểu đồ theo dõi thống kê khảo sát mức độ hài lòng của khách hàng, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nỨng dụng web ưu tiên màn hình rộng máy tính để quan sát bảng biểu và đồ thị.\n\n## Tính năng\n- Hiển thị hàng thẻ chỉ số tổng quan (KPI cards), ít nhất 2 biểu đồ trực quan và bảng dữ liệu chi tiết đồng bộ theo bộ lọc.\n- Cho phép tải lên tệp dữ liệu CSV/Excel từ máy tính và tích hợp sẵn 1 tệp dữ liệu mẫu để hiển thị biểu đồ ngay khi mở.\n- Hỗ trợ bộ lọc chéo theo khoảng thời gian (từ ngày - đến ngày) và danh mục/khu vực, tự động cập nhật lại thẻ KPI và biểu đồ.\n- Cung cấp nút tải bảng dữ liệu sau khi đã áp bộ lọc về máy dưới dạng tệp CSV.\n\n## Ràng buộc đã xác nhận\n- Chỉ xây dựng trong phạm vi bản đầu chạy cục bộ (local), không tự ý tích hợp dịch vụ đám mây trả phí bên thứ ba.\n\n## Giả định có thể sửa\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Định dạng số tiền có dấu chấm phân cách hàng nghìn kèm đơn vị 'đ' hoặc 'VNĐ' (ví dụ: 250.000 đ). (Lý do: Tránh nhầm lẫn số 0 khi đọc giá hàng trăm nghìn hoặc hàng triệu đồng trong ngữ cảnh người dùng Việt Nam.)\n- Hiển thị ngày tháng theo định dạng Ngày/Tháng/Năm (DD/MM/YYYY) và múi giờ 24h. (Lý do: Tránh nhầm lẫn ngày và tháng kiểu Mỹ (MM/DD/YYYY) khi đặt lịch hẹn hoặc xem báo cáo.)\n- Cho phép mở ứng dụng và thao tác ngay vào luồng chính, chưa bắt buộc màn hình đăng ký/đăng nhập. (Lý do: Giảm rào cản dùng thử và giữ tập trung vào chức năng cốt lõi của bản đầu tiên.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng trên trình duyệt máy tính (1280px) và kiểm tra thu nhỏ khung nhìn: bố cục hiển thị rõ ràng, đầy đủ dữ liệu khởi tạo mẫu ngay lần chạy đầu tiên.\n2. Tải lên tệp CSV dữ liệu (hoặc chọn bộ dữ liệu mẫu), thay đổi bộ lọc khoảng ngày và danh mục: các thẻ KPI, biểu đồ và tệp CSV xuất ra đều cập nhật khớp đúng tập dữ liệu đã lọc.\n3. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 0,
+        "ro_rang": 0,
+        "it_gia_dinh": 1,
+        "kha_thi": 0,
+        "total": 1
+      },
+      "baseline_scores": {
+        "du_y": 1,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 3
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "Hỏi đúng 3 quyết định phạm vi cốt lõi, tách giả định giao diện/lưu trữ và bổ sung tiêu chí nghiệm thu (+7đ)."
+    },
+    {
+      "case_id": "TC-18",
+      "scenario_type": "thiếu_nhiều_thông_tin",
+      "detected_product_type": "Hệ thống quản lý lớp học / điểm danh / câu lạc bộ sinh viên",
+      "raw_request": "Làm web quản lý lớp võ thuật buổi tối cho huấn luyện viên.",
+      "normalized_request": "Làm website chạy trên trình duyệt quản lý lớp võ thuật buổi tối cho huấn luyện viên.",
+      "questions_asked_count": 3,
+      "questions_asked": [
+        "Nghiệp vụ chính cần ưu tiên nhất trong bản đầu là gì?",
+        "Công cụ chỉ dành cho người quản lý nhập liệu hay học viên cũng tự vào tra cứu?",
+        "Danh sách lớp ban đầu được đưa vào hệ thống bằng cách nào?"
+      ],
+      "answers_provided": {
+        "class_main_flow": "Điểm danh Có mặt / Vắng / Đi muộn theo từng buổi học và thống kê tỷ lệ chuyên cần.",
+        "student_portal": "Chỉ dành cho giáo viên / ban chủ nhiệm thao tác quản lý.",
+        "import_roster": "Hỗ trợ nhập nhanh từ tệp CSV/Excel danh sách lớp và thêm lẻ từng người."
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm web quản lý lớp võ thuật buổi tối cho huấn luyện viên.\n\n## Thông tin trả lời thêm\n- class_main_flow: Điểm danh Có mặt / Vắng / Đi muộn theo từng buổi học và thống kê tỷ lệ chuyên cần.\n- student_portal: Chỉ dành cho giáo viên / ban chủ nhiệm thao tác quản lý.\n- import_roster: Hỗ trợ nhập nhanh từ tệp CSV/Excel danh sách lớp và thêm lẻ từng người.\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho website chạy trên trình duyệt quản lý lớp võ thuật buổi tối cho huấn luyện viên, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nWebsite dùng trên máy tính xách tay của giáo viên/ban chủ nhiệm và điện thoại.\n\n## Tính năng\n- Quản lý danh sách học viên (mã, họ tên, liên hệ) và ghi nhận trạng thái theo từng buổi hoặc bảng điểm.\n- Quản lý điểm danh học viên theo từng buổi (Có mặt / Vắng / Đi muộn) và tự động tính tỷ lệ chuyên cần.\n- Chỉ dành cho giáo viên / ban chủ nhiệm thao tác quản lý.\n- Hỗ trợ nhập nhanh danh sách lớp từ tệp CSV/Excel song song với biểu mẫu thêm lẻ từng học viên.\n\n## Ràng buộc đã xác nhận\n- Chỉ dành cho giáo viên / ban chủ nhiệm thao tác quản lý.\n\n## Giả định có thể sửa\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Hiển thị ngày tháng theo định dạng Ngày/Tháng/Năm (DD/MM/YYYY) và múi giờ 24h. (Lý do: Tránh nhầm lẫn ngày và tháng kiểu Mỹ (MM/DD/YYYY) khi đặt lịch hẹn hoặc xem báo cáo.)\n- Cho phép mở ứng dụng và thao tác ngay vào luồng chính, chưa bắt buộc màn hình đăng ký/đăng nhập. (Lý do: Giảm rào cản dùng thử và giữ tập trung vào chức năng cốt lõi của bản đầu tiên.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng trên trình duyệt máy tính (1280px) và kiểm tra thu nhỏ khung nhìn: bố cục hiển thị rõ ràng, đầy đủ dữ liệu khởi tạo mẫu ngay lần chạy đầu tiên.\n2. Nhập danh sách học viên từ tệp CSV mẫu, tích điểm danh 1 buổi gồm các trạng thái Có mặt / Vắng / Đi muộn: bảng thống kê tính đúng số buổi vắng và tỷ lệ chuyên cần của từng người.\n3. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 0,
+        "ro_rang": 0,
+        "it_gia_dinh": 1,
+        "kha_thi": 1,
+        "total": 2
+      },
+      "baseline_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 4
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "Hỏi đúng 3 quyết định phạm vi cốt lõi, tách giả định giao diện/lưu trữ và bổ sung tiêu chí nghiệm thu (+6đ)."
+    },
+    {
+      "case_id": "TC-19",
+      "scenario_type": "thiếu_nhiều_thông_tin",
+      "detected_product_type": "Tiện ích xử lý văn bản / công cụ tính toán chuyên biệt (Utility / Mini Tool)",
+      "raw_request": "Làm công cụ tính tiền điện bậc thang sinh hoạt hàng tháng trên web.",
+      "normalized_request": "Làm công cụ tính tiền điện bậc thang sinh hoạt hàng tháng trên website chạy trên trình duyệt.",
+      "questions_asked_count": 2,
+      "questions_asked": [
+        "Công thức hoặc quy tắc làm tròn kết quả có yêu cầu chuẩn riêng nào không?",
+        "Sau khi có kết quả, người dùng có cần lưu lịch sử các lần tính hoặc sao chép tóm tắt để gửi nhóm không?"
+      ],
+      "answers_provided": {
+        "formula_rules": "Cho phép người dùng tự chỉnh các hệ số / mức phần trăm ngay trên giao diện.",
+        "history_share_util": "Có nút Sao chép tóm tắt kết quả dạng văn bản gọn và lưu 10 lần tính gần nhất."
+      },
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm công cụ tính tiền điện bậc thang sinh hoạt hàng tháng trên web.\n\n## Thông tin trả lời thêm\n- formula_rules: Cho phép người dùng tự chỉnh các hệ số / mức phần trăm ngay trên giao diện.\n- history_share_util: Có nút Sao chép tóm tắt kết quả dạng văn bản gọn và lưu 10 lần tính gần nhất.\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho công cụ tính tiền điện bậc thang sinh hoạt hàng tháng trên website chạy trên trình duyệt, đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nWebsite một màn hình phản hồi tức thì trên mọi trình duyệt.\n\n## Tính năng\n- Kiểm tra dữ liệu đầu vào hợp lệ (chặn số âm/ký tự sai), hiển thị ngay công thức hoặc kết quả tính và nút Đặt lại / Sao chép.\n- Cho phép xem rõ công thức tính và tự điều chỉnh trực tiếp các bậc giá / hệ số phần trăm trên giao diện.\n- Cung cấp nút Sao chép tóm tắt kết quả ra văn bản gọn để gửi tin nhắn và lưu lại 10 lần tính gần nhất.\n\n## Ràng buộc đã xác nhận\n- Chỉ xây dựng trong phạm vi bản đầu chạy cục bộ (local), không tự ý tích hợp dịch vụ đám mây trả phí bên thứ ba.\n\n## Giả định có thể sửa\n- Đề xuất dùng nền sáng, ảnh sản phẩm/khối nội dung lớn, độ tương phản chữ cao và nút hành động chính nổi bật. (Lý do: Từ 'đẹp xịn' mang tính cá nhân; nền sáng giúp dễ kiểm tra bố cục ban đầu và tránh lạm dụng màu gây rối mắt.)\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Định dạng số tiền có dấu chấm phân cách hàng nghìn kèm đơn vị 'đ' hoặc 'VNĐ' (ví dụ: 250.000 đ). (Lý do: Tránh nhầm lẫn số 0 khi đọc giá hàng trăm nghìn hoặc hàng triệu đồng trong ngữ cảnh người dùng Việt Nam.)\n- Cho phép mở ứng dụng và thao tác ngay vào luồng chính, chưa bắt buộc màn hình đăng ký/đăng nhập. (Lý do: Giảm rào cản dùng thử và giữ tập trung vào chức năng cốt lõi của bản đầu tiên.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng trên trình duyệt máy tính (1280px) và kiểm tra thu nhỏ khung nhìn: bố cục hiển thị rõ ràng, đầy đủ dữ liệu khởi tạo mẫu ngay lần chạy đầu tiên.\n2. Nhập giá trị số âm hoặc ký tự chữ vào ô số liệu: hệ thống báo lỗi đầu vào; khi nhập số hợp lệ thì tính đúng kết quả theo công thức và bấm Sao chép dán ra được văn bản tóm tắt.\n3. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 0,
+        "ro_rang": 0,
+        "it_gia_dinh": 1,
+        "kha_thi": 1,
+        "total": 2
+      },
+      "baseline_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 4
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 2,
+        "it_gia_dinh": 2,
+        "kha_thi": 2,
+        "total": 8
+      },
+      "observation_note": "Hỏi đúng 2 quyết định phạm vi cốt lõi, tách giả định giao diện/lưu trữ và bổ sung tiêu chí nghiệm thu (+6đ)."
+    },
+    {
+      "case_id": "TC-20",
+      "scenario_type": "lai_ghép_đa_miền_khó",
+      "detected_product_type": "Ứng dụng / Công cụ phần mềm tùy chỉnh theo yêu cầu",
+      "raw_request": "Làm web vừa bán hạt cà phê rang xay có gh vừa cho kh đặt lịch workshop pha chế cuối tuần và tích điểm đổi quà theo hạng thành viên.",
+      "normalized_request": "Làm website chạy trên trình duyệt vừa bán hạt cà phê rang xay có giỏ hàng vừa cho khách hàng đặt lịch workshop pha chế cuối tuần và tích điểm đổi quà theo hạng thành viên.",
+      "questions_asked_count": 0,
+      "questions_asked": [],
+      "answers_provided": {},
+      "static_template_prompt": "## Yêu cầu chung\nHãy lập trình ứng dụng theo mô tả sau: Làm web vừa bán hạt cà phê rang xay có gh vừa cho kh đặt lịch workshop pha chế cuối tuần và tích điểm đổi quà theo hạng thành viên.\n\n## Thông tin trả lời thêm\n- (Không có thông tin bổ sung)\n\n## Yêu cầu kỹ thuật chung\n- Giao diện đẹp, dễ nhìn, chạy ổn định.\n- Có đầy đủ các chức năng thường gặp của loại ứng dụng này.\n- Kiểm tra kỹ các nút bấm trước khi bàn giao.",
+      "optimized_prompt": "## Mục tiêu\nXây dựng bản đầu tiên (MVP) cho Làm web vừa bán hạt cà phê rang xay có gh vừa cho kh đặt lịch workshop pha chế cuối tuần và tích điểm đổi quà theo hạng thành viên., đảm bảo đúng phạm vi chức năng người dùng đã xác nhận và chạy độc lập trên máy cục bộ.\n\n## Nền tảng\nỨng dụng web chạy trên trình duyệt máy tính và điện thoại.\n\n## Tính năng\n- Cung cấp giao diện nhập đầu vào rõ ràng, kiểm tra dữ liệu hợp lệ và hiển thị trực quan kết quả đầu ra.\n\n## Ràng buộc đã xác nhận\n- Chỉ xây dựng trong phạm vi bản đầu chạy cục bộ (local), không tự ý tích hợp dịch vụ đám mây trả phí bên thứ ba.\n\n## Giả định có thể sửa\n- [Giả định phạm vi phụ - Cần xác nhận thêm] Do giới hạn tối đa 3 câu hỏi ưu tiên luồng chính, các chi tiết phụ (như giới hạn số chỗ mỗi ca workshop hoặc công thức quy đổi điểm thưởng/hạng thành viên) tạm đề xuất cấu hình mức cơ bản trong tệp JSON để người dùng chỉnh lại.\n- Tạo sẵn tệp dữ liệu mẫu JSON gồm 8–12 mục tiếng Việt sát thực tế để chạy và kiểm thử ngay khi mở trang. (Lý do: Giúp người dùng và lập trình viên nhìn thấy ngay bố cục danh sách, tìm kiếm và giỏ hàng thay vì một màn hình trắng trống rỗng.)\n- Kiểm tra hiển thị chuẩn ở khung nhìn rộng 360px, kích thước nút bấm tối thiểu 40px và không bị tràn cuộn ngang. (Lý do: 360px là chiều rộng phổ biến của phần lớn điện thoại phổ thông tại Việt Nam; biến yêu cầu 'chạy trên điện thoại' thành tiêu chí nghiệm thu đo được.)\n- Cho phép mở ứng dụng và thao tác ngay vào luồng chính, chưa bắt buộc màn hình đăng ký/đăng nhập. (Lý do: Giảm rào cản dùng thử và giữ tập trung vào chức năng cốt lõi của bản đầu tiên.)\n- Chặn gửi biểu mẫu rỗng, chặn số lượng/giá trị âm và hiển thị câu báo lỗi tiếng Việt ngay cạnh ô nhập. (Lý do: Ngăn dữ liệu rác làm hỏng phép tính tổng tiền hoặc lịch hẹn mà người dùng phổ thông vẫn hiểu lý do.)\n\n## Tiêu chí nghiệm thu\n1. Mở ứng dụng trên trình duyệt máy tính (1280px) và kiểm tra thu nhỏ khung nhìn: bố cục hiển thị rõ ràng, đầy đủ dữ liệu khởi tạo mẫu ngay lần chạy đầu tiên.\n2. Kiểm tra luồng đầu vào rỗng/sai định dạng (hiển thị thông báo lỗi tiếng Việt rõ ràng) và luồng đầu vào hợp lệ (hiển thị hoặc xuất đúng kết quả đầu ra như đặc tả).\n3. Kiểm tra luồng phụ đặt lịch workshop: chọn 1 khung giờ trống cuối tuần và gửi thông tin đăng ký thành công.\n4. Kiểm tra luồng phụ tích điểm: hoàn tất đơn đặt mẫu và đối chiếu số điểm cộng thêm hiển thị đúng theo quy tắc tích điểm mặc định.\n5. Bàn giao kèm tệp README hướng dẫn cài đặt, lệnh khởi chạy local và các bước kiểm tra lại toàn bộ kịch bản nghiệm thu trên.",
+      "engine_used": "Local Rule-Guided Agent (Offline Ready)",
+      "raw_scores": {
+        "du_y": 1,
+        "ro_rang": 1,
+        "it_gia_dinh": 1,
+        "kha_thi": 1,
+        "total": 4
+      },
+      "baseline_scores": {
+        "du_y": 1,
+        "ro_rang": 1,
+        "it_gia_dinh": 0,
+        "kha_thi": 1,
+        "total": 3
+      },
+      "optimized_scores": {
+        "du_y": 2,
+        "ro_rang": 1,
+        "it_gia_dinh": 1,
+        "kha_thi": 2,
+        "total": 6
+      },
+      "observation_note": "Ca lai 3 miền (bán hàng + workshop + tích điểm): Giữ đủ cả 3 luồng nhưng do trần 3 câu hỏi nên quy tắc đổi điểm phụ mới dừng ở giả định cơ bản (6/8đ)."
+    }
+  ]
+}
