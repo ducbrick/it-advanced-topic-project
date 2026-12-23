@@ -182,6 +182,8 @@ streamlit run app.py
   1. Người dùng nhập mô tả → agent đọc KB, trả về câu hỏi làm rõ có cấu trúc.
   2. Người dùng trả lời → agent tiếp tục cùng lịch sử hội thoại, đọc KB nếu cần và trả về bản Prompt 6 mục hoàn chỉnh.
 
+  Trong lúc chờ, giao diện hiển thị thẻ trạng thái (đang phân tích / đang soạn Prompt) kèm thời gian chạy và chuyển sang trạng thái hoàn tất hoặc lỗi khi xong.
+
   Filesystem MCP Server là **dịch vụ chạy riêng** (app không tự bật/tắt). Khởi động trước khi dùng chế độ cloud:
   ```bash
   # Lần đầu sẽ build image local (Node 24 + @modelcontextprotocol/server-filesystem 2.5.0)

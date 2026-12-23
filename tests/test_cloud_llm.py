@@ -365,6 +365,7 @@ def test_streamlit_cloud_error_shows_retry_and_fallback_to_no_llm(monkeypatch):
 
     assert not at.exception
     assert any("Lỗi OpenCode Go giả lập" in str(e.value) for e in at.error)
+    assert any("Chưa tạo được bản Prompt" in s.label and s.state == "error" for s in at.status)
     assert any("Thử kết nối lại" in b.label for b in at.button)
     fallback_btn = next(b for b in at.button if "Chuyển sang Không dùng LLM" in b.label)
     fallback_btn.click().run()
@@ -439,11 +440,18 @@ def test_streamlit_cloud_agent_success_and_history_restore(monkeypatch):
     analyze_btn.click().run()
     assert not at.exception
     assert calls["ask"] == 1
+    assert any(
+        "Đã phân tích xong" in s.label and "1 câu hỏi làm rõ" in s.label and s.state == "complete"
+        for s in at.status
+    )
     generate_btn = next(b for b in at.button if "Tạo bản Prompt hoàn chỉnh" in b.label)
     generate_btn.click().run()
     assert not at.exception
     assert not at.error
     assert calls["final"] == 1
+    assert any(
+        "Đã tạo xong bản Prompt" in s.label and s.state == "complete" for s in at.status
+    )
     assert any("Agent prompt cho web bán quần áo" in ta.value for ta in at.text_area)
 
     at.run()
@@ -499,6 +507,9 @@ def test_streamlit_cloud_phase1_error_is_visible_and_retryable(monkeypatch):
 
     assert not at.exception
     assert any("Không kết nối được MCP filesystem giả lập" in str(e.value) for e in at.error)
+    assert any(
+        "Phân tích yêu cầu thất bại" in s.label and s.state == "error" for s in at.status
+    )
     retry_btn = next(b for b in at.button if "Thử lại phân tích" in b.label)
 
     state["fail"] = False
@@ -508,4 +519,61 @@ def test_streamlit_cloud_phase1_error_is_visible_and_retryable(monkeypatch):
     assert any(
         b for b in at.button if "Tạo bản Prompt hoàn chỉnh" in b.label
     )
+
+
+def test_streamlit_cloud_zero_question_auto_run_reuses_status(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    def fake_ask(**kwargs):
+        return QuestionsTurn(
+            payload=QuestionsPayload(
+                summary="Đã đủ rõ.",
+                detected_domain="Website bán quần áo",
+                questions=[],
+            ),
+            message_history=["phase1-history"],
+        )
+
+    def fake_final(**kwargs):
+        assert kwargs["message_history"] == ["phase1-history"]
+        return FinalTurn(
+            prompt=(
+                "## Mục tiêu\nTự động tạo Prompt.\n\n"
+                "## Nền tảng\nWeb.\n\n"
+                "## Tính năng\n- Giỏ hàng.\n\n"
+                "## Ràng buộc đã xác nhận\n- Không thanh toán.\n\n"
+                "## Giả định có thể sửa\n- Lưu localStorage.\n\n"
+                "## Tiêu chí nghiệm thu\n1. Kiểm tra giỏ hàng."
+            ),
+            message_history=["phase2-history"],
+        )
+
+    def fake_get(url, timeout=None):
+        return DummyResponse(
+            200,
+            {"data": [{"id": "deepseek-v4.1-flash", "type": "chat"}]},
+        )
+
+    monkeypatch.setattr(agent_runtime, "ask_clarifying_questions", fake_ask)
+    monkeypatch.setattr(agent_runtime, "generate_final_prompt", fake_final)
+    monkeypatch.setattr(llm_providers.requests, "get", fake_get)
+    at = AppTest.from_file(str(ROOT_DIR / "app.py"), default_timeout=40)
+    at.run()
+
+    mode_radio = next(r for r in at.radio if any("OpenCode Go" in str(o) for o in r.options))
+    mode_radio.set_value("LLM đám mây (OpenCode Go)").run()
+    key_input = next(t for t in at.text_input if "API key OpenCode Go" in str(t.label))
+    key_input.input("oc_sk_test").run()
+    sample_btn = next(b for b in at.button if "Web bán quần áo" in b.label)
+    sample_btn.click().run()
+    analyze_btn = next(b for b in at.button if "Phân tích & Làm rõ yêu cầu" in b.label)
+    analyze_btn.click().run()
+
+    assert not at.exception
+    assert not at.error
+    assert any("Tự động tạo Prompt" in ta.value for ta in at.text_area)
+    assert any(
+        "Đã tạo xong bản Prompt" in s.label and s.state == "complete" for s in at.status
+    )
+    assert not any("Tạo bản Prompt hoàn chỉnh" in b.label for b in at.button)
 

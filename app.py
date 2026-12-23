@@ -6,6 +6,7 @@ from __future__ import annotations
 from datetime import datetime
 import html
 import json
+import time
 from types import SimpleNamespace
 import uuid
 import streamlit as st
@@ -129,6 +130,35 @@ ENGINE_MODES = {
 ENGINE_LABELS_TO_MODES = {label: mode for mode, label in ENGINE_MODES.items()}
 
 
+class ActivityHandle:
+    """Thẻ trạng thái gọn cho các tác vụ dài (st.status + thời gian chạy)."""
+
+    def __init__(self, label: str):
+        self._started = time.monotonic()
+        self._status = st.status(label, expanded=False, state="running")
+
+    def running(self, label: str, restart: bool = False) -> None:
+        if restart:
+            self._started = time.monotonic()
+        self._status.update(label=label, state="running", expanded=False)
+
+    def complete(self, label: str) -> None:
+        elapsed = time.monotonic() - self._started
+        self._status.update(
+            label=f"{label} ({elapsed:.1f} giây)",
+            state="complete",
+            expanded=False,
+        )
+
+    def fail(self, label: str) -> None:
+        elapsed = time.monotonic() - self._started
+        self._status.update(
+            label=f"{label} ({elapsed:.1f} giây)",
+            state="error",
+            expanded=False,
+        )
+
+
 @st.cache_resource
 def get_pipeline(_schema_version: str = "2.1-exceptions") -> PromptOptimizerPipeline:
     return PromptOptimizerPipeline()
@@ -185,7 +215,7 @@ def render_stepper(stage: str) -> None:
     )
 
 
-def _run_cloud_phase1(cleaned: str) -> None:
+def _run_cloud_phase1(cleaned: str, activity: ActivityHandle) -> None:
     try:
         turn = agent_runtime.ask_clarifying_questions(
             raw_text=cleaned,
@@ -196,6 +226,7 @@ def _run_cloud_phase1(cleaned: str) -> None:
     except ModelNotReadyError as exc:
         st.session_state["last_error"] = str(exc)
         st.session_state["stage"] = "idle"
+        activity.fail("❌ Phân tích yêu cầu thất bại")
         return
 
     payload = turn.payload
@@ -213,6 +244,7 @@ def _run_cloud_phase1(cleaned: str) -> None:
             explicit_features=[],
         )
         st.session_state["stage"] = "blocked"
+        activity.complete("✅ Đã kiểm tra yêu cầu xong")
         return
 
     questions = [
@@ -242,7 +274,12 @@ def _run_cloud_phase1(cleaned: str) -> None:
     st.session_state["cloud_questions"] = questions
     st.session_state["stage"] = "clarifying"
     if len(questions) == 0:
-        run_generation({})
+        run_generation({}, activity=activity)
+        return
+    domain = payload.detected_domain or "sản phẩm phần mềm"
+    activity.complete(
+        f"✅ Đã phân tích xong — nhận diện: {domain} ({len(questions)} câu hỏi làm rõ)"
+    )
 
 
 def start_new_analysis(raw_text: str) -> None:
@@ -263,7 +300,10 @@ def start_new_analysis(raw_text: str) -> None:
     st.session_state["active_raw_text"] = cleaned
 
     if st.session_state.get("engine_mode") == "cloud_llm":
-        _run_cloud_phase1(cleaned)
+        activity = ActivityHandle(
+            "🔎 Đang phân tích yêu cầu bằng agent (có thể mất 15–40 giây)…"
+        )
+        _run_cloud_phase1(cleaned, activity)
         return
 
     pipeline = get_pipeline()
@@ -279,11 +319,29 @@ def start_new_analysis(raw_text: str) -> None:
         st.session_state["stage"] = "clarifying"
 
 
-def run_generation(answers: dict[str, str]) -> None:
+def run_generation(
+    answers: dict[str, str], activity: ActivityHandle | None = None
+) -> None:
+    engine_mode = st.session_state.get("engine_mode")
+    if engine_mode == "cloud_llm":
+        gen_label = "✍️ Đang soạn bản Prompt cuối bằng agent (có thể mất 15–40 giây)…"
+        if activity is None:
+            activity = ActivityHandle(gen_label)
+        else:
+            activity.running(gen_label, restart=True)
+    elif engine_mode == "local_llm":
+        gen_label = "✍️ Đang tổng hợp bản Prompt với Ollama…"
+        if activity is None:
+            activity = ActivityHandle(gen_label)
+        else:
+            activity.running(gen_label, restart=True)
+    else:
+        activity = None
+
     pipeline = get_pipeline()
     st.session_state["saved_answers"] = dict(answers)
     try:
-        if st.session_state.get("engine_mode") == "cloud_llm":
+        if engine_mode == "cloud_llm":
             raw_text = st.session_state.get("active_raw_text") or ""
             result = agent_runtime.generate_final_prompt(
                 raw_text=raw_text,
@@ -304,7 +362,7 @@ def run_generation(answers: dict[str, str]) -> None:
                 norm=st.session_state["norm_result"],
                 analysis=st.session_state["analysis_result"],
                 user_answers=answers,
-                mode=st.session_state["engine_mode"],
+                mode=engine_mode,
                 ollama_model=st.session_state["ollama_model_name"],
                 cloud_model=st.session_state["cloud_model_name"],
                 cloud_api_key=st.session_state["cloud_api_key"],
@@ -315,6 +373,8 @@ def run_generation(answers: dict[str, str]) -> None:
         st.session_state["edited_prompt_text"] = pkg.final_prompt
         st.session_state["last_error"] = None
         st.session_state["stage"] = "ready"
+        if activity is not None:
+            activity.complete("✅ Đã tạo xong bản Prompt")
 
         # Lưu vào lịch sử phiên làm việc cho khách dễ mở lại
         raw_for_history = st.session_state.get("active_raw_text") or ""
@@ -333,6 +393,8 @@ def run_generation(answers: dict[str, str]) -> None:
     except ModelNotReadyError as exc:
         st.session_state["last_error"] = str(exc)
         st.session_state["stage"] = "clarifying"
+        if activity is not None:
+            activity.fail("❌ Chưa tạo được bản Prompt")
 
 
 def apply_style_preset(current_prompt: str, new_style_sentence: str) -> str:
@@ -479,7 +541,7 @@ with st.sidebar:
         elif st.session_state["engine_mode"] == "cloud_llm":
             st.caption(
                 "Agent đọc knowledge base qua MCP (chỉ đọc) rồi gửi nội dung tới OpenCode Go "
-                "để hỏi làm rõ và soạn bản Prompt cuối."
+                "để hỏi làm rõ và soạn bản Prompt cuối. Mỗi bước có thể mất 15–40 giây."
             )
             st.session_state["cloud_api_key"] = st.text_input(
                 "API key OpenCode Go:",
@@ -518,8 +580,7 @@ if pending_fallback_raw is not None:
 
 pending_answers = st.session_state.pop("pending_generate_answers", None)
 if pending_answers is not None:
-    with st.spinner("🤖 Đang tổng hợp bản đặc tả..."):
-        run_generation(pending_answers)
+    run_generation(pending_answers)
     st.rerun()
 
 st.markdown(
@@ -556,6 +617,10 @@ raw_val = st.text_area(
 act_col1, act_col2 = st.columns([1.4, 3.6])
 if act_col1.button("🔍 Phân tích & Làm rõ yêu cầu", type="primary", width="stretch"):
     start_new_analysis(raw_val)
+if st.session_state.get("engine_mode") == "cloud_llm":
+    act_col2.caption(
+        "⏳ Chế độ agent: mỗi bước có thể mất 15–40 giây; trạng thái sẽ hiển thị ngay sau khi bấm."
+    )
 
 if st.session_state.get("last_error") and st.session_state.get("stage") == "idle":
     st.error(f"⚠️ {st.session_state['last_error']}")
@@ -642,10 +707,11 @@ if st.session_state["stage"] in {"clarifying", "ready"} and st.session_state["an
                 else:
                     collected_answers[qid] = choice
 
+        if st.session_state.get("engine_mode") == "cloud_llm":
+            st.caption("⏳ Agent sẽ đọc lại knowledge base và soạn bản Prompt; có thể mất 15–40 giây.")
         gen_col1, _ = st.columns([1.6, 3.4])
         if gen_col1.button("✨ Tạo bản Prompt hoàn chỉnh", type="primary", width="stretch"):
-            with st.spinner("🤖 Đang tổng hợp bản đặc tả với AI..."):
-                run_generation(collected_answers)
+            run_generation(collected_answers)
 
     if st.session_state["last_error"]:
         st.error(f"⚠️ {st.session_state['last_error']}")
