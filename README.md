@@ -37,7 +37,7 @@ flowchart LR
     A["1. Chuẩn hóa ngữ cảnh\n(normalizer.py)"] --> B["2. Phân loại & Trích xuất\n(analyzer.py)"]
     B --> C["3. Lọc <= 3 câu hỏi\n(analyzer.py)"]
     C --> D["4. Truy xuất tri thức\n(retriever.py)"]
-    D --> E["5. Tổng hợp đặc tả\n(agent.py + LLM tùy chọn)"]
+    D --> E["5. Tổng hợp đặc tả\n(agent.py / agent_runtime.py + LLM)"]
     E --> F["6. Hậu kiểm an toàn\n(validator.py)"]
 ```
 
@@ -47,7 +47,7 @@ flowchart LR
 | **Bước 2** | `optimizer/analyzer.py` | Xếp hạng nhận diện loại sản phẩm, phát hiện nền tảng mục tiêu, tính năng đã nêu và các mệnh đề phủ định/loại trừ. |
 | **Bước 3** | `optimizer/analyzer.py` | Loại bỏ các câu hỏi đã được trả lời trong câu gốc, chọn tối đa **3 câu hỏi** có `impact_weight` cao nhất. |
 | **Bước 4** | `optimizer/retriever.py` | Truy xuất quy tắc nghiệp vụ cốt lõi, các mặc định kỹ thuật có thể giải thích và mẫu đặc tả cùng miền từ thư mục `data/`. |
-| **Bước 5** | `optimizer/agent.py` | Dựng bản đặc tả 6 mục Markdown chuẩn bằng bộ tổng hợp quy tắc cục bộ; hỗ trợ 3 chế độ chọn rõ trong giao diện: **Không dùng LLM** (mặc định, luôn chạy offline), **LLM cục bộ (Ollama)** hoặc **LLM đám mây (OpenCode Go)** — mô hình chỉ biên tập lại đoạn `## Mục tiêu` ngắn, các mục còn lại vẫn do quy tắc kiểm soát. |
+| **Bước 5** | `optimizer/agent.py`, `optimizer/agent_runtime.py` | Ba chế độ chọn rõ trong giao diện: **Không dùng LLM** (mặc định, luôn chạy offline bằng bộ tổng hợp quy tắc trong `agent.py`), **LLM cục bộ (Ollama)** (`agent.py` biên tập đoạn `## Mục tiêu`), hoặc **LLM đám mây (OpenCode Go)**. Ở chế độ cloud, `agent_runtime.py` dùng **PydanticAI** + **Filesystem MCP Server** (dịch vụ chạy riêng qua Docker Compose): Phase 1 agent đọc kho tri thức `knowledge/` để hỏi tối đa 3 câu làm rõ; Phase 2 tiếp tục lịch sử hội thoại, đọc lại KB và trả về bản Prompt 6 mục hoàn chỉnh. |
 | **Bước 6** | `optimizer/validator.py` | Kiểm tra chéo bản Prompt sinh ra với danh sách loại trừ và câu hỏi bị bỏ qua; tự động loại bỏ tính năng bịa thêm nếu vi phạm phạm vi. |
 
 ---
@@ -101,7 +101,10 @@ Toàn bộ dữ liệu của dự án được lưu trữ dưới dạng tệp *
 ├── app.py                                  # Giao diện Web sản phẩm dành cho người dùng cuối (Streamlit)
 ├── Khoi_dong_ung_dung.bat                  # Script tự động cài môi trường, bật ngầm Ollama & mở app (Windows)
 ├── run_demo.bat                            # Script gọi nhanh Khoi_dong_ung_dung.bat
-├── requirements.txt                        # Các thư viện Python cần thiết (streamlit, requests, pytest)
+├── requirements.txt                        # Thư viện Python cần thiết (streamlit, requests, pytest, pydantic-ai)
+├── docker-compose.yml                     # Dịch vụ MCP filesystem (Streamable HTTP, chỉ đọc, mount ./knowledge)
+├── Dockerfile.mcp                          # Đóng gói @modelcontextprotocol/server-filesystem cho Docker Compose
+├── knowledge/                              # Kho tri thức dạng Markdown thuần cho agent cloud (đọc qua MCP)
 ├── .streamlit/
 │   └── config.toml                         # Cấu hình giao diện sáng, tối giản thanh công cụ cho người dùng cuối
 ├── data/                                   # Kho tri thức JSON (105 từ viết tắt, 14 miền, 18 mặc định, 20 mẫu, 50 câu & quy tắc ngoại lệ)
@@ -111,7 +114,8 @@ Toàn bộ dữ liệu của dự án được lưu trữ dưới dạng tệp *
 │   ├── normalizer.py                       # Bước 1: Chuẩn hóa từ viết tắt theo ngữ cảnh
 │   ├── analyzer.py                         # Bước 2 & 3: Phân loại sản phẩm & chọn tối đa 3 câu hỏi
 │   ├── retriever.py                        # Bước 4: Truy xuất quy tắc & mặc định giải thích
-│   ├── agent.py                            # Bước 5: Tổng hợp đặc tả, điều phối 3 chế độ No-LLM / Ollama / OpenCode Go
+│   ├── agent.py                            # Bước 5: Tổng hợp đặc tả cho chế độ No-LLM / Ollama cục bộ
+│   ├── agent_runtime.py                    # Bước 5 (cloud): Agent PydanticAI + MCP filesystem, 2 phase hỏi/soạn Prompt
 │   ├── llm_providers.py                    # Kết nối LLM đám mây OpenCode Go (OpenAI-compatible Chat Completions)
 │   ├── validator.py                        # Bước 6: Hậu kiểm bảo toàn ràng buộc & gắn nhãn [Cần xác nhận]
 │   └── pipeline.py                         # Điều phối luồng 6 bước & hàm sinh mẫu tĩnh đối chứng
@@ -121,7 +125,8 @@ Toàn bộ dữ liệu của dự án được lưu trữ dưới dạng tệp *
 │   └── results/
 ├── tests/
 │   ├── test_prompt_optimizer.py            # Kiểm thử dữ liệu, ngoại lệ, logic 6 bước & giao diện Web
-│   └── test_cloud_llm.py                   # Kiểm thử tích hợp OpenCode Go (giả lập HTTP) & 3 chế độ xử lý
+│   ├── test_cloud_llm.py                   # Kiểm thử OpenCode Go, 3 chế độ & luồng agent cloud (giả lập)
+│   └── test_agent_runtime.py               # Kiểm thử đơn vị agent runtime (không gọi mạng/Docker)
 ├── BAO_CAO_DANH_GIA.md                     # Báo cáo phân tích kết quả thực nghiệm trên 20 ca độc lập
 └── KICH_BAN_THUYET_TRINH_HOAN_CHINH.md     # Tài liệu kịch bản trình bày & hướng dẫn minh họa sản phẩm
 ```
@@ -172,9 +177,22 @@ streamlit run app.py
   ollama pull qwen2.5:1.5b
   ```
   Hệ thống tự phát hiện Ollama tại `http://127.0.0.1:11434` (có thể đổi qua biến môi trường `OLLAMA_URL` và `OLLAMA_MODEL`).
-- **LLM đám mây (OpenCode Go):** dùng API OpenCode Go (Chat Completions tương thích OpenAI, địa chỉ mặc định `https://opencode.ai/inference/go/openai/v1`). Đăng ký gói Go tại https://opencode.ai/console, tạo API key tại **Account → Personal API keys**, rồi dán key vào ô mật khẩu trong giao diện. Key **chỉ lưu trong phiên làm việc hiện tại**, không ghi ra đĩa. Danh sách model chat được tải từ OpenCode Go để chọn; nội dung mô tả/câu trả lời sẽ được gửi tới máy chủ OpenCode Go khi tạo Prompt.
+- **LLM đám mây (OpenCode Go — Agent):** dùng API OpenCode Go (Chat Completions tương thích OpenAI, địa chỉ mặc định `https://opencode.ai/inference/go/openai/v1`). Đăng ký gói Go tại https://opencode.ai/console, tạo API key tại **Account → Personal API keys**, rồi dán key vào ô mật khẩu trong giao diện. Key **chỉ lưu trong phiên làm việc hiện tại**, không ghi ra đĩa. Danh sách model chat được tải từ OpenCode Go để chọn; nội dung mô tả/câu trả lời sẽ được gửi tới máy chủ OpenCode Go khi tạo Prompt.
+  Chế độ này dùng một **Agent** (PydanticAI, mặc định `deepseek-v4.1-flash`) đọc kho tri thức Markdown trong `knowledge/` qua **Filesystem MCP Server**:
+  1. Người dùng nhập mô tả → agent đọc KB, trả về câu hỏi làm rõ có cấu trúc.
+  2. Người dùng trả lời → agent tiếp tục cùng lịch sử hội thoại, đọc KB nếu cần và trả về bản Prompt 6 mục hoàn chỉnh.
 
-Ở cả hai chế độ LLM, hệ thống chỉ nhờ mô hình biên tập lại đoạn `## Mục tiêu` (1–2 câu); toàn bộ tính năng, ràng buộc, giả định và tiêu chí nghiệm thu vẫn do quy tắc kiểm soát. Nếu mô hình không kết nối được (hết mạng, hết hạn mức, sai key...), giao diện báo lỗi rõ ràng và cho phép thử lại hoặc chuyển sang **Không dùng LLM** mà vẫn giữ nguyên câu trả lời.
+  Filesystem MCP Server là **dịch vụ chạy riêng** (app không tự bật/tắt). Khởi động trước khi dùng chế độ cloud:
+  ```bash
+  # Lần đầu sẽ build image local (Node 24 + @modelcontextprotocol/server-filesystem 2.5.0)
+  docker compose up -d --build
+
+  # Kiểm tra dịch vụ đang chạy
+  docker compose ps
+  ```
+  Dịch vụ chỉ đọc `./knowledge` (bind mount `:ro`) và lắng nghe tại `http://127.0.0.1:3001/mcp`. App kết nối qua biến môi trường `MCP_FILESYSTEM_URL` (mặc định `http://127.0.0.1:3001/mcp`). Dừng dịch vụ bằng `docker compose down`. Giới hạn token cho Phase 1 / Phase 2 mặc định là `4000` / `12000`, có thể đổi bằng biến môi trường `AGENT_PHASE1_MAX_TOKENS` và `AGENT_PHASE2_MAX_TOKENS`.
+
+- Chế độ **LLM cục bộ (Ollama)** vẫn giữ nguyên hành vi cũ: mô hình chỉ biên tập lại đoạn `## Mục tiêu`, các mục khác do quy tắc kiểm soát. Chế độ **Không dùng LLM** và toàn bộ dữ liệu `data/`, bộ đánh giá vẫn hoạt động như trước. Nếu agent cloud gặp lỗi (sai key, MCP chưa chạy, hết hạn mức...), giao diện báo lỗi rõ ràng và cho phép thử lại hoặc chuyển sang **Không dùng LLM**.
 
 ---
 
@@ -194,7 +212,7 @@ streamlit run app.py
 Từ thư mục gốc của dự án (sau khi đã kích hoạt môi trường `.venv`), chạy các lệnh sau:
 
 ```bash
-# Chạy trọn bộ kiểm thử tự động (kiểm tra tính độc lập DB, ngoại lệ, chuẩn hóa ngữ cảnh, luồng 6 bước, giao diện Web & tích hợp OpenCode Go giả lập):
+# Chạy trọn bộ kiểm thử tự động (kiểm tra tính độc lập DB, ngoại lệ, chuẩn hóa ngữ cảnh, luồng 6 bước, giao diện Web, agent runtime & tích hợp OpenCode Go/MCP giả lập):
 python -m pytest tests -v
 
 # Chạy lại chương trình chấm điểm thực nghiệm trên 20 ca độc lập (xuất JSON & CSV vào evaluation/results/):

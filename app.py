@@ -6,11 +6,12 @@ from __future__ import annotations
 from datetime import datetime
 import html
 import json
+from types import SimpleNamespace
 import uuid
 import streamlit as st
 import streamlit.components.v1 as components
 
-from optimizer import ModelNotReadyError, PromptOptimizerPipeline, check_ollama_status
+from optimizer import ModelNotReadyError, PromptOptimizerPipeline, agent_runtime, check_ollama_status
 from optimizer.config import DEFAULT_OLLAMA_MODEL, OPENCODE_GO_DEFAULT_MODEL, SKIP_TOKEN
 from optimizer.llm_providers import list_opencode_go_models
 
@@ -157,6 +158,9 @@ def init_state() -> None:
         "ollama_model_name": DEFAULT_OLLAMA_MODEL,
         "cloud_model_name": OPENCODE_GO_DEFAULT_MODEL,
         "cloud_api_key": "",
+        "cloud_message_history": None,
+        "cloud_questions": [],
+        "active_raw_text": "",
         "llm_session_id": uuid.uuid4().hex,
         "history": [],
     }
@@ -181,22 +185,91 @@ def render_stepper(stage: str) -> None:
     )
 
 
+def _run_cloud_phase1(cleaned: str) -> None:
+    try:
+        turn = agent_runtime.ask_clarifying_questions(
+            raw_text=cleaned,
+            cloud_model=st.session_state["cloud_model_name"],
+            cloud_api_key=st.session_state["cloud_api_key"],
+            session_id=st.session_state["llm_session_id"],
+        )
+    except ModelNotReadyError as exc:
+        st.session_state["last_error"] = str(exc)
+        st.session_state["stage"] = "idle"
+        return
+
+    payload = turn.payload
+    if payload.blocked:
+        st.session_state["analysis_result"] = SimpleNamespace(
+            blocked=True,
+            block_type=payload.block_type or "info",
+            block_message=payload.block_message or payload.summary,
+            product_type={"name": payload.detected_domain or ""},
+            pre_answered={},
+            explicit_exclusions=[],
+            exception_warnings=[],
+            selected_questions=[],
+            detected_platforms=[],
+            explicit_features=[],
+        )
+        st.session_state["stage"] = "blocked"
+        return
+
+    questions = [
+        {
+            "qid": q.id,
+            "question": q.question,
+            "options": list(q.options),
+            "unconfirmed_note": "",
+        }
+        for q in payload.questions
+    ]
+    pre_answered = {"agent_summary": payload.summary} if payload.summary else {}
+    st.session_state["analysis_result"] = SimpleNamespace(
+        blocked=False,
+        block_type="",
+        block_message="",
+        product_type={"name": payload.detected_domain or "Đã tra cứu knowledge base"},
+        pre_answered=pre_answered,
+        explicit_exclusions=[],
+        exception_warnings=[],
+        selected_questions=questions,
+        detected_platforms=[],
+        explicit_features=[],
+    )
+    st.session_state["norm_result"] = None
+    st.session_state["cloud_message_history"] = turn.message_history
+    st.session_state["cloud_questions"] = questions
+    st.session_state["stage"] = "clarifying"
+    if len(questions) == 0:
+        run_generation({})
+
+
 def start_new_analysis(raw_text: str) -> None:
     cleaned = (raw_text or "").strip()
     if not cleaned:
         st.warning("Bạn hãy nhập vài dòng mô tả ý tưởng phần mềm muốn làm trước nhé.")
         return
 
-    pipeline = get_pipeline()
-    norm, analysis = pipeline.step1_to_3_analyze(cleaned)
-
     st.session_state["turn_id"] += 1
-    st.session_state["norm_result"] = norm
-    st.session_state["analysis_result"] = analysis
+    st.session_state["norm_result"] = None
+    st.session_state["analysis_result"] = None
     st.session_state["saved_answers"] = {}
     st.session_state["opt_package"] = None
     st.session_state["edited_prompt_text"] = ""
     st.session_state["last_error"] = None
+    st.session_state["cloud_message_history"] = None
+    st.session_state["cloud_questions"] = []
+    st.session_state["active_raw_text"] = cleaned
+
+    if st.session_state.get("engine_mode") == "cloud_llm":
+        _run_cloud_phase1(cleaned)
+        return
+
+    pipeline = get_pipeline()
+    norm, analysis = pipeline.step1_to_3_analyze(cleaned)
+    st.session_state["norm_result"] = norm
+    st.session_state["analysis_result"] = analysis
 
     if analysis.blocked:
         st.session_state["stage"] = "blocked"
@@ -210,16 +283,33 @@ def run_generation(answers: dict[str, str]) -> None:
     pipeline = get_pipeline()
     st.session_state["saved_answers"] = dict(answers)
     try:
-        pkg = pipeline.step4_to_6_generate(
-            norm=st.session_state["norm_result"],
-            analysis=st.session_state["analysis_result"],
-            user_answers=answers,
-            mode=st.session_state["engine_mode"],
-            ollama_model=st.session_state["ollama_model_name"],
-            cloud_model=st.session_state["cloud_model_name"],
-            cloud_api_key=st.session_state["cloud_api_key"],
-            session_id=st.session_state["llm_session_id"],
-        )
+        if st.session_state.get("engine_mode") == "cloud_llm":
+            raw_text = st.session_state.get("active_raw_text") or ""
+            result = agent_runtime.generate_final_prompt(
+                raw_text=raw_text,
+                questions=st.session_state.get("cloud_questions") or [],
+                user_answers=answers,
+                message_history=st.session_state.get("cloud_message_history"),
+                cloud_model=st.session_state["cloud_model_name"],
+                cloud_api_key=st.session_state["cloud_api_key"],
+                session_id=st.session_state["llm_session_id"],
+            )
+            pkg = SimpleNamespace(
+                final_prompt=result.prompt,
+                engine_used=f"OpenCode Go ({st.session_state['cloud_model_name']}) · KB Agent",
+            )
+            st.session_state["cloud_message_history"] = result.message_history
+        else:
+            pkg = pipeline.step4_to_6_generate(
+                norm=st.session_state["norm_result"],
+                analysis=st.session_state["analysis_result"],
+                user_answers=answers,
+                mode=st.session_state["engine_mode"],
+                ollama_model=st.session_state["ollama_model_name"],
+                cloud_model=st.session_state["cloud_model_name"],
+                cloud_api_key=st.session_state["cloud_api_key"],
+                session_id=st.session_state["llm_session_id"],
+            )
         st.session_state["opt_package"] = pkg
         st.session_state["gen_version"] += 1
         st.session_state["edited_prompt_text"] = pkg.final_prompt
@@ -227,11 +317,15 @@ def run_generation(answers: dict[str, str]) -> None:
         st.session_state["stage"] = "ready"
 
         # Lưu vào lịch sử phiên làm việc cho khách dễ mở lại
+        raw_for_history = st.session_state.get("active_raw_text") or ""
+        if not raw_for_history:
+            raw_for_history = pkg.normalization.raw_text
         item = {
             "time": datetime.now().strftime("%H:%M"),
-            "title": pkg.normalization.raw_text[:46] + ("..." if len(pkg.normalization.raw_text) > 46 else ""),
-            "raw": pkg.normalization.raw_text,
+            "title": raw_for_history[:46] + ("..." if len(raw_for_history) > 46 else ""),
+            "raw": raw_for_history,
             "prompt": pkg.final_prompt,
+            "engine_used": pkg.engine_used,
         }
         hist = st.session_state["history"]
         if not hist or hist[0]["prompt"] != item["prompt"]:
@@ -329,7 +423,15 @@ with st.sidebar:
         for idx, h in enumerate(st.session_state["history"]):
             if st.button(f"📄 {h['time']} · {h['title']}", key=f"hist_btn_{idx}", width="stretch"):
                 st.session_state["raw_input_box"] = h["raw"]
-                start_new_analysis(h["raw"])
+                st.session_state["active_raw_text"] = h["raw"]
+                st.session_state["analysis_result"] = None
+                st.session_state["norm_result"] = None
+                st.session_state["saved_answers"] = {}
+                st.session_state["last_error"] = None
+                st.session_state["opt_package"] = SimpleNamespace(
+                    final_prompt=h["prompt"],
+                    engine_used=h.get("engine_used", "Lịch sử phiên"),
+                )
                 st.session_state["edited_prompt_text"] = h["prompt"]
                 st.session_state["gen_version"] += 1
                 st.session_state["stage"] = "ready"
@@ -376,7 +478,8 @@ with st.sidebar:
 
         elif st.session_state["engine_mode"] == "cloud_llm":
             st.caption(
-                "Nội dung mô tả và câu trả lời của bạn sẽ được gửi tới OpenCode Go để tạo mục Mục tiêu."
+                "Agent đọc knowledge base qua MCP (chỉ đọc) rồi gửi nội dung tới OpenCode Go "
+                "để hỏi làm rõ và soạn bản Prompt cuối."
             )
             st.session_state["cloud_api_key"] = st.text_input(
                 "API key OpenCode Go:",
@@ -406,6 +509,13 @@ with st.sidebar:
             )
 
 # ================= TIÊU ĐỀ & THANH TIẾN TRÌNH =================
+pending_fallback_raw = st.session_state.pop("pending_no_llm_fallback", None)
+if pending_fallback_raw is not None:
+    start_new_analysis(pending_fallback_raw)
+    if st.session_state.get("stage") == "clarifying":
+        run_generation({})
+    st.rerun()
+
 pending_answers = st.session_state.pop("pending_generate_answers", None)
 if pending_answers is not None:
     with st.spinner("🤖 Đang tổng hợp bản đặc tả..."):
@@ -446,6 +556,12 @@ raw_val = st.text_area(
 act_col1, act_col2 = st.columns([1.4, 3.6])
 if act_col1.button("🔍 Phân tích & Làm rõ yêu cầu", type="primary", width="stretch"):
     start_new_analysis(raw_val)
+
+if st.session_state.get("last_error") and st.session_state.get("stage") == "idle":
+    st.error(f"⚠️ {st.session_state['last_error']}")
+    if st.button("🔄 Thử lại phân tích", width="stretch"):
+        start_new_analysis(raw_val)
+        st.rerun()
 
 # ================= VÙNG NGOẠI LỆ CHẶN SỚM =================
 if st.session_state["stage"] == "blocked" and st.session_state["analysis_result"] is not None:
@@ -539,7 +655,12 @@ if st.session_state["stage"] in {"clarifying", "ready"} and st.session_state["an
             st.rerun()
         if retry_c2.button("⚡ Chuyển sang Không dùng LLM & Tạo ngay", width="stretch"):
             st.session_state["pending_mode_switch"] = "no_llm"
-            st.session_state["pending_generate_answers"] = dict(collected_answers)
+            if st.session_state.get("engine_mode") == "cloud_llm":
+                st.session_state["pending_no_llm_fallback"] = (
+                    st.session_state.get("active_raw_text") or ""
+                )
+            else:
+                st.session_state["pending_generate_answers"] = dict(collected_answers)
             st.rerun()
 
 # ================= VÙNG 3: KẾT QUẢ & TÙY CHỈNH CHO KHÁCH HÀNG =================

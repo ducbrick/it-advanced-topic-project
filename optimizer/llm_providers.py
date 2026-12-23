@@ -34,10 +34,13 @@ def _extract_error_detail(response: Any) -> str:
     return ""
 
 
-def _raise_http_error(status_code: int, response: Any, model: str) -> None:
-    detail = _extract_error_detail(response)
+def opencode_http_error_message(
+    status_code: int,
+    model: str,
+    detail: str = "",
+    retry_after: str | None = None,
+) -> str:
     suffix = f" Chi tiết: {detail}" if detail else ""
-
     if status_code == 401:
         msg = (
             "API key OpenCode Go không hợp lệ hoặc đã hết hạn. "
@@ -53,13 +56,11 @@ def _raise_http_error(status_code: int, response: Any, model: str) -> None:
     elif status_code == 404:
         msg = f"Không tìm thấy model OpenCode Go '{model}'. Hãy chọn lại model trong danh sách."
     elif status_code == 429:
-        retry_after = ""
-        headers = getattr(response, "headers", {}) or {}
-        try:
-            retry_after = headers.get("Retry-After") or headers.get("retry-after") or ""
-        except Exception:
-            retry_after = ""
-        wait_hint = f" Vui lòng thử lại sau {retry_after} giây." if retry_after else " Vui lòng thử lại sau ít phút."
+        wait_hint = (
+            f" Vui lòng thử lại sau {retry_after} giây."
+            if retry_after
+            else " Vui lòng thử lại sau ít phút."
+        )
         msg = f"Đã chạm giới hạn sử dụng OpenCode Go.{wait_hint}"
     elif status_code >= 500:
         msg = (
@@ -68,7 +69,25 @@ def _raise_http_error(status_code: int, response: Any, model: str) -> None:
         )
     else:
         msg = f"OpenCode Go trả về lỗi HTTP {status_code}."
-    raise ModelNotReadyError(msg + suffix)
+    return msg + suffix
+
+
+def _raise_http_error(status_code: int, response: Any, model: str) -> None:
+    detail = _extract_error_detail(response)
+    retry_after = ""
+    headers = getattr(response, "headers", {}) or {}
+    try:
+        retry_after = headers.get("Retry-After") or headers.get("retry-after") or ""
+    except Exception:
+        retry_after = ""
+    raise ModelNotReadyError(
+        opencode_http_error_message(
+            status_code,
+            model,
+            detail=detail,
+            retry_after=str(retry_after) if retry_after else None,
+        )
+    )
 
 
 def list_opencode_go_models(timeout: float = 8.0) -> list[str]:

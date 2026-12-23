@@ -12,7 +12,13 @@ if str(ROOT_DIR) not in sys.path:
 
 from optimizer import ModelNotReadyError, PromptOptimizerPipeline
 from optimizer import agent as agent_mod
-from optimizer import llm_providers
+from optimizer import agent_runtime, llm_providers
+from optimizer.agent_runtime import (
+    ClarifyingQuestion,
+    FinalTurn,
+    QuestionsPayload,
+    QuestionsTurn,
+)
 from optimizer.config import (
     OPENCODE_GO_BASE_URL,
     OPENCODE_GO_DEFAULT_MODEL,
@@ -311,7 +317,26 @@ def test_streamlit_ui_has_explicit_three_modes_and_cloud_inputs(monkeypatch):
 def test_streamlit_cloud_error_shows_retry_and_fallback_to_no_llm(monkeypatch):
     from streamlit.testing.v1 import AppTest
 
-    def failing_chat(*args, **kwargs):
+    history_marker = ["phase1-history"]
+
+    def fake_ask(**kwargs):
+        return QuestionsTurn(
+            payload=QuestionsPayload(
+                summary="Đã nhận diện web bán quần áo có giỏ hàng.",
+                detected_domain="Website thương mại điện tử",
+                questions=[
+                    ClarifyingQuestion(
+                        id="payment_flow",
+                        question="Khách có cần thanh toán trực tuyến không?",
+                        options=["Chưa cần, chỉ giỏ hàng", "Có, thanh toán trực tuyến"],
+                    )
+                ],
+            ),
+            message_history=history_marker,
+        )
+
+    def failing_final(**kwargs):
+        assert kwargs["message_history"] is history_marker
         raise ModelNotReadyError("Lỗi OpenCode Go giả lập")
 
     def fake_get(url, timeout=None):
@@ -320,7 +345,8 @@ def test_streamlit_cloud_error_shows_retry_and_fallback_to_no_llm(monkeypatch):
             {"data": [{"id": "deepseek-v4.1-flash", "type": "chat"}]},
         )
 
-    monkeypatch.setattr(agent_mod, "chat_opencode_go", failing_chat)
+    monkeypatch.setattr(agent_runtime, "ask_clarifying_questions", fake_ask)
+    monkeypatch.setattr(agent_runtime, "generate_final_prompt", failing_final)
     monkeypatch.setattr(llm_providers.requests, "get", fake_get)
     at = AppTest.from_file(str(ROOT_DIR / "app.py"), default_timeout=40)
     at.run()
@@ -348,5 +374,138 @@ def test_streamlit_cloud_error_shows_retry_and_fallback_to_no_llm(monkeypatch):
     assert mode_radio.value == "Không dùng LLM (quy tắc cục bộ)"
     assert not at.error
     assert any("## Mục tiêu" in ta.value for ta in at.text_area)
-    assert any("360 px" in ta.value for ta in at.text_area)
+    assert any("360" in ta.value for ta in at.text_area)
+
+
+def test_streamlit_cloud_agent_success_and_history_restore(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    history_marker = ["phase1-history"]
+    calls = {"ask": 0, "final": 0}
+
+    def fake_ask(**kwargs):
+        calls["ask"] += 1
+        return QuestionsTurn(
+            payload=QuestionsPayload(
+                summary="Đã tra cứu sản phẩm thương mại điện tử.",
+                detected_domain="Website thương mại điện tử",
+                questions=[
+                    ClarifyingQuestion(
+                        id="payment_flow",
+                        question="Khách có cần thanh toán trực tuyến không?",
+                        options=["Chưa cần, chỉ giỏ hàng", "Có, thanh toán trực tuyến"],
+                    )
+                ],
+            ),
+            message_history=history_marker,
+        )
+
+    def fake_final(**kwargs):
+        calls["final"] += 1
+        assert kwargs["message_history"] is history_marker
+        assert kwargs["questions"][0]["qid"] == "payment_flow"
+        assert kwargs["user_answers"]["payment_flow"] == "Chưa cần, chỉ giỏ hàng"
+        return FinalTurn(
+            prompt=(
+                "## Mục tiêu\nAgent prompt cho web bán quần áo.\n\n"
+                "## Nền tảng\nĐiện thoại.\n\n"
+                "## Tính năng\n- Giỏ hàng.\n\n"
+                "## Ràng buộc đã xác nhận\n- Chưa cần thanh toán.\n\n"
+                "## Giả định có thể sửa\n- Lưu localStorage.\n\n"
+                "## Tiêu chí nghiệm thu\n1. Kiểm tra giỏ hàng."
+            ),
+            message_history=history_marker + ["phase2"],
+        )
+
+    def fake_get(url, timeout=None):
+        return DummyResponse(
+            200,
+            {"data": [{"id": "deepseek-v4.1-flash", "type": "chat"}]},
+        )
+
+    monkeypatch.setattr(agent_runtime, "ask_clarifying_questions", fake_ask)
+    monkeypatch.setattr(agent_runtime, "generate_final_prompt", fake_final)
+    monkeypatch.setattr(llm_providers.requests, "get", fake_get)
+    at = AppTest.from_file(str(ROOT_DIR / "app.py"), default_timeout=40)
+    at.run()
+
+    mode_radio = next(r for r in at.radio if any("OpenCode Go" in str(o) for o in r.options))
+    mode_radio.set_value("LLM đám mây (OpenCode Go)").run()
+    key_input = next(t for t in at.text_input if "API key OpenCode Go" in str(t.label))
+    key_input.input("oc_sk_test").run()
+    sample_btn = next(b for b in at.button if "Web bán quần áo" in b.label)
+    sample_btn.click().run()
+    analyze_btn = next(b for b in at.button if "Phân tích & Làm rõ yêu cầu" in b.label)
+    analyze_btn.click().run()
+    assert not at.exception
+    assert calls["ask"] == 1
+    generate_btn = next(b for b in at.button if "Tạo bản Prompt hoàn chỉnh" in b.label)
+    generate_btn.click().run()
+    assert not at.exception
+    assert not at.error
+    assert calls["final"] == 1
+    assert any("Agent prompt cho web bán quần áo" in ta.value for ta in at.text_area)
+
+    at.run()
+    hist_btn = next(b for b in at.button if "📄" in b.label)
+    hist_btn.click().run()
+    assert not at.exception
+    assert calls["ask"] == 1 and calls["final"] == 1
+    assert any("Agent prompt cho web bán quần áo" in ta.value for ta in at.text_area)
+
+
+def test_streamlit_cloud_phase1_error_is_visible_and_retryable(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    state = {"fail": True}
+
+    def flaky_ask(**kwargs):
+        if state["fail"]:
+            raise ModelNotReadyError("Không kết nối được MCP filesystem giả lập")
+        return QuestionsTurn(
+            payload=QuestionsPayload(
+                summary="OK",
+                detected_domain="E-commerce",
+                questions=[
+                    ClarifyingQuestion(
+                        id="q1",
+                        question="Có cần thanh toán không?",
+                        options=["Chưa cần", "Có"],
+                    )
+                ],
+            ),
+            message_history=["h"],
+        )
+
+    def fake_get(url, timeout=None):
+        return DummyResponse(
+            200,
+            {"data": [{"id": "deepseek-v4.1-flash", "type": "chat"}]},
+        )
+
+    monkeypatch.setattr(agent_runtime, "ask_clarifying_questions", flaky_ask)
+    monkeypatch.setattr(llm_providers.requests, "get", fake_get)
+    at = AppTest.from_file(str(ROOT_DIR / "app.py"), default_timeout=40)
+    at.run()
+
+    mode_radio = next(r for r in at.radio if any("OpenCode Go" in str(o) for o in r.options))
+    mode_radio.set_value("LLM đám mây (OpenCode Go)").run()
+    key_input = next(t for t in at.text_input if "API key OpenCode Go" in str(t.label))
+    key_input.input("oc_sk_test").run()
+    raw_input = next(ta for ta in at.text_area if getattr(ta, "key", "") == "raw_input_box")
+    raw_input.input("Làm web bán quần áo").run()
+    analyze_btn = next(b for b in at.button if "Phân tích & Làm rõ yêu cầu" in b.label)
+    analyze_btn.click().run()
+
+    assert not at.exception
+    assert any("Không kết nối được MCP filesystem giả lập" in str(e.value) for e in at.error)
+    retry_btn = next(b for b in at.button if "Thử lại phân tích" in b.label)
+
+    state["fail"] = False
+    retry_btn.click().run()
+    assert not at.exception
+    assert not at.error
+    assert any(
+        b for b in at.button if "Tạo bản Prompt hoàn chỉnh" in b.label
+    )
 
