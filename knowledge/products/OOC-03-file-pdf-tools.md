@@ -8,7 +8,7 @@
 
 - Kiểm tra đúng định dạng đuôi tệp và giới hạn dung lượng trước khi xử lý; xử lý xong cho tải tệp kết quả ngay và dọn tệp tạm.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### file_batch_mode — Người dùng xử lý từng tệp lẻ hay tải lên nhiều tệp cùng lúc (hàng loạt)?
 - Hỗ trợ chọn / kéo thả nhiều tệp cùng lúc, sắp xếp thứ tự và tải kết quả (hoặc tệp nén .zip).

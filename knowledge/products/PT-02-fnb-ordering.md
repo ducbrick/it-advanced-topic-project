@@ -9,7 +9,7 @@
 - Phân nhóm thực đơn theo danh mục (Cà phê, Trà, Bánh...) kèm giá rõ ràng.
 - Hỗ trợ ghi chú khẩu vị (ít đá, ít đường) hoặc chọn kích cỡ khi thêm món.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### dining_mode — Khách đặt món để phục vụ tại bàn hay giao mang đi?
 - Ngồi tại quán: khách nhập số bàn và gửi danh sách món cho quầy.

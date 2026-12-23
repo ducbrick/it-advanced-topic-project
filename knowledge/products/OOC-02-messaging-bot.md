@@ -8,7 +8,7 @@
 
 - Đọc khóa Bot Token an toàn từ biến môi trường (.env), hỗ trợ lệnh /start, /help hướng dẫn cú pháp và ghi nhật ký lỗi kết nối.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### bot_interaction — Bot hoạt động theo lệnh người dùng gõ vào hay tự động gửi tin theo lịch định kỳ?
 - Phản hồi ngay khi người dùng gõ câu lệnh (ví dụ: /kiemtra, /them, /thongke).

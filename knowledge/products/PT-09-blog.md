@@ -8,7 +8,7 @@
 
 - Hỗ trợ danh sách bài viết có ảnh bìa, tóm tắt, lọc theo chủ đề/thẻ (tag), tìm kiếm từ khóa và trang đọc chi tiết.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### authoring_mode — Tác giả đăng bài mới bằng trình soạn thảo trên web hay đọc từ các tệp Markdown có sẵn?
 - Đọc trực tiếp từ thư mục bài viết Markdown / JSON có sẵn cho nhẹ.

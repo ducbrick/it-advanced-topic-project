@@ -8,7 +8,7 @@
 
 - Kiểm tra dữ liệu đầu vào hợp lệ (chặn số âm/ký tự sai), hiển thị ngay công thức hoặc kết quả tính và nút Đặt lại / Sao chép.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### formula_rules — Công thức hoặc quy tắc làm tròn kết quả có yêu cầu chuẩn riêng nào không?
 - Dùng công thức phổ thông chuẩn, làm tròn đến hàng đơn vị hoặc 2 chữ số thập phân và ghi rõ cách tính.

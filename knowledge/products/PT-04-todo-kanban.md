@@ -9,7 +9,7 @@
 - Cho phép thêm công việc mới, đánh dấu hoàn thành, chỉnh sửa tiêu đề và xóa việc.
 - Làm nổi bật các đầu việc quá hạn hoặc đến hạn trong ngày.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### team_or_personal — Công cụ này phục vụ 1 người dùng cá nhân hay chia việc cho nhiều thành viên trong nhóm?
 - Cá nhân 1 người dùng, mở lên dùng ngay không cần đăng nhập.

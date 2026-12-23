@@ -16,7 +16,7 @@
 
 ## Danh mục tệp
 
-- `clarification-policy.md` — Nguyên tắc hỏi tối đa 3 câu làm rõ phạm vi, tránh hỏi lại điều người dùng đã nói hoặc đã phủ định.
+- `clarification-policy.md` — Nguyên tắc hỏi làm rõ phạm vi (agent tự quyết định số câu phù hợp), tránh hỏi lại điều người dùng đã nói hoặc đã phủ định.
 - `defaults.md` — Các giả định mặc định hợp lý (giao diện, lưu trữ, tiền tệ, ngày giờ, tệp CSV...).
 - `exceptions.md` — Quy tắc xử lý yêu cầu độc hại, chào hỏi, phi phần mềm, quá chung, mâu thuẫn hoặc quá lớn.
 - `products/` — Playbook cho từng loại sản phẩm (14 nhóm chính + ngoài danh mục).

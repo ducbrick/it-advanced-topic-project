@@ -24,7 +24,7 @@ Khi người dùng không chuyên kỹ thuật mô tả phần mềm bằng ti�
 
 **PromptCraft VN** giải quyết bài toán này theo 4 nguyên tắc thiết kế:
 1. **Giải nghĩa từ viết tắt theo ngữ cảnh tiếng Việt:** Phân biệt chính xác `"đt"` là *điện thoại* trong *"chạy trên đt"* nhưng là *số điện thoại* trong *"nhập đt khách"*; `"cv"` là *công việc* hay *hồ sơ năng lực (CV)* tùy ngữ cảnh.
-2. **Chỉ hỏi tối đa 3 câu hỏi có trọng số ảnh hưởng cao nhất:** Ưu tiên các quyết định làm thay đổi phạm vi chức năng hoặc cách kiểm thử; nếu câu gốc đã nêu đủ thì đi thẳng tới kết quả (**0 câu hỏi**); nếu câu gốc đã phủ định (*"chưa cần thanh toán"*) thì giữ nguyên ràng buộc và **không hỏi lặp lại**.
+2. **Chỉ hỏi những câu hỏi có trọng số ảnh hưởng cao nhất:** Ưu tiên các quyết định làm thay đổi phạm vi chức năng hoặc cách kiểm thử; nếu câu gốc đã nêu đủ thì đi thẳng tới kết quả (**0 câu hỏi**); nếu câu gốc đã phủ định (*"chưa cần thanh toán"*) thì giữ nguyên ràng buộc và **không hỏi lặp lại**. Ở chế độ agent cloud, agent **tự quyết định số câu hỏi** theo độ phức tạp (có thể hỏi nhiều hơn 3 câu nếu cần); chế độ quy tắc cũ vẫn giới hạn theo dữ liệu mẫu (tối đa 3 câu).
 3. **Không đoán mò thay người dùng:** Mọi câu hỏi người dùng bỏ qua đều được gắn nhãn `[Cần xác nhận]`; các từ cảm tính (*"đẹp xịn"*, *"dễ xài"*) được chuyển sang mục `## Giả định có thể sửa` kèm lý do rõ ràng.
 4. **Nghiệm thu bằng thao tác quan sát được:** Mọi bản Prompt đầu ra đều đi kèm các bước kiểm tra cụ thể (ví dụ: khung nhìn di động `360px` không cuộn ngang, thêm hàng → đổi số lượng → nhấn `F5` vẫn giữ nguyên).
 
@@ -35,7 +35,7 @@ Khi người dùng không chuyên kỹ thuật mô tả phần mềm bằng ti�
 ```mermaid
 flowchart LR
     A["1. Chuẩn hóa ngữ cảnh\n(normalizer.py)"] --> B["2. Phân loại & Trích xuất\n(analyzer.py)"]
-    B --> C["3. Lọc <= 3 câu hỏi\n(analyzer.py)"]
+    B --> C["3. Lọc câu hỏi ưu tiên\n(analyzer.py)"]
     C --> D["4. Truy xuất tri thức\n(retriever.py)"]
     D --> E["5. Tổng hợp đặc tả\n(agent.py / agent_runtime.py + LLM)"]
     E --> F["6. Hậu kiểm an toàn\n(validator.py)"]
@@ -45,9 +45,9 @@ flowchart LR
 |---:|---|---|
 | **Bước 1** | `optimizer/normalizer.py` | Giữ nguyên văn câu gốc, đối chiếu từ điển ngữ cảnh để bung từ viết tắt tiếng Việt và gắn cờ các từ thẩm mỹ cảm tính. |
 | **Bước 2** | `optimizer/analyzer.py` | Xếp hạng nhận diện loại sản phẩm, phát hiện nền tảng mục tiêu, tính năng đã nêu và các mệnh đề phủ định/loại trừ. |
-| **Bước 3** | `optimizer/analyzer.py` | Loại bỏ các câu hỏi đã được trả lời trong câu gốc, chọn tối đa **3 câu hỏi** có `impact_weight` cao nhất. |
+| **Bước 3** | `optimizer/analyzer.py` | Loại bỏ các câu hỏi đã được trả lời trong câu gốc, chọn tối đa **3 câu hỏi** có `impact_weight` cao nhất (luồng quy tắc cũ; chế độ agent cloud tự quyết định số câu). |
 | **Bước 4** | `optimizer/retriever.py` | Truy xuất quy tắc nghiệp vụ cốt lõi, các mặc định kỹ thuật có thể giải thích và mẫu đặc tả cùng miền từ thư mục `data/`. |
-| **Bước 5** | `optimizer/agent.py`, `optimizer/agent_runtime.py` | Ba chế độ chọn rõ trong giao diện: **Không dùng LLM** (mặc định, luôn chạy offline bằng bộ tổng hợp quy tắc trong `agent.py`), **LLM cục bộ (Ollama)** (`agent.py` biên tập đoạn `## Mục tiêu`), hoặc **LLM đám mây (OpenCode Go)**. Ở chế độ cloud, `agent_runtime.py` dùng **PydanticAI** + **Filesystem MCP Server** (dịch vụ chạy riêng qua Docker Compose): Phase 1 agent đọc kho tri thức `knowledge/` để hỏi tối đa 3 câu làm rõ; Phase 2 tiếp tục lịch sử hội thoại, đọc lại KB và trả về bản Prompt 6 mục hoàn chỉnh. |
+| **Bước 5** | `optimizer/agent.py`, `optimizer/agent_runtime.py` | Ba chế độ chọn rõ trong giao diện: **Không dùng LLM** (mặc định, luôn chạy offline bằng bộ tổng hợp quy tắc trong `agent.py`), **LLM cục bộ (Ollama)** (`agent.py` biên tập đoạn `## Mục tiêu`), hoặc **LLM đám mây (OpenCode Go)**. Ở chế độ cloud, `agent_runtime.py` dùng **PydanticAI** + **Filesystem MCP Server** (dịch vụ chạy riêng qua Docker Compose): Phase 1 agent đọc kho tri thức `knowledge/` và tự quyết định số câu hỏi làm rõ cần thiết (0 câu nếu đã đủ rõ; nhiều hơn 3 câu nếu yêu cầu phức tạp); Phase 2 tiếp tục lịch sử hội thoại, đọc lại KB và trả về bản Prompt 6 mục hoàn chỉnh. |
 | **Bước 6** | `optimizer/validator.py` | Kiểm tra chéo bản Prompt sinh ra với danh sách loại trừ và câu hỏi bị bỏ qua; tự động loại bỏ tính năng bịa thêm nếu vi phạm phạm vi. |
 
 ---
@@ -201,7 +201,7 @@ streamlit run app.py
 ## 6. Hướng dẫn sử dụng giao diện Web
 
 1. **Bước 1 — Mô tả ý tưởng:** (Tùy chọn) chọn chế độ xử lý trong **⚙️ Cài đặt mô hình AI (Nâng cao)** ở thanh bên — mặc định là **Không dùng LLM**. Nhập câu mô tả phần mềm bằng tiếng Việt tự nhiên (hoặc bấm vào một trong 4 gợi ý mẫu trên màn hình), sau đó nhấn **🔍 Phân tích & Làm rõ yêu cầu**.
-2. **Bước 2 — Xác nhận nhanh phạm vi:** Trả lời tối đa 3 câu hỏi trắc nghiệm quan trọng nhất (có thể nhập ý riêng hoặc chọn *Chưa quyết định* để hệ thống đánh dấu cần xác nhận sau), rồi nhấn **✨ Tạo bản Prompt hoàn chỉnh**. *(Nếu câu mô tả ban đầu đã đầy đủ, hệ thống tự chuyển thẳng sang Bước 3).*
+2. **Bước 2 — Xác nhận nhanh phạm vi:** Trả lời các câu hỏi trắc nghiệm mà agent cho là cần thiết (số lượng tùy độ phức tạp; có thể nhập ý riêng hoặc chọn *Chưa quyết định* để hệ thống đánh dấu cần xác nhận sau), rồi nhấn **✨ Tạo bản Prompt hoàn chỉnh**. *(Nếu câu mô tả ban đầu đã đầy đủ, hệ thống tự chuyển thẳng sang Bước 3).*
 3. **Bước 3 — Tùy chỉnh & Sao chép:**
    - Chọn nhanh phong cách màu sắc gợi ý hoặc sửa trực tiếp nội dung ở khung soạn thảo bên trái; đối chiếu bản xem trước ở khung bên phải.
    - Nhấn **📋 Sao chép Prompt** để đưa vào bộ nhớ tạm hoặc nhấn **⬇️ Tải về tệp (`.md`)** để lưu trữ và gửi cho công cụ AI lập trình.

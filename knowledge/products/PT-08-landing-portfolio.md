@@ -9,7 +9,7 @@
 - Bố cục phân đoạn rõ ràng: Mở đầu (Hero), Điểm nổi bật/Kỹ năng, Dự án/Bằng chứng thực tế và Kêu gọi hành động (CTA).
 - Đảm bảo ảnh và khối văn bản tự xếp dọc gọn gàng trên màn hình hẹp.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### lead_action — Khi khách xem xong và bấm nút liên hệ / đăng ký thì điều gì sẽ xảy ra?
 - Điền biểu mẫu liên hệ (Tên, Email/SĐT, Lời nhắn) kiểm tra hợp lệ và lưu lại.

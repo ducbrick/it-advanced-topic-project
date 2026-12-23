@@ -207,7 +207,7 @@ def render_stepper(stage: str) -> None:
         f"""
         <div class="stepper">
             <div class="step-item {s1}">① Mô tả ý tưởng bằng tiếng Việt</div>
-            <div class="step-item {s2}">② Làm rõ tối đa 3 câu hỏi</div>
+            <div class="step-item {s2}">② Làm rõ các điểm quan trọng</div>
             <div class="step-item {s3}">③ Tùy chỉnh & Sao chép Prompt</div>
         </div>
         """,
@@ -503,7 +503,7 @@ with st.sidebar:
     st.markdown("#### 💡 Cách sử dụng hiệu quả")
     st.caption(
         "1. Viết tự nhiên thứ bạn cần xây dựng.\n"
-        "2. Chọn nhanh 1–3 câu trả lời để chốt phạm vi.\n"
+        "2. Trả lời các câu hỏi làm rõ để chốt phạm vi.\n"
         "3. Đổi màu sắc/giả định nếu muốn rồi bấm **Sao chép Prompt** dán vào ChatGPT, Claude, Gemini hoặc Cursor."
     )
 

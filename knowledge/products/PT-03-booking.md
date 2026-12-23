@@ -9,7 +9,7 @@
 - Hiển thị ngày và các khung giờ trống, chặn đặt trùng cùng khung giờ đã kín.
 - Hiển thị tóm tắt thông tin lịch hẹn gồm dịch vụ, ngày giờ và số điện thoại khách.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### slot_conflict — Một khung giờ có nhận nhiều khách cùng lúc hay chỉ 1 khách duy nhất?
 - Mỗi khung giờ / mỗi sân chỉ nhận 1 lượt đặt, đặt rồi phải khóa khung giờ đó.

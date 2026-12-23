@@ -154,6 +154,13 @@ def test_phase2_agent_uses_plain_text_output_and_configured_token_limits(monkeyp
     assert "Chưa cần" in captured["run_prompt"]
 
 
+def test_phase1_instructions_let_agent_decide_question_count():
+    instructions = agent_runtime.PHASE1_INSTRUCTIONS.lower()
+    assert "tối đa 3 câu" not in instructions
+    assert "tự quyết định số câu hỏi" in instructions
+    assert "không có giới hạn cố định" in instructions
+
+
 def test_phase1_agent_uses_configured_token_limit(monkeypatch):
     captured = {}
 

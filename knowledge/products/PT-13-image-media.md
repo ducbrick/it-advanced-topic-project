@@ -9,7 +9,7 @@
 - Hiển thị khung xem trước (preview) ảnh trực quan trước khi xuất và cho phép tải tệp ảnh kết quả về máy.
 - Kiểm tra định dạng/dung lượng tệp tải lên hoặc câu mô tả không được để trống và báo trạng thái đang xử lý rõ ràng.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### image_generation_mode — Bạn muốn ứng dụng tạo hoặc xử lý ảnh theo hình thức nào?
 - Nhập câu mô tả văn bản (prompt) để gọi mô hình AI sinh ảnh mới.

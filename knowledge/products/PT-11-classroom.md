@@ -8,7 +8,7 @@
 
 - Quản lý danh sách học viên (mã, họ tên, liên hệ) và ghi nhận trạng thái theo từng buổi hoặc bảng điểm.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### class_main_flow — Nghiệp vụ chính cần ưu tiên nhất trong bản đầu là gì?
 - Điểm danh Có mặt / Vắng / Đi muộn theo từng buổi học và thống kê tỷ lệ chuyên cần.

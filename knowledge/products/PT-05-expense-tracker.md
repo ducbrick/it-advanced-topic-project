@@ -9,7 +9,7 @@
 - Ghi nhận khoản Thu hoặc Chi kèm số tiền, danh mục, ngày phát sinh và ghi chú.
 - Tự động tính Tổng thu, Tổng chi và Số dư còn lại theo tháng hoặc khoảng ngày đang chọn.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### budget_alert — Có cần đặt hạn mức chi tiêu tháng và cảnh báo khi vượt ngân sách không?
 - Có, cho nhập hạn mức tháng và đổi màu cảnh báo khi chi vượt ngưỡng.

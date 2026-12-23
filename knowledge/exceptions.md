@@ -36,7 +36,7 @@ Có vẻ bạn đang nhập một câu hỏi đời sống hoặc nhờ viết n
 
 Mô tả hiện mới nêu chung là muốn làm phần mềm nhưng chưa có **chủ đề nghiệp vụ**. Bạn hãy chọn nhanh mục đích chính bên dưới để hệ thống định hình đúng tính năng.
 
-Nếu yêu cầu quá chung (ví dụ chỉ nói 'làm web'), hãy hỏi tối đa 3 câu ưu tiên sau:
+Nếu yêu cầu quá chung (ví dụ chỉ nói 'làm web'), hãy bắt đầu bằng các câu ưu tiên sau và có thể hỏi thêm các câu phù hợp khác từ bộ câu hỏi trong `clarification-policy.md` nếu vẫn còn thiếu quyết định phạm vi quan trọng:
 - Website / ứng dụng này dùng để giải quyết việc chính nào? -> Giới thiệu sản phẩm, bán hàng hoặc nhận đơn đặt từ khách. / Quản lý danh sách dữ liệu nội bộ (công việc, thu chi, học viên, kho hàng...). / Cung cấp một tiện ích xử lý trực tiếp (xử lý tệp, tạo ảnh, tra cứu, học tập...).
 - Ai là người trực tiếp mở và thao tác trên ứng dụng này? -> Chỉ cá nhân tôi hoặc nội bộ nhóm nhỏ sử dụng ngay, không cần đăng nhập. / Khách hàng bên ngoài truy cập xem thông tin và gửi yêu cầu trên điện thoại/máy tính.
 - Dữ liệu thao tác trên ứng dụng cần lưu giữ ở mức nào cho bản đầu tiên? -> Lưu gọn ngay trên trình duyệt (localStorage) hoặc tệp JSON/SQLite trên máy cục bộ. / Chỉ hiển thị nội dung tĩnh từ dữ liệu mẫu có sẵn.

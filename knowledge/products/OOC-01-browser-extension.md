@@ -8,7 +8,7 @@
 
 - Bao gồm tệp cấu hình manifest.json (Manifest V3), giao diện popup gọn nhẹ và kịch bản tác động lên trang hiện tại (content script) đúng quyền tối thiểu.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### ext_trigger — Tiện ích mở rộng kích hoạt bằng thao tác nào của người dùng?
 - Bấm vào biểu tượng tiện ích trên thanh công cụ trình duyệt để mở hộp thoại Popup.

@@ -8,7 +8,7 @@
 
 - Luôn kèm chế độ giả lập dữ liệu cảm biến (Mock Sensor Mode) để chạy thử toàn bộ giao diện và cảnh báo ngay trên máy tính khi chưa nối phần cứng thật.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### iot_control_or_view — Giao diện chỉ hiển thị thông số/cảnh báo hay có cả nút bấm điều khiển bật-tắt thiết bị?
 - Có cả hai: hiển thị biểu đồ thông số, cảnh báo vượt ngưỡng và nút bật/tắt (thủ công hoặc tự động).

@@ -577,3 +577,78 @@ def test_streamlit_cloud_zero_question_auto_run_reuses_status(monkeypatch):
     )
     assert not any("Tạo bản Prompt hoàn chỉnh" in b.label for b in at.button)
 
+
+def test_streamlit_cloud_agent_can_render_more_than_three_questions(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    questions = [
+        ClarifyingQuestion(
+            id=f"q{i}",
+            question=f"Câu hỏi làm rõ số {i}?",
+            options=["Lựa chọn A", "Lựa chọn B"],
+        )
+        for i in range(1, 7)
+    ]
+    captured = {}
+
+    def fake_ask(**kwargs):
+        return QuestionsTurn(
+            payload=QuestionsPayload(
+                summary="Yêu cầu phức tạp cần nhiều câu hỏi.",
+                detected_domain="Website thương mại điện tử",
+                questions=questions,
+            ),
+            message_history=["phase1-history"],
+        )
+
+    def fake_final(**kwargs):
+        captured["questions"] = kwargs["questions"]
+        captured["answers"] = kwargs["user_answers"]
+        return FinalTurn(
+            prompt=(
+                "## Mục tiêu\nPrompt nhiều câu hỏi.\n\n"
+                "## Nền tảng\nWeb.\n\n"
+                "## Tính năng\n- A.\n\n"
+                "## Ràng buộc đã xác nhận\n- B.\n\n"
+                "## Giả định có thể sửa\n- C.\n\n"
+                "## Tiêu chí nghiệm thu\n1. D."
+            ),
+            message_history=["phase2-history"],
+        )
+
+    def fake_get(url, timeout=None):
+        return DummyResponse(
+            200,
+            {"data": [{"id": "deepseek-v4.1-flash", "type": "chat"}]},
+        )
+
+    monkeypatch.setattr(agent_runtime, "ask_clarifying_questions", fake_ask)
+    monkeypatch.setattr(agent_runtime, "generate_final_prompt", fake_final)
+    monkeypatch.setattr(llm_providers.requests, "get", fake_get)
+    at = AppTest.from_file(str(ROOT_DIR / "app.py"), default_timeout=40)
+    at.run()
+
+    mode_radio = next(r for r in at.radio if any("OpenCode Go" in str(o) for o in r.options))
+    mode_radio.set_value("LLM đám mây (OpenCode Go)").run()
+    key_input = next(t for t in at.text_input if "API key OpenCode Go" in str(t.label))
+    key_input.input("oc_sk_test").run()
+    sample_btn = next(b for b in at.button if "Web bán quần áo" in b.label)
+    sample_btn.click().run()
+    analyze_btn = next(b for b in at.button if "Phân tích & Làm rõ yêu cầu" in b.label)
+    analyze_btn.click().run()
+
+    assert not at.exception
+    question_radios = [
+        r for r in at.radio if any("Nhập yêu cầu riêng của tôi..." in str(o) for o in r.options)
+    ]
+    assert len(question_radios) == 6
+    assert any("6 câu hỏi làm rõ" in s.label and s.state == "complete" for s in at.status)
+
+    generate_btn = next(b for b in at.button if "Tạo bản Prompt hoàn chỉnh" in b.label)
+    generate_btn.click().run()
+    assert not at.exception
+    assert len(captured["questions"]) == 6
+    assert set(captured["answers"]) == {f"q{i}" for i in range(1, 7)}
+    assert all(v == "Lựa chọn A" for v in captured["answers"].values())
+    assert any("Prompt nhiều câu hỏi" in ta.value for ta in at.text_area)
+

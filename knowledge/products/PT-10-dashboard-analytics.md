@@ -8,7 +8,7 @@
 
 - Hiển thị hàng thẻ chỉ số tổng quan (KPI cards), ít nhất 2 biểu đồ trực quan và bảng dữ liệu chi tiết đồng bộ theo bộ lọc.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### data_source_db — Nguồn dữ liệu đưa vào Dashboard lấy từ đâu?
 - Cho phép người dùng tải lên tệp CSV/Excel và kèm sẵn 1 tệp dữ liệu mẫu để xem ngay.

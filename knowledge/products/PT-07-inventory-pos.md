@@ -9,7 +9,7 @@
 - Cập nhật chính xác số lượng tồn kho sau mỗi phiếu nhập hoặc đơn bán xuất ra.
 - Cảnh báo hoặc chặn xuất bán khi số lượng yêu cầu vượt quá tồn kho hiện có.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### stock_workflow — Trọng tâm bản đầu là quản lý nhập - xuất tồn kho hay màn hình tính tiền nhanh tại quầy?
 - Quản lý danh mục mặt hàng, nhập kho, xuất kho và cảnh báo sắp hết hàng.

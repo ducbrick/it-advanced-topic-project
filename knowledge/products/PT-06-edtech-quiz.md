@@ -9,7 +9,7 @@
 - Hiển thị từng câu hỏi hoặc danh sách câu, chấm điểm tự động và cho xem đáp án đúng sau khi nộp.
 - Cho phép lật mặt trước/mặt sau thẻ và đánh dấu Đã thuộc / Chưa thuộc.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### content_import — Bộ câu hỏi / thẻ từ vựng được lấy từ đâu?
 - Dùng bộ dữ liệu mẫu có sẵn kèm chức năng tự thêm/nhập từ tệp CSV/JSON.

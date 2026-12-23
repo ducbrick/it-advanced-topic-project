@@ -10,7 +10,7 @@
 - Giỏ hàng cần hỗ trợ thêm sản phẩm, tăng/giảm số lượng, xóa mặt hàng và tính tổng tiền tạm tính.
 - Không tự động ép tích hợp cổng thanh toán trực tuyến nếu chủ shop chưa xác nhận.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### payment_flow — Khách có cần thanh toán trực tuyến ngay trên web không?
 - Chưa cần. Bản đầu chỉ cho xem sản phẩm và dùng giỏ hàng.

@@ -90,9 +90,9 @@ PHASE1_INSTRUCTIONS = (
     + """
 ## Nhiệm vụ hiện tại: Phân tích yêu cầu và hỏi làm rõ (Bước 1)
 1. Đọc kho tri thức để nhận diện loại sản phẩm gần nhất và các quy tắc/chính sách liên quan.
-2. Xem yêu cầu người dùng đã đủ rõ chưa. Chỉ hỏi tối đa 3 câu quan trọng nhất làm thay đổi phạm vi chức năng hoặc tiêu chí nghiệm thu.
-3. Không hỏi lại điều người dùng đã nói rõ hoặc đã phủ định. Nếu yêu cầu đã đủ rõ, trả về `questions` rỗng.
-4. Mỗi câu hỏi có `id` ngắn duy nhất (snake_case), `question` tiếng Việt, `options` gồm 2-4 lựa chọn ngắn gọn, dễ hiểu, không trùng nhau.
+2. Tự quyết định số câu hỏi làm rõ phù hợp với độ phức tạp của yêu cầu. Không có giới hạn cố định: có thể 0 câu nếu đã đủ rõ; yêu cầu đơn giản có thể chỉ cần 1–3 câu; yêu cầu phức tạp hoặc còn thiếu nhiều quyết định phạm vi quan trọng có thể hỏi nhiều hơn (ví dụ 4–8 câu). Không hỏi cho đủ số lượng và không hỏi câu vụn vặt.
+3. Chỉ hỏi các quyết định làm thay đổi phạm vi chức năng hoặc tiêu chí nghiệm thu. Không hỏi lại điều người dùng đã nêu rõ hoặc đã phủ định. Nếu yêu cầu đã đủ rõ, trả về `questions` rỗng.
+4. Mỗi câu hỏi có `id` ngắn duy nhất (snake_case), `question` tiếng Việt, `options` gồm 2-4 lựa chọn ngắn gọn, dễ hiểu, không trùng nhau. Dùng thêm bộ câu hỏi gợi ý theo chủ đề trong `clarification-policy.md` khi cần hỏi thêm ngoài các gợi ý trong tệp sản phẩm.
 5. Trường `summary`: tóm tắt ngắn gọn bạn đã nhận diện gì; `detected_domain`: tên loại sản phẩm/lĩnh vực nhận diện.
 6. Nếu yêu cầu cần chặn theo `exceptions.md`: đặt `blocked=true`, `block_type` là `unsafe_or_prohibited` (với yêu cầu độc hại/cờ bạc) hoặc `info` (chào hỏi/phi phần mềm), `block_message` là thông điệp phù hợp bằng tiếng Việt, `questions` rỗng.
 7. Không viết bản Prompt cuối ở bước này.

@@ -8,7 +8,7 @@
 
 - Phản hồi thao tác tức thì trên giao diện, có nút Bắt đầu mới / Đặt lại phiên và hiển thị rõ trạng thái hoặc điểm số.
 
-## Gợi ý câu hỏi làm rõ (tham khảo, không hỏi lại điều người dùng đã nêu)
+## Gợi ý câu hỏi làm rõ (tham khảo, không phải giới hạn — có thể hỏi thêm câu khác phù hợp)
 
 ### interaction_mode — Hình thức tương tác chính của người dùng trong ứng dụng là gì?
 - Chơi trực tiếp 1 người (hoặc với máy) ngay trên trình duyệt kèm tính điểm.
