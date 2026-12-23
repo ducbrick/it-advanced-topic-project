@@ -6,11 +6,13 @@ from __future__ import annotations
 from datetime import datetime
 import html
 import json
+import uuid
 import streamlit as st
 import streamlit.components.v1 as components
 
 from optimizer import ModelNotReadyError, PromptOptimizerPipeline, check_ollama_status
-from optimizer.config import DEFAULT_OLLAMA_MODEL, SKIP_TOKEN
+from optimizer.config import DEFAULT_OLLAMA_MODEL, OPENCODE_GO_DEFAULT_MODEL, SKIP_TOKEN
+from optimizer.llm_providers import list_opencode_go_models
 
 st.set_page_config(
     page_title="PromptCraft VN · Chuẩn hóa Yêu cầu Phần mềm cho AI",
@@ -118,9 +120,25 @@ SAMPLE_IDEAS = [
 ]
 
 
+ENGINE_MODES = {
+    "no_llm": "Không dùng LLM (quy tắc cục bộ)",
+    "local_llm": "LLM cục bộ (Ollama)",
+    "cloud_llm": "LLM đám mây (OpenCode Go)",
+}
+ENGINE_LABELS_TO_MODES = {label: mode for mode, label in ENGINE_MODES.items()}
+
+
 @st.cache_resource
 def get_pipeline(_schema_version: str = "2.1-exceptions") -> PromptOptimizerPipeline:
     return PromptOptimizerPipeline()
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def load_opencode_go_models() -> list[str]:
+    try:
+        return list_opencode_go_models()
+    except Exception:
+        return []
 
 
 def init_state() -> None:
@@ -128,15 +146,18 @@ def init_state() -> None:
         "turn_id": 0,
         "gen_version": 0,
         "raw_input_box": "",
-        "stage": "idle",  # idle | clarifying | ready
+        "stage": "idle",  # idle | clarifying | ready | blocked
         "norm_result": None,
         "analysis_result": None,
         "saved_answers": {},
         "opt_package": None,
         "edited_prompt_text": "",
         "last_error": None,
-        "engine_mode": "auto",
+        "engine_mode": "no_llm",
         "ollama_model_name": DEFAULT_OLLAMA_MODEL,
+        "cloud_model_name": OPENCODE_GO_DEFAULT_MODEL,
+        "cloud_api_key": "",
+        "llm_session_id": uuid.uuid4().hex,
         "history": [],
     }
     for key, val in defaults.items():
@@ -195,6 +216,9 @@ def run_generation(answers: dict[str, str]) -> None:
             user_answers=answers,
             mode=st.session_state["engine_mode"],
             ollama_model=st.session_state["ollama_model_name"],
+            cloud_model=st.session_state["cloud_model_name"],
+            cloud_api_key=st.session_state["cloud_api_key"],
+            session_id=st.session_state["llm_session_id"],
         )
         st.session_state["opt_package"] = pkg
         st.session_state["gen_version"] += 1
@@ -280,6 +304,11 @@ def render_clipboard_button(text_to_copy: str) -> None:
 
 init_state()
 
+pending_mode = st.session_state.pop("pending_mode_switch", None)
+if pending_mode in ENGINE_MODES:
+    st.session_state["engine_mode"] = pending_mode
+    st.session_state["engine_mode_radio"] = ENGINE_MODES[pending_mode]
+
 # ================= THANH BÊN DÀNH CHO KHÁCH HÀNG =================
 with st.sidebar:
     st.markdown("### ✨ PromptCraft VN")
@@ -315,28 +344,74 @@ with st.sidebar:
     )
 
     with st.expander("⚙️ Cài đặt mô hình AI (Nâng cao)"):
-        ollama_info = check_ollama_status()
-        if ollama_info["online"]:
-            st.success(f"Đã kết nối Ollama trên máy ({len(ollama_info['models'])} model)")
-            model_choices = ollama_info["models"] or [DEFAULT_OLLAMA_MODEL]
-            st.session_state["ollama_model_name"] = st.selectbox("Mô hình Ollama:", model_choices)
+        mode_keys = list(ENGINE_MODES.keys())
+        current_mode = st.session_state.get("engine_mode", "no_llm")
+        default_idx = mode_keys.index(current_mode) if current_mode in mode_keys else 0
+        selected_mode_label = st.radio(
+            "Chế độ xử lý:",
+            options=[ENGINE_MODES[m] for m in mode_keys],
+            index=default_idx,
+            key="engine_mode_radio",
+            help="Chọn rõ nguồn tạo Prompt: không dùng LLM, LLM chạy trên máy hoặc LLM đám mây OpenCode Go.",
+        )
+        st.session_state["engine_mode"] = ENGINE_LABELS_TO_MODES[selected_mode_label]
+
+        if st.session_state["engine_mode"] == "local_llm":
+            ollama_info = check_ollama_status()
+            if ollama_info["online"]:
+                st.success(f"Đã kết nối Ollama trên máy ({len(ollama_info['models'])} model)")
+                model_choices = ollama_info["models"] or [DEFAULT_OLLAMA_MODEL]
+                current_ollama = st.session_state.get("ollama_model_name")
+                if current_ollama and current_ollama not in model_choices:
+                    model_choices = [current_ollama] + model_choices
+                ollama_idx = model_choices.index(current_ollama) if current_ollama in model_choices else 0
+                st.session_state["ollama_model_name"] = st.selectbox(
+                    "Mô hình Ollama:", model_choices, index=ollama_idx
+                )
+            else:
+                st.warning("Chưa kết nối được Ollama trên máy.")
+                st.session_state["ollama_model_name"] = st.text_input(
+                    "Tên model Ollama:", value=st.session_state["ollama_model_name"]
+                )
+
+        elif st.session_state["engine_mode"] == "cloud_llm":
+            st.caption(
+                "Nội dung mô tả và câu trả lời của bạn sẽ được gửi tới OpenCode Go để tạo mục Mục tiêu."
+            )
+            st.session_state["cloud_api_key"] = st.text_input(
+                "API key OpenCode Go:",
+                value=st.session_state["cloud_api_key"],
+                type="password",
+                placeholder="oc_sk_...",
+                help="Tạo key tại OpenCode Console → Account → Personal API keys. Key chỉ lưu trong phiên làm việc này.",
+            )
+            cloud_models = load_opencode_go_models()
+            current_cloud = st.session_state.get("cloud_model_name") or OPENCODE_GO_DEFAULT_MODEL
+            if cloud_models:
+                if current_cloud not in cloud_models:
+                    cloud_models = [current_cloud] + cloud_models
+                st.session_state["cloud_model_name"] = st.selectbox(
+                    "Mô hình OpenCode Go:",
+                    cloud_models,
+                    index=cloud_models.index(current_cloud),
+                )
+            else:
+                st.caption("Không tải được danh sách model từ OpenCode Go; bạn có thể nhập tay tên model.")
+                st.session_state["cloud_model_name"] = st.text_input(
+                    "Tên model OpenCode Go:", value=current_cloud
+                )
         else:
-            st.caption("Đang dùng bộ xử lý thông minh tích hợp sẵn trên máy (không cần mạng).")
-            st.session_state["ollama_model_name"] = st.text_input(
-                "Tên model Ollama (nếu dùng):", value=st.session_state["ollama_model_name"]
+            st.caption(
+                "Không gọi mô hình AI: hệ thống dùng bộ tổng hợp quy tắc cục bộ, luôn chạy được khi không có mạng."
             )
 
-        mode_choice = st.radio(
-            "Chế độ xử lý:",
-            options=[
-                "Tự động (Khuyên dùng)",
-                "Bắt buộc dùng Ollama cục bộ",
-            ],
-            index=0 if st.session_state["engine_mode"] == "auto" else 1,
-        )
-        st.session_state["engine_mode"] = "auto" if mode_choice.startswith("Tự động") else "ollama_only"
-
 # ================= TIÊU ĐỀ & THANH TIẾN TRÌNH =================
+pending_answers = st.session_state.pop("pending_generate_answers", None)
+if pending_answers is not None:
+    with st.spinner("🤖 Đang tổng hợp bản đặc tả..."):
+        run_generation(pending_answers)
+    st.rerun()
+
 st.markdown(
     """
     <div class="app-header">
@@ -407,13 +482,13 @@ if st.session_state["stage"] in {"clarifying", "ready"} and st.session_state["an
     )
 
     questions = ana_res.selected_questions
+    collected_answers: dict[str, str] = {}
     if len(questions) == 0:
         st.success("✅ Mô tả ban đầu của bạn đã rất đầy đủ — hệ thống đã tạo ngay bản Prompt hoàn chỉnh bên dưới!")
     else:
         st.markdown(f"#### 2. Xác nhận nhanh {len(questions)} điểm quan trọng")
         st.caption("Các câu trả lời này giúp AI lập trình làm đúng thứ bạn cần và không tự ý vẽ thêm tính năng thừa.")
 
-        collected_answers: dict[str, str] = {}
         for idx, q in enumerate(questions, start=1):
             qid = q["qid"]
             with st.container(border=True):
@@ -453,19 +528,19 @@ if st.session_state["stage"] in {"clarifying", "ready"} and st.session_state["an
 
         gen_col1, _ = st.columns([1.6, 3.4])
         if gen_col1.button("✨ Tạo bản Prompt hoàn chỉnh", type="primary", width="stretch"):
-            with st.spinner("🤖 Đang tổng hợp bản đặc tả với AI cục bộ..."):
+            with st.spinner("🤖 Đang tổng hợp bản đặc tả với AI..."):
                 run_generation(collected_answers)
 
-        if st.session_state["last_error"]:
-            st.error(f"⚠️ {st.session_state['last_error']}")
-            retry_c1, retry_c2 = st.columns(2)
-            if retry_c1.button("🔄 Thử kết nối lại (giữ nguyên câu trả lời)", width="stretch"):
-                run_generation(collected_answers)
-                st.rerun()
-            if retry_c2.button("⚡ Chuyển sang Chế độ Tự động & Tạo ngay", width="stretch"):
-                st.session_state["engine_mode"] = "auto"
-                run_generation(collected_answers)
-                st.rerun()
+    if st.session_state["last_error"]:
+        st.error(f"⚠️ {st.session_state['last_error']}")
+        retry_c1, retry_c2 = st.columns(2)
+        if retry_c1.button("🔄 Thử kết nối lại (giữ nguyên câu trả lời)", width="stretch"):
+            run_generation(collected_answers)
+            st.rerun()
+        if retry_c2.button("⚡ Chuyển sang Không dùng LLM & Tạo ngay", width="stretch"):
+            st.session_state["pending_mode_switch"] = "no_llm"
+            st.session_state["pending_generate_answers"] = dict(collected_answers)
+            st.rerun()
 
 # ================= VÙNG 3: KẾT QUẢ & TÙY CHỈNH CHO KHÁCH HÀNG =================
 if st.session_state["stage"] == "ready" and st.session_state["opt_package"] is not None:

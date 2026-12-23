@@ -119,7 +119,7 @@ def test_moc4_ollama_unavailable_error_allows_retry(monkeypatch):
     pipeline = PromptOptimizerPipeline()
     norm, analysis = pipeline.step1_to_3_analyze("Làm web bán quần áo chạy trên điện thoại.")
     with pytest.raises(ModelNotReadyError):
-        pipeline.step4_to_6_generate(norm, analysis, user_answers={}, mode="ollama_only")
+        pipeline.step4_to_6_generate(norm, analysis, user_answers={}, mode="local_llm")
 
 
 def test_evaluation_20_independent_cases_end_to_end():

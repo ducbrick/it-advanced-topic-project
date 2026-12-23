@@ -178,7 +178,7 @@ def build_observation_note(
     )
 
 
-def run_evaluation(mode: str = "structured_local") -> dict[str, Any]:
+def run_evaluation(mode: str = "no_llm") -> dict[str, Any]:
     cases_path = EVAL_DIR / "independent_test_cases_20.json"
     test_cases: list[dict[str, Any]] = json.loads(cases_path.read_text(encoding="utf-8"))
 

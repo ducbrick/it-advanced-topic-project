@@ -3,7 +3,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
-from .config import DEFAULT_OLLAMA_MODEL
+from .config import OPENCODE_GO_DEFAULT_MODEL, DEFAULT_OLLAMA_MODEL
 from .normalizer import ContextualNormalizer, NormalizationResult
 from .analyzer import RequestAnalyzer, AnalysisResult
 from .retriever import KnowledgeRetriever, RetrievedContext
@@ -43,8 +43,11 @@ class PromptOptimizerPipeline:
         norm: NormalizationResult,
         analysis: AnalysisResult,
         user_answers: dict[str, str] | None = None,
-        mode: str = "auto",
+        mode: str = "no_llm",
         ollama_model: str = DEFAULT_OLLAMA_MODEL,
+        cloud_model: str = OPENCODE_GO_DEFAULT_MODEL,
+        cloud_api_key: str = "",
+        session_id: str = "",
     ) -> OptimizationPackage:
         """Thực hiện Bước 4 (Tra quy tắc & mẫu), Bước 5 (Agent tổng hợp), Bước 6 (Hậu kiểm đối chiếu)."""
         answers = dict(user_answers or {})
@@ -56,6 +59,9 @@ class PromptOptimizerPipeline:
             user_answers=answers,
             mode=mode,
             ollama_model=ollama_model,
+            cloud_model=cloud_model,
+            cloud_api_key=cloud_api_key,
+            session_id=session_id,
         )
         validation = self.validator.validate_and_repair(
             prompt_text=draft_prompt,

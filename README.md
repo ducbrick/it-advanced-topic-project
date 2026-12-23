@@ -37,7 +37,7 @@ flowchart LR
     A["1. Chuẩn hóa ngữ cảnh\n(normalizer.py)"] --> B["2. Phân loại & Trích xuất\n(analyzer.py)"]
     B --> C["3. Lọc <= 3 câu hỏi\n(analyzer.py)"]
     C --> D["4. Truy xuất tri thức\n(retriever.py)"]
-    D --> E["5. Tổng hợp đặc tả\n(agent.py + Ollama)"]
+    D --> E["5. Tổng hợp đặc tả\n(agent.py + LLM tùy chọn)"]
     E --> F["6. Hậu kiểm an toàn\n(validator.py)"]
 ```
 
@@ -47,7 +47,7 @@ flowchart LR
 | **Bước 2** | `optimizer/analyzer.py` | Xếp hạng nhận diện loại sản phẩm, phát hiện nền tảng mục tiêu, tính năng đã nêu và các mệnh đề phủ định/loại trừ. |
 | **Bước 3** | `optimizer/analyzer.py` | Loại bỏ các câu hỏi đã được trả lời trong câu gốc, chọn tối đa **3 câu hỏi** có `impact_weight` cao nhất. |
 | **Bước 4** | `optimizer/retriever.py` | Truy xuất quy tắc nghiệp vụ cốt lõi, các mặc định kỹ thuật có thể giải thích và mẫu đặc tả cùng miền từ thư mục `data/`. |
-| **Bước 5** | `optimizer/agent.py` | Kết nối **Ollama Local (`qwen2.5:1.5b`)** (tự động bật ngầm nếu đã cài) kết hợp bộ tổng hợp cấu trúc dự phòng Offline để xuất 6 mục Markdown chuẩn. |
+| **Bước 5** | `optimizer/agent.py` | Dựng bản đặc tả 6 mục Markdown chuẩn bằng bộ tổng hợp quy tắc cục bộ; hỗ trợ 3 chế độ chọn rõ trong giao diện: **Không dùng LLM** (mặc định, luôn chạy offline), **LLM cục bộ (Ollama)** hoặc **LLM đám mây (OpenCode Go)** — mô hình chỉ biên tập lại đoạn `## Mục tiêu` ngắn, các mục còn lại vẫn do quy tắc kiểm soát. |
 | **Bước 6** | `optimizer/validator.py` | Kiểm tra chéo bản Prompt sinh ra với danh sách loại trừ và câu hỏi bị bỏ qua; tự động loại bỏ tính năng bịa thêm nếu vi phạm phạm vi. |
 
 ---
@@ -111,7 +111,8 @@ Toàn bộ dữ liệu của dự án được lưu trữ dưới dạng tệp *
 │   ├── normalizer.py                       # Bước 1: Chuẩn hóa từ viết tắt theo ngữ cảnh
 │   ├── analyzer.py                         # Bước 2 & 3: Phân loại sản phẩm & chọn tối đa 3 câu hỏi
 │   ├── retriever.py                        # Bước 4: Truy xuất quy tắc & mặc định giải thích
-│   ├── agent.py                            # Bước 5: Tích hợp Ollama Local + Bộ tổng hợp cấu trúc Offline
+│   ├── agent.py                            # Bước 5: Tổng hợp đặc tả, điều phối 3 chế độ No-LLM / Ollama / OpenCode Go
+│   ├── llm_providers.py                    # Kết nối LLM đám mây OpenCode Go (OpenAI-compatible Chat Completions)
 │   ├── validator.py                        # Bước 6: Hậu kiểm bảo toàn ràng buộc & gắn nhãn [Cần xác nhận]
 │   └── pipeline.py                         # Điều phối luồng 6 bước & hàm sinh mẫu tĩnh đối chứng
 ├── evaluation/                             # Bộ đánh giá chất lượng độc lập theo thang 8 điểm
@@ -119,7 +120,8 @@ Toàn bộ dữ liệu của dự án được lưu trữ dưới dạng tệp *
 │   ├── evaluator.py
 │   └── results/
 ├── tests/
-│   └── test_prompt_optimizer.py            # Bộ 10 bài kiểm thử tự động pytest (dữ liệu, ngoại lệ, logic 6 bước & giao diện Web)
+│   ├── test_prompt_optimizer.py            # Kiểm thử dữ liệu, ngoại lệ, logic 6 bước & giao diện Web
+│   └── test_cloud_llm.py                   # Kiểm thử tích hợp OpenCode Go (giả lập HTTP) & 3 chế độ xử lý
 ├── BAO_CAO_DANH_GIA.md                     # Báo cáo phân tích kết quả thực nghiệm trên 20 ca độc lập
 └── KICH_BAN_THUYET_TRINH_HOAN_CHINH.md     # Tài liệu kịch bản trình bày & hướng dẫn minh họa sản phẩm
 ```
@@ -160,21 +162,25 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-### Cách 3: Tùy chọn kết nối mô hình AI cục bộ (Ollama)
+### Cách 3: Tùy chọn kết nối LLM (Ollama cục bộ hoặc OpenCode Go đám mây)
 
-Ứng dụng hoạt động ngay lập tức **không cần mạng Internet** nhờ bộ tổng hợp quy tắc tích hợp sẵn. Nếu muốn kết hợp thêm mô hình ngôn ngữ lớn chạy cục bộ qua **Ollama**:
+Ứng dụng hoạt động ngay lập tức **không cần mạng Internet** ở chế độ mặc định **Không dùng LLM** (bộ tổng hợp quy tắc tích hợp sẵn). Trong mục **⚙️ Cài đặt mô hình AI (Nâng cao)** ở thanh bên, người dùng chọn rõ một trong ba chế độ:
 
-```bash
-# Cài đặt Ollama từ https://ollama.com sau đó tải mô hình tiếng Việt gọn nhẹ:
-ollama pull qwen2.5:1.5b
-```
-Khi mở ứng dụng Web, hệ thống tự động phát hiện dịch vụ Ollama tại `http://127.0.0.1:11434` (có thể đổi qua biến môi trường `OLLAMA_URL` và `OLLAMA_MODEL`).
+- **Không dùng LLM (quy tắc cục bộ):** mặc định, không gọi mạng hay dịch vụ ngoài.
+- **LLM cục bộ (Ollama):** kết nối Ollama đang chạy trên máy. Cài đặt Ollama từ https://ollama.com sau đó tải mô hình tiếng Việt gọn nhẹ:
+  ```bash
+  ollama pull qwen2.5:1.5b
+  ```
+  Hệ thống tự phát hiện Ollama tại `http://127.0.0.1:11434` (có thể đổi qua biến môi trường `OLLAMA_URL` và `OLLAMA_MODEL`).
+- **LLM đám mây (OpenCode Go):** dùng API OpenCode Go (Chat Completions tương thích OpenAI, địa chỉ mặc định `https://opencode.ai/inference/go/openai/v1`). Đăng ký gói Go tại https://opencode.ai/console, tạo API key tại **Account → Personal API keys**, rồi dán key vào ô mật khẩu trong giao diện. Key **chỉ lưu trong phiên làm việc hiện tại**, không ghi ra đĩa. Danh sách model chat được tải từ OpenCode Go để chọn; nội dung mô tả/câu trả lời sẽ được gửi tới máy chủ OpenCode Go khi tạo Prompt.
+
+Ở cả hai chế độ LLM, hệ thống chỉ nhờ mô hình biên tập lại đoạn `## Mục tiêu` (1–2 câu); toàn bộ tính năng, ràng buộc, giả định và tiêu chí nghiệm thu vẫn do quy tắc kiểm soát. Nếu mô hình không kết nối được (hết mạng, hết hạn mức, sai key...), giao diện báo lỗi rõ ràng và cho phép thử lại hoặc chuyển sang **Không dùng LLM** mà vẫn giữ nguyên câu trả lời.
 
 ---
 
 ## 6. Hướng dẫn sử dụng giao diện Web
 
-1. **Bước 1 — Mô tả ý tưởng:** Nhập câu mô tả phần mềm bằng tiếng Việt tự nhiên (hoặc bấm vào một trong 4 gợi ý mẫu trên màn hình), sau đó nhấn **🔍 Phân tích & Làm rõ yêu cầu**.
+1. **Bước 1 — Mô tả ý tưởng:** (Tùy chọn) chọn chế độ xử lý trong **⚙️ Cài đặt mô hình AI (Nâng cao)** ở thanh bên — mặc định là **Không dùng LLM**. Nhập câu mô tả phần mềm bằng tiếng Việt tự nhiên (hoặc bấm vào một trong 4 gợi ý mẫu trên màn hình), sau đó nhấn **🔍 Phân tích & Làm rõ yêu cầu**.
 2. **Bước 2 — Xác nhận nhanh phạm vi:** Trả lời tối đa 3 câu hỏi trắc nghiệm quan trọng nhất (có thể nhập ý riêng hoặc chọn *Chưa quyết định* để hệ thống đánh dấu cần xác nhận sau), rồi nhấn **✨ Tạo bản Prompt hoàn chỉnh**. *(Nếu câu mô tả ban đầu đã đầy đủ, hệ thống tự chuyển thẳng sang Bước 3).*
 3. **Bước 3 — Tùy chỉnh & Sao chép:**
    - Chọn nhanh phong cách màu sắc gợi ý hoặc sửa trực tiếp nội dung ở khung soạn thảo bên trái; đối chiếu bản xem trước ở khung bên phải.
@@ -188,7 +194,7 @@ Khi mở ứng dụng Web, hệ thống tự động phát hiện dịch vụ Ol
 Từ thư mục gốc của dự án (sau khi đã kích hoạt môi trường `.venv`), chạy các lệnh sau:
 
 ```bash
-# Chạy trọn bộ 10 bài kiểm thử tự động (kiểm tra tính độc lập DB, ngoại lệ, chuẩn hóa ngữ cảnh, luồng 6 bước & giao diện Web):
+# Chạy trọn bộ kiểm thử tự động (kiểm tra tính độc lập DB, ngoại lệ, chuẩn hóa ngữ cảnh, luồng 6 bước, giao diện Web & tích hợp OpenCode Go giả lập):
 python -m pytest tests -v
 
 # Chạy lại chương trình chấm điểm thực nghiệm trên 20 ca độc lập (xuất JSON & CSV vào evaluation/results/):

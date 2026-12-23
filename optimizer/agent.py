@@ -1,16 +1,18 @@
 # -*- coding: utf-8 -*-
-"""Bước 5: Agent kết hợp Ollama Local và bộ tổng hợp cấu trúc dự phòng thông minh."""
+"""Bước 5: Agent kết hợp 3 chế độ Không dùng LLM / Ollama cục bộ / OpenCode Go đám mây."""
 from __future__ import annotations
 from typing import Any
 import requests
-from .config import DEFAULT_OLLAMA_MODEL, OLLAMA_URL, SKIP_TOKEN
+from .config import (
+    DEFAULT_OLLAMA_MODEL,
+    OLLAMA_URL,
+    OPENCODE_GO_DEFAULT_MODEL,
+    SKIP_TOKEN,
+)
+from .llm_providers import ModelNotReadyError, chat_opencode_go
 from .normalizer import NormalizationResult
 from .analyzer import AnalysisResult
 from .retriever import RetrievedContext
-
-
-class ModelNotReadyError(RuntimeError):
-    """Ngoại lệ khi người dùng chọn chế độ bắt buộc Ollama nhưng dịch vụ local chưa bật."""
 
 
 def find_ollama_executable() -> str | None:
@@ -95,35 +97,65 @@ class PromptSynthesisAgent:
         analysis: AnalysisResult,
         retrieved: RetrievedContext,
         user_answers: dict[str, str],
-        mode: str = "auto",
+        mode: str = "no_llm",
         ollama_model: str = DEFAULT_OLLAMA_MODEL,
+        cloud_model: str = OPENCODE_GO_DEFAULT_MODEL,
+        cloud_api_key: str = "",
+        session_id: str = "",
     ) -> tuple[str, str]:
         """
         Trả về tuple (prompt_markdown, engine_used).
-        mode = 'auto' | 'ollama_only' | 'structured_local'
+        mode = 'no_llm' | 'local_llm' | 'cloud_llm'
         """
-        if mode in {"auto", "ollama_only"}:
+        if mode == "no_llm":
+            # Bộ tổng hợp cấu trúc quy tắc trên máy cục bộ (luôn sẵn sàng 100% cho Demo & Offline)
+            structured_md = self._build_structured_prompt(norm, analysis, retrieved, user_answers)
+            return structured_md, "Local Rule-Guided Agent (Offline Ready)"
+
+        if mode == "local_llm":
             status = check_ollama_status()
-            if status["online"] and status["models"]:
-                chosen_model = self._resolve_model_name(ollama_model, status["models"])
-                try:
-                    llm_prompt = self._call_ollama(chosen_model, norm, analysis, retrieved, user_answers)
-                    final_llm = self._ensure_complete_structure(llm_prompt, norm, analysis, retrieved, user_answers)
-                    return final_llm, f"Ollama Local ({chosen_model})"
-                except Exception as exc:
-                    if mode == "ollama_only":
-                        raise ModelNotReadyError(
-                            f"Không gọi được mô hình Ollama '{chosen_model}': {exc}. Dữ liệu bạn vừa nhập vẫn được giữ nguyên để thử lại."
-                        ) from exc
-            elif mode == "ollama_only":
+            if not status.get("online") or not status.get("models"):
                 raise ModelNotReadyError(
                     f"Chưa kết nối được dịch vụ Ollama tại {OLLAMA_URL} hoặc máy chưa tải model. "
-                    "Hãy bật `ollama serve` rồi bấm 'Thử lại với dữ liệu vừa nhập', hoặc chuyển sang chế độ Tự động."
+                    "Hãy bật `ollama serve` rồi bấm 'Thử lại với dữ liệu vừa nhập', "
+                    "hoặc chuyển sang chế độ Không dùng LLM."
                 )
+            chosen_model = self._resolve_model_name(ollama_model, status["models"])
+            try:
+                llm_prompt = self._call_ollama(chosen_model, norm, analysis, retrieved, user_answers)
+            except Exception as exc:
+                raise ModelNotReadyError(
+                    f"Không gọi được mô hình Ollama '{chosen_model}': {exc}. "
+                    "Dữ liệu bạn vừa nhập vẫn được giữ nguyên để thử lại."
+                ) from exc
+            final_llm = self._ensure_complete_structure(llm_prompt, norm, analysis, retrieved, user_answers)
+            return final_llm, f"Ollama Local ({chosen_model})"
 
-        # Chế độ dự phòng cấu trúc thông minh trên máy cục bộ (luôn sẵn sàng 100% cho Demo & Offline)
-        structured_md = self._build_structured_prompt(norm, analysis, retrieved, user_answers)
-        return structured_md, "Local Rule-Guided Agent (Offline Ready)"
+        if mode == "cloud_llm":
+            chosen_cloud = (cloud_model or OPENCODE_GO_DEFAULT_MODEL).strip()
+            system_msg, user_msg = self._build_goal_messages(norm, analysis, user_answers)
+            messages = [
+                {"role": "system", "content": system_msg},
+                {"role": "user", "content": user_msg},
+            ]
+            try:
+                llm_prompt = chat_opencode_go(
+                    model=chosen_cloud,
+                    api_key=cloud_api_key,
+                    messages=messages,
+                    session_id=session_id,
+                )
+            except ModelNotReadyError:
+                raise
+            except Exception as exc:
+                raise ModelNotReadyError(
+                    f"Không gọi được mô hình OpenCode Go '{chosen_cloud}': {exc}. "
+                    "Dữ liệu bạn vừa nhập vẫn được giữ nguyên để thử lại."
+                ) from exc
+            final_llm = self._ensure_complete_structure(llm_prompt, norm, analysis, retrieved, user_answers)
+            return final_llm, f"OpenCode Go ({chosen_cloud})"
+
+        raise ValueError(f"Chế độ xử lý không hợp lệ: {mode}")
 
     @staticmethod
     def _resolve_model_name(requested: str, available: list[str]) -> str:
@@ -180,14 +212,12 @@ class PromptSynthesisAgent:
             return f"## Mục tiêu\n{refined_goal}\n\n## Nền tảng{rest}"
         return draft
 
-    def _call_ollama(
-        self,
-        model_name: str,
+    @staticmethod
+    def _build_goal_messages(
         norm: NormalizationResult,
         analysis: AnalysisResult,
-        retrieved: RetrievedContext,
         user_answers: dict[str, str],
-    ) -> str:
+    ) -> tuple[str, str]:
         confirmed = "; ".join(
             f"{v}" for v in user_answers.values() if v and v != SKIP_TOKEN and str(v).strip()
         ) or "Theo mặc định phạm vi cơ bản"
@@ -200,6 +230,17 @@ class PromptSynthesisAgent:
             f"Loại sản phẩm: {analysis.product_type['name']}\n"
             f"Xác nhận phạm vi: {confirmed}"
         )
+        return system_msg, user_msg
+
+    def _call_ollama(
+        self,
+        model_name: str,
+        norm: NormalizationResult,
+        analysis: AnalysisResult,
+        retrieved: RetrievedContext,
+        user_answers: dict[str, str],
+    ) -> str:
+        system_msg, user_msg = self._build_goal_messages(norm, analysis, user_answers)
         payload = {
             "model": model_name,
             "stream": False,

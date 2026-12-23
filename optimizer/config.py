@@ -13,3 +13,13 @@ SKIP_TOKEN = "__SKIP__"
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
 DEFAULT_OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b")
+
+OPENCODE_GO_BASE_URL = os.getenv(
+    "OPENCODE_GO_BASE_URL", "https://opencode.ai/inference/go/openai/v1"
+).rstrip("/")
+OPENCODE_GO_MODELS_URL = os.getenv(
+    "OPENCODE_GO_MODELS_URL", "https://opencode.ai/inference/go/v1/models"
+)
+OPENCODE_GO_DEFAULT_MODEL = os.getenv("OPENCODE_GO_MODEL", "deepseek-v4.1-flash")
+OPENCODE_GO_USER_AGENT = "PromptCraftVN/1.0"
+OPENCODE_GO_TIMEOUT = 45
